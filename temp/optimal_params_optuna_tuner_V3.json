@@ -1,0 +1,42 @@
+{
+    "air_conditioner": {
+        "optimal_mu": 0.03402684492504484,
+        "filter_length": 128,
+        "best_loss": -5.207356957738531,
+        "batch_avg_attenuation_db": 14.05954445773853,
+        "batch_avg_convergence_ms": 177.04375,
+        "train_sample_count": 10
+    },
+    "engine_idling": {
+        "optimal_mu": 0.014987959751016368,
+        "filter_length": 128,
+        "best_loss": 2.066892813606266,
+        "batch_avg_attenuation_db": 13.125258596797513,
+        "batch_avg_convergence_ms": 184.56875,
+        "train_sample_count": 10
+    },
+    "jackhammer": {
+        "optimal_mu": 0.06358446928682088,
+        "filter_length": 128,
+        "best_loss": -12.766966663799119,
+        "batch_avg_attenuation_db": 17.556341663799117,
+        "batch_avg_convergence_ms": 95.7875,
+        "train_sample_count": 10
+    },
+    "siren": {
+        "optimal_mu": 0.02752248716118292,
+        "filter_length": 128,
+        "best_loss": -2.593344653363644,
+        "batch_avg_attenuation_db": 13.058969653363643,
+        "batch_avg_convergence_ms": 209.3125,
+        "train_sample_count": 10
+    },
+    "street_music": {
+        "optimal_mu": 0.002851449092305731,
+        "filter_length": 128,
+        "best_loss": 16.80314772295641,
+        "batch_avg_attenuation_db": 8.280281972896091,
+        "batch_avg_convergence_ms": 298.5,
+        "train_sample_count": 10
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "file": "data/UrbanSound8K/audio/fold1/101415-3-0-2.wav",
+    "mu": 0.0059,
+    "filter_length": 128,
+    "attenuation_db": 13.502595973072404,
+    "attenuation_db_active": 13.967896943542295,
+    "convergence_time_ms": 41.5625,
+    "convergence_sample": 3823,
+    "peak_sample": 

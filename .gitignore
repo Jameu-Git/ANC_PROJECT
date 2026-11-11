@@ -1,0 +1,16 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+
+# VS Code editor settings
+.vscode/
+
+# Ignore massive raw audio files (exceeds GitHub file limits)
+data/UrbanSound8K/audio/
+
+# Intermediate feature dumps and temp files
+features/temp/
+results/temp/
+
+# Uncomment the line below if your .pkl files exceed 100 MB
+# models/*.pkl
