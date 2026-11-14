@@ -1,0 +1,18 @@
+{
+    "jackhammer": {
+        "optimal_mu": 0.02751804496272084,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 18.922632322554083,
+        "batch_avg_convergence_ms": 30.5,
+        "train_sample_count": 3,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms"
+    },
+    "siren": {
+        "optimal_mu": 0.02751804496272084,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 18.226020477085665,
+        "batch_avg_convergence_ms": 94.39583333333333,
+        "train_sample_count": 3,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms"
+    }
+}

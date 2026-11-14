@@ -48,6 +48,11 @@ def objective(trial, file_paths):
 
     batch_atts = []
     batch_convs = []
+    post_atts = []
+    post_convs = []
+    per_file_raw_att = []
+    per_file_raw_conv = []
+    per_file_status = []
 
     for path in file_paths:
         try:
@@ -65,6 +70,16 @@ def objective(trial, file_paths):
                 else 1000.0
             )
 
+            raw_conv = float(res["convergence_time_ms"]) if res["convergence_time_ms"] is not None else None
+            per_file_raw_att.append(att)
+            per_file_raw_conv.append(raw_conv)
+            if raw_conv is not None and att > 0:
+                per_file_status.append("converged")
+            elif raw_conv is None:
+                per_file_status.append("did not converge")
+            else:
+                per_file_status.append("negative attenuation")
+
             # If attenuation is zero or negative (or no convergence), mark as failure
             if att <= 0 or res["convergence_time_ms"] is None:
                 batch_atts.append(0.0)
@@ -73,17 +88,41 @@ def objective(trial, file_paths):
                 batch_atts.append(att)
                 batch_convs.append(conv)
 
+            # Post-hoc definition values
+            post_conv = float(res["convergence_time_ms"]) if res["convergence_time_ms"] else 1000.0
+            post_att = att
+            if post_att <= 0:
+                post_att = 0.0
+                post_conv = 1000.0
+            post_atts.append(post_att)
+            post_convs.append(post_conv)
+
         except Exception:
             # RuntimeError (divergence) or any other exception
+            per_file_raw_att.append(None)
+            per_file_raw_conv.append(None)
+            per_file_status.append("diverged")
+
             batch_atts.append(0.0)
             batch_convs.append(1000.0)
+
+            post_atts.append(0.0)
+            post_convs.append(1000.0)
 
     avg_att = sum(batch_atts) / len(batch_atts)
     avg_conv = sum(batch_convs) / len(batch_convs)
 
+    mean_att_post = float(np.mean(post_atts))
+    mean_conv_post = float(np.mean(post_convs))
+
     # Store for later inspection
     trial.set_user_attr("active_attenuation_db", avg_att)
     trial.set_user_attr("convergence_time_ms", avg_conv)
+    trial.set_user_attr("per_file_raw_attenuation", per_file_raw_att)
+    trial.set_user_attr("per_file_raw_convergence", per_file_raw_conv)
+    trial.set_user_attr("per_file_status", per_file_status)
+    trial.set_user_attr("post_hoc_attenuation_db", mean_att_post)
+    trial.set_user_attr("post_hoc_convergence_ms", mean_conv_post)
 
     return avg_att, avg_conv   # maximize attenuation, minimize convergence
 
@@ -155,29 +194,9 @@ def run_optimization():
         best_att = best_trial.values[0]
         best_conv = best_trial.values[1]
 
-        # Re‑evaluate on the training batch for accurate final numbers (optional but solid)
-        best_atts, best_convs = [], []
-        for path in file_paths:
-            try:
-                res = run_fxlms(
-                    filepath=path,
-                    mu=best_mu,
-                    filter_length=FIXED_FILTER_LENGTH,
-                    show_plots=False,
-                )
-                att = float(res["attenuation_db_active"])
-                conv = float(res["convergence_time_ms"]) if res["convergence_time_ms"] else 1000.0
-                if att <= 0:
-                    att = 0.0
-                    conv = 1000.0
-                best_atts.append(att)
-                best_convs.append(conv)
-            except Exception:
-                best_atts.append(0.0)
-                best_convs.append(1000.0)
-
-        mean_att = float(np.mean(best_atts))
-        mean_conv = float(np.mean(best_convs))
+        # Read final numbers directly from best_trial.user_attrs (avoids recomputation)
+        mean_att = float(best_trial.user_attrs["post_hoc_attenuation_db"])
+        mean_conv = float(best_trial.user_attrs["post_hoc_convergence_ms"])
 
         # 1. Lookup table (for live pipeline)
         optimal_lookup[category] = {

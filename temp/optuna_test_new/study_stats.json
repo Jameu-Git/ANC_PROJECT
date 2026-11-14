@@ -1,0 +1,36 @@
+{
+    "jackhammer": {
+        "train_files": [
+            "180937-7-1-15.wav",
+            "22883-7-39-0.wav",
+            "22883-7-43-2.wav"
+        ],
+        "trials": 5,
+        "k_samples": 3,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.02751804496272084,
+        "best_attenuation": 18.922632322554083,
+        "best_convergence": 30.5,
+        "pareto_front_size": 1,
+        "runtime_seconds": 9.3,
+        "timestamp": "STATIC_TIMESTAMP_FOR_DIFF"
+    },
+    "siren": {
+        "train_files": [
+            "43806-8-0-0.wav",
+            "24347-8-0-66.wav",
+            "105289-8-1-0.wav"
+        ],
+        "trials": 5,
+        "k_samples": 3,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.02751804496272084,
+        "best_attenuation": 18.226020477085665,
+        "best_convergence": 94.39583333333333,
+        "pareto_front_size": 1,
+        "runtime_seconds": 9.47,
+        "timestamp": "STATIC_TIMESTAMP_FOR_DIFF"
+    }
+}
