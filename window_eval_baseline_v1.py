@@ -1,0 +1,156 @@
+"""
+window_eval_baseline.py
+-----------------------
+Task 2: Apply the existing clip-level RF model (models/classifier.pkl),
+        UNCHANGED, to test-fold (9-10) windows for each C in {0.5, 1.0, 2.0}.
+
+Reports:
+  - Window-level accuracy per C
+  - Per-class recall per C
+  - Confusion matrix per C
+  - Saves results/windowed/baseline_transfer_eval.txt  and  .csv
+"""
+
+import os
+import sys
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.metrics import (accuracy_score, recall_score,
+                             confusion_matrix, classification_report)
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+FEAT_DIR    = "features"
+MODEL_PATH  = os.path.join("models", "classifier.pkl")
+LE_PATH     = os.path.join("models", "label_encoder.pkl")
+RESULTS_DIR = os.path.join("results", "windowed")
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+WINDOW_CONFIGS = [
+    {"C": 0.5,  "H": 0.1},
+    {"C": 1.0,  "H": 0.1},
+    {"C": 2.0,  "H": 0.1},
+]
+TEST_FOLDS = [9, 10]
+
+FEAT_COLS = ([f"mfcc_mean_{i}" for i in range(40)] +
+             [f"mfcc_std_{i}"  for i in range(40)])
+
+CLASSES = ["air_conditioner", "engine_idling", "jackhammer",
+           "siren", "street_music"]
+
+
+def load_model():
+    with open(MODEL_PATH, "rb") as f:
+        clf = joblib.load(f)
+    with open(LE_PATH, "rb") as f:
+        le = joblib.load(f)
+    print(f"Loaded model: {type(clf).__name__}  "
+          f"(n_features_in={clf.n_features_in_})")
+    print(f"Loaded label encoder: classes = {list(le.classes_)}")
+    return clf, le
+
+
+def eval_one_config(clf, le, C, H):
+    tag      = f"C{C}_H{int(H*1000)}"
+    csv_path = os.path.join(FEAT_DIR, f"windowed_{tag}.csv")
+    if not os.path.exists(csv_path):
+        print(f"  [SKIP] {csv_path} not found — run extract_window_features.py first")
+        return None
+
+    df = pd.read_csv(csv_path)
+    test_df = df[df["fold"].isin(TEST_FOLDS)].copy()
+    print(f"\n  Config {tag}: {len(df):,} total windows; "
+          f"{len(test_df):,} test-fold windows "
+          f"({len(test_df['slice_file_name'].unique())} clips)")
+
+    if len(test_df) == 0:
+        print("  No test windows — skipping.")
+        return None
+
+    X_test = test_df[FEAT_COLS].values
+    y_true_str = test_df["class"].values
+
+    # Encode labels using existing LabelEncoder
+    y_true = le.transform(y_true_str)
+    y_pred_encoded = clf.predict(X_test)
+
+    # pred may be int (encoded) or string depending on what was stored
+    # Handle both
+    try:
+        y_pred = le.transform(y_pred_encoded)      # if model returns strings
+    except Exception:
+        y_pred = y_pred_encoded                    # already encoded
+
+    acc = accuracy_score(y_true, y_pred)
+    recalls = recall_score(y_true, y_pred,
+                           labels=list(range(len(le.classes_))),
+                           average=None, zero_division=0)
+    cm = confusion_matrix(y_true, y_pred,
+                          labels=list(range(len(le.classes_))))
+    report = classification_report(y_true, y_pred,
+                                   target_names=le.classes_,
+                                   digits=4, zero_division=0)
+
+    print(f"  Window-level accuracy : {acc:.4f} ({acc*100:.2f}%)")
+    print(f"  Per-class recall:")
+    for cls, rec in zip(le.classes_, recalls):
+        print(f"    {cls:<20}: {rec:.4f}")
+    print(f"\n  Classification report:\n{report}")
+    print(f"  Confusion matrix (rows=true, cols=pred):")
+    cm_df = pd.DataFrame(cm, index=le.classes_, columns=le.classes_)
+    print(cm_df.to_string())
+
+    return {
+        "C": C, "H": H,
+        "n_test_windows": len(test_df),
+        "n_test_clips": len(test_df["slice_file_name"].unique()),
+        "window_accuracy": round(acc, 6),
+        **{f"recall_{cls}": round(r, 6)
+           for cls, r in zip(le.classes_, recalls)},
+    }
+
+
+def main():
+    print("=" * 70)
+    print("TASK 2: Clip-level model → windowed transfer evaluation")
+    print("=" * 70)
+
+    clf, le = load_model()
+    rows = []
+
+    for cfg in WINDOW_CONFIGS:
+        C, H = cfg["C"], cfg["H"]
+        print(f"\n{'─'*70}")
+        print(f"  Config: C={C}s  H={int(H*1000)}ms")
+        result = eval_one_config(clf, le, C, H)
+        if result:
+            rows.append(result)
+
+    if rows:
+        summary_df = pd.DataFrame(rows)
+        csv_out = os.path.join(RESULTS_DIR, "baseline_transfer_eval.csv")
+        summary_df.to_csv(csv_out, index=False)
+        print(f"\nSaved summary → {csv_out}")
+
+        txt_out = csv_out.replace(".csv", ".txt")
+        with open(txt_out, "w") as f:
+            f.write("BASELINE TRANSFER EVALUATION\n")
+            f.write("=" * 70 + "\n")
+            f.write("Existing clip-level RF model applied to windowed test features\n\n")
+            f.write(summary_df.to_string(index=False))
+            f.write("\n\nNote: Phase 4 clip-level accuracy was 80.22%\n")
+        print(f"Saved report   → {txt_out}")
+
+        print("\n" + "=" * 70)
+        print("SUMMARY TABLE (window-level accuracy by C):")
+        print("=" * 70)
+        print(summary_df[["C", "n_test_windows", "window_accuracy"]].to_string(index=False))
+
+    print("\n" + "=" * 70)
+    print("TASK 2 COMPLETE")
+    print("=" * 70)
+
+
+if __name__ == "__main__":
+    main()

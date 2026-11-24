@@ -1,0 +1,45 @@
+BASELINE OLD-MODEL TRANSFER EVALUATION (v2 - Fixed Feature Order)
+===========================================================================
+Evaluating classifier.pkl with named columns matching clf.feature_names_in_
+
+                            config   C   H  n_test_instances  n_test_clips  accuracy  recall_air_conditioner  recall_engine_idling  recall_jackhammer  recall_siren  recall_street_music
+Phase4_Control (mfcc_features.csv) 2.0 NaN               925           925  0.802162                0.530000              0.736264           0.960674      0.842424             0.960000
+                         C0.5_H100 0.5 0.1             14708           925  0.718928                0.518438              0.700722           0.937075      0.686252             0.771875
+                         C1.0_H100 1.0 0.1             10084           924  0.780048                0.523182              0.725588           0.950734      0.806633             0.916818
+                         C2.0_H100 2.0 0.1               905           905  0.801105                0.530000              0.740331           0.958084      0.847134             0.960000
+
+===========================================================================
+CONFUSION MATRICES:
+===========================================================================
+
+--- Phase4_Control ---
+                 air_conditioner  engine_idling  jackhammer  siren  street_music
+air_conditioner              106              3          45      6            40
+engine_idling                  8            134          31      4             5
+jackhammer                     4              3         171      0             0
+siren                          1              5           3    139            17
+street_music                   0              0           3      5           192
+
+--- C0.5_H100 ---
+                 air_conditioner  engine_idling  jackhammer  siren  street_music
+air_conditioner             1659            252         918     68           303
+engine_idling                161           2037         625     32            52
+jackhammer                    48            127        2621      0             1
+siren                        216            229         128   1787           244
+street_music                 165            109         273    183          2470
+
+--- C1.0_H100 ---
+                 air_conditioner  engine_idling  jackhammer  siren  street_music
+air_conditioner             1151             88         566     53           342
+engine_idling                 88           1449         377     23            60
+jackhammer                    17             72        1814      5             0
+siren                         50             70          39   1435           185
+street_music                  28             15          61     79          2017
+
+--- C2.0_H100 ---
+                 air_conditioner  engine_idling  jackhammer  siren  street_music
+air_conditioner              106              3          45      6            40
+engine_idling                  7            134          31      4             5
+jackhammer                     4              3         160      0             0
+siren                          0              5           3    133            16
+street_music                   0              0           3      5           192

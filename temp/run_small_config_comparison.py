@@ -18,7 +18,7 @@ import time
 import pandas as pd
 import numpy as np
 import optuna
-import optuna_tuner_old
+import optuna_tuner_V4
 import optuna_tuner
 
 CSV_PATH = os.path.join("data", "UrbanSound8K", "metadata", "UrbanSound8K.csv")

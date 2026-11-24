@@ -11,6 +11,7 @@ data/UrbanSound8K/audio/
 # Intermediate feature dumps and temp files
 features/temp/
 results/temp/
+features/windowed_*.csv
 
-# Uncomment the line below if your .pkl files exceed 100 MB
-# models/*.pkl
+# Exclude all trained models
+models/

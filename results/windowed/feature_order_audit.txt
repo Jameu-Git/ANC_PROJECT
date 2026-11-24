@@ -1,0 +1,33 @@
+FEATURE-ORDER AUDIT FOR ALL TRAINED MODELS
+===============================================================================================
+Model File                   | n_in  | has_names  | Order Type      | First 6 Features
+-----------------------------------------------------------------------------------------------
+models/classifier.pkl        | 80    | True       | Interleaved     | ['mfcc_mean_0', 'mfcc_std_0', 'mfcc_mean_1', 'mfcc_std_1', 'mfcc_mean_2', 'mfcc_std_2']
+ET_C0.5_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+ET_C1.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+ET_C2.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+HGBC_C0.5_H100.joblib        | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+HGBC_C1.0_H100.joblib        | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+HGBC_C2.0_H100.joblib        | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+LR_C0.5_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+LR_C1.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+LR_C2.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+RF_C0.5_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+RF_C1.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+RF_C2.0_H100.joblib          | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+SVM_C0.5_H100.joblib         | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+SVM_C1.0_H100.joblib         | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+SVM_C2.0_H100.joblib         | 80    | False      | Means-first     | ['mfcc_mean_0', 'mfcc_mean_1', 'mfcc_mean_2', 'mfcc_mean_3', 'mfcc_mean_4', 'mfcc_mean_5']
+
+===============================================================================================
+SUMMARY OF AUDIT FINDINGS:
+1. Old Model (models/classifier.pkl):
+   - Trained in classifier.py with pandas DataFrame: `feature_cols = [c for c in df.columns if c.startswith('mfcc_')]`.
+   - Order: INTERLEAVED ['mfcc_mean_0', 'mfcc_std_0', 'mfcc_mean_1', 'mfcc_std_1', ...].
+   - Has feature_names_in_: True (80 features).
+
+2. Windowed Models (15 models in models/windowed/):
+   - Trained in window_model_comparison.py on `X_train = train_df[FEAT_COLS].values`.
+   - FEAT_COLS defined as: `[mfcc_mean_{i} for i in range(40)] + [mfcc_std_{i} for i in range(40)]`.
+   - Order: MEANS-FIRST ['mfcc_mean_0'..'mfcc_mean_39', 'mfcc_std_0'..'mfcc_std_39].
+   - Has feature_names_in_: False (all trained on bare numpy ndarrays via `.values`).

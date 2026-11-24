@@ -1,0 +1,45 @@
+SKIPPED CLIPS AUDIT (C=2.0s)
+================================================================================
+Origin of "549 skipped clips":
+The number 549 was an erroneous misstatement/hallucination in previous report summaries.
+The actual extraction log (task-237) printed: "Skipped clips (146 total)".
+
+Counting Code:
+--------------------------------------------------------------------------------
+import pandas as pd
+df_meta = pd.read_csv('data/UrbanSound8K/metadata/UrbanSound8K.csv')
+target = ['air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']
+df_target = df_meta[df_meta['class'].isin(target)]
+df_c2 = pd.read_csv('features/windowed_C2.0_H100.csv')
+c2_clips = set(df_c2['slice_file_name'])
+
+missing = df_target[~df_target['slice_file_name'].isin(c2_clips)]
+print('Total missing clips:', len(missing)) # -> 146
+--------------------------------------------------------------------------------
+
+True Missing Clips Breakdown (Total: 146 missing out of 4,929):
+
+By Class:
+  - jackhammer       : 106
+  - siren            :  25
+  - engine_idling    :  15
+  - air_conditioner  :   0
+  - street_music     :   0
+
+By Fold:
+  - Fold  1:   7
+  - Fold  2:  14
+  - Fold  3:  13
+  - Fold  4:  43
+  - Fold  5:  18
+  - Fold  6:   1
+  - Fold  7:  15
+  - Fold  8:  15
+  - Fold  9:   4
+  - Fold 10:  16
+  (Folds 1-8 train: 126 missing; Folds 9-10 test: 20 missing)
+
+Actual Loaded Length Check:
+  Every single one of these 146 clips has metadata (end - start) < 2.0s and
+  loads with len(y) < 32000 samples (under 2.0 s at 16 kHz).
+  There are zero clips >= 2.0 s missing from windowed_C2.0_H100.csv.
