@@ -1,0 +1,87 @@
+=====================================================================================
+EXTRA METRICS REPORT: C=1.0s, H=100ms (Test Folds 9-10)
+=====================================================================================
+
+1. MODEL SIZES (Windows Explorer convention: 1 KB = 1024 B, 1 MB = 1024 KB):
+  RF_C1.0_H100.joblib   : 48,176,081 bytes | 47,046.95 KB | 45.94 MB
+  HGBC_C1.0_H100.joblib : 1,979,720 bytes | 1,933.32 KB | 1.89 MB
+  Compression ratio     : HGBC is 24.33x smaller than RF
+
+2. METRICS & CONFUSION MATRIX FOR RF_C1.0_H100 (Window Accuracy = 0.8003 / 80.03%):
+Class                | Precision  | Recall     | F1-Score   | Support 
+-----------------------------------------------------------------
+air_conditioner      | 0.8773     | 0.4777     | 0.6186     | 2200    
+engine_idling        | 0.9411     | 0.8167     | 0.8745     | 1997    
+jackhammer           | 0.7148     | 0.9513     | 0.8163     | 1908    
+siren                | 0.9322     | 0.8269     | 0.8764     | 1779    
+street_music         | 0.6924     | 0.9555     | 0.8029     | 2200    
+
+  Confusion Matrix (Raw Counts):
+  True \ Pred        air_condit engine_idl jackhammer      siren street_mus
+  air_conditioner          1051         39        572         12        526
+  engine_idling             118       1631        122          7        119
+  jackhammer                  6         43       1815         23         21
+  siren                      18         13          9       1471        268
+  street_music                5          7         21         65       2102
+
+  Confusion Matrix (Row-Normalized %):
+  True \ Pred (%)    air_condit engine_idl jackhammer      siren street_mus
+  air_conditioner        47.77%      1.77%     26.00%      0.55%     23.91%
+  engine_idling           5.91%     81.67%      6.11%      0.35%      5.96%
+  jackhammer              0.31%      2.25%     95.13%      1.21%      1.10%
+  siren                   1.01%      0.73%      0.51%     82.69%     15.06%
+  street_music            0.23%      0.32%      0.95%      2.95%     95.55%
+
+  Causal Smoothing Performance (RF_C1.0_H100):
+  Window Context (k)     | All-Windows Acc (10,084)  | Last-Window Acc (924 clips)
+  ---------------------------------------------------------------------------
+  No smoothing (k=1)     | 0.8003 (80.03%)       | 0.8095 (80.95%)
+  k = 3                  | 0.8037 (80.37%)       | 0.8052 (80.52%)
+  k = 5                  | 0.8049 (80.49%)       | 0.8052 (80.52%)
+  k = 10                 | 0.8060 (80.60%)       | 0.8128 (81.28%)
+
+2. METRICS & CONFUSION MATRIX FOR HGBC_C1.0_H100 (Window Accuracy = 0.7960 / 79.60%):
+Class                | Precision  | Recall     | F1-Score   | Support 
+-----------------------------------------------------------------
+air_conditioner      | 0.8427     | 0.4795     | 0.6112     | 2200    
+engine_idling        | 0.8680     | 0.8202     | 0.8435     | 1997    
+jackhammer           | 0.7368     | 0.9418     | 0.8268     | 1908    
+siren                | 0.9282     | 0.8286     | 0.8756     | 1779    
+street_music         | 0.7070     | 0.9377     | 0.8062     | 2200    
+
+  Confusion Matrix (Raw Counts):
+  True \ Pred        air_condit engine_idl jackhammer      siren street_mus
+  air_conditioner          1055        173        520         10        442
+  engine_idling             107       1638         94          1        157
+  jackhammer                 13         53       1797         19         26
+  siren                      66          8          1       1474        230
+  street_music               11         15         27         84       2063
+
+  Confusion Matrix (Row-Normalized %):
+  True \ Pred (%)    air_condit engine_idl jackhammer      siren street_mus
+  air_conditioner        47.95%      7.86%     23.64%      0.45%     20.09%
+  engine_idling           5.36%     82.02%      4.71%      0.05%      7.86%
+  jackhammer              0.68%      2.78%     94.18%      1.00%      1.36%
+  siren                   3.71%      0.45%      0.06%     82.86%     12.93%
+  street_music            0.50%      0.68%      1.23%      3.82%     93.77%
+
+  Causal Smoothing Performance (HGBC_C1.0_H100):
+  Window Context (k)     | All-Windows Acc (10,084)  | Last-Window Acc (924 clips)
+  ---------------------------------------------------------------------------
+  No smoothing (k=1)     | 0.7960 (79.60%)       | 0.7976 (79.76%)
+  k = 3                  | 0.7969 (79.69%)       | 0.7944 (79.44%)
+  k = 5                  | 0.7990 (79.90%)       | 0.7987 (79.87%)
+  k = 10                 | 0.8011 (80.11%)       | 0.8074 (80.74%)
+
+=====================================================================================
+3. TIMING & LATENCY PROFILING (Median of 200 repetitions on 1.0 s window / shape (1, 80)):
+=====================================================================================
+  Feature extraction per window (raw audio -> MFCC mean+std) : 5.302 ms
+  RF predict_proba (default n_jobs=-1, multi-process pool)   : 26.983 ms
+  RF predict_proba (n_jobs=1, single thread)                 : 8.527 ms
+  HGBC predict_proba                                         : 9.422 ms
+
+  Total Pipeline Latency (Extraction + Inference) vs 100 ms Hop Budget:
+  - RF (n_jobs=1)  : 13.829 ms  (13.8% of 100ms budget)
+  - RF (n_jobs=-1) : 32.285 ms  (32.3% of 100ms budget)
+  - HGBC           : 14.724 ms  (14.7% of 100ms budget)

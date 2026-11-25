@@ -14,4 +14,7 @@ results/temp/
 features/windowed_*.csv
 
 # Exclude all trained models
-models/
+models/classifier.pkl
+models/label_encoder.pkl
+models/windowed/*.joblib
+!models/final/

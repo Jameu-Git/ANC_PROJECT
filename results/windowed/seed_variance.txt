@@ -1,0 +1,67 @@
+=====================================================================================
+PART 1: SEED & COLUMN-ORDER VARIANCE (mfcc_features.csv on C=2.0 common clips)
+=====================================================================================
+Train clips: 3878 | Test clips: 905 | Classes: ['air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']
+Same train row order as windowed_C2.0_H100.csv: True
+
+Order          | Seed  | Test Acc   | AirCond Recall
+----------------------------------------------------
+interleaved    | 0     | 0.8088     | 0.6300        
+interleaved    | 1     | 0.8044     | 0.5650        
+interleaved    | 2     | 0.8155     | 0.5850        
+interleaved    | 3     | 0.8177     | 0.5900        
+interleaved    | 4     | 0.8199     | 0.5200        
+interleaved    | 42    | 0.8420     | 0.6500        
+  -> interleaved  summary (n=6): Test Acc = 0.8180 +/- 0.0131 (ddof=1) [ddof=0: 0.0119], AirCond Recall = 0.5900 +/- 0.0464
+
+means_first    | 0     | 0.8066     | 0.5700        
+means_first    | 1     | 0.8188     | 0.6000        
+means_first    | 2     | 0.8177     | 0.6250        
+means_first    | 3     | 0.8033     | 0.6050        
+means_first    | 4     | 0.8387     | 0.6350        
+means_first    | 42    | 0.8099     | 0.6200        
+  -> means_first  summary (n=6): Test Acc = 0.8158 +/- 0.0127 (ddof=1) [ddof=0: 0.0116], AirCond Recall = 0.6092 +/- 0.0231
+
+=====================================================================================
+PART 2: RF HYPERPARAMETERS (classifier.py vs window_model_comparison.py)
+=====================================================================================
+Hyperparameter             | classifier.pkl     | RF_C2.0_H100       | Diff?
+--------------------------------------------------------------------------
+n_estimators               | 100                | 100                | False
+max_depth                  | None               | None               | False
+class_weight               | None               | None               | False
+max_features               | sqrt               | sqrt               | False
+min_samples_split          | 2                  | 2                  | False
+min_samples_leaf           | 1                  | 1                  | False
+min_weight_fraction_leaf   | 0.0                | 0.0                | False
+max_leaf_nodes             | None               | None               | False
+min_impurity_decrease      | 0.0                | 0.0                | False
+bootstrap                  | True               | True               | False
+oob_score                  | False              | False              | False
+max_samples                | None               | None               | False
+criterion                  | gini               | gini               | False
+random_state               | 42                 | 42                 | False
+n_jobs                     | -1                 | -1                 | False
+All differing get_params() keys across entire dict: []
+
+=====================================================================================
+PART 3: C=1.0 WINDOWED SEED VARIANCE (RF & HGBC, means-first, seeds 0-4)
+=====================================================================================
+C=1.0 Train windows: 43,054 | Test windows: 10,084
+
+Model    | Seed  | Test Window Acc  | AirCond Recall | Fit Time
+-----------------------------------------------------------------
+RF       | 0     | 0.7897           | 0.4405         | 10.3s
+RF       | 1     | 0.8043           | 0.5082         | 10.3s
+RF       | 2     | 0.7869           | 0.4250         | 10.6s
+RF       | 3     | 0.7956           | 0.4523         | 10.6s
+RF       | 4     | 0.7911           | 0.4536         | 12.2s
+  -> RF     C=1.0 summary (n=5): Test Acc = 0.7935 +/- 0.0068 (ddof=1) [ddof=0: 0.0061], range=[0.7869, 0.8043]
+
+HGBC     | 0     | 0.7973           | 0.5073         | 21.9s
+HGBC     | 1     | 0.8033           | 0.4886         | 12.8s
+HGBC     | 2     | 0.7973           | 0.4791         | 12.9s
+HGBC     | 3     | 0.7936           | 0.4627         | 13.1s
+HGBC     | 4     | 0.7978           | 0.4986         | 14.4s
+  -> HGBC   C=1.0 summary (n=5): Test Acc = 0.7979 +/- 0.0034 (ddof=1) [ddof=0: 0.0031], range=[0.7936, 0.8033]
+
