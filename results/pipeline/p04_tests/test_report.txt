@@ -1,0 +1,112 @@
+mu_global = 0.016242004498666092
+mu_table[air_conditioner] = 0.03402584646976291
+mu_table[engine_idling] = 0.014035680695928343
+mu_table[jackhammer] = 0.06245446210070417
+mu_table[siren] = 0.02751804496272084
+mu_table[street_music] = 0.0032197691575725365
+train files: 50
+AC clips: 184805-0-0-104.wav (len 32000), 47160-0-0-3.wav (len 32000), dtype float32
+
+=== T1 Exact reproduction vs run_fxlms ===
+  air_conditioner  184805-0-0-104.wav     mu=table  (0.0340258) len=32000 x.dtype=float32 equal=True
+  air_conditioner  184805-0-0-104.wav     mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  air_conditioner  47160-0-0-3.wav        mu=table  (0.0340258) len=32000 x.dtype=float32 equal=True
+  air_conditioner  47160-0-0-3.wav        mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  engine_idling    17578-5-0-5.wav        mu=table  (0.0140357) len=32000 x.dtype=float32 equal=True
+  engine_idling    17578-5-0-5.wav        mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  engine_idling    21187-5-0-0.wav        mu=table  (0.0140357) len=19520 x.dtype=float32 equal=True
+  engine_idling    21187-5-0-0.wav        mu=0.0059 (0.0059) len=19520 x.dtype=float32 equal=True
+  jackhammer       180937-7-1-15.wav      mu=table  (0.0624545) len=32000 x.dtype=float32 equal=True
+  jackhammer       180937-7-1-15.wav      mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  jackhammer       22883-7-39-0.wav       mu=table  (0.0624545) len=32000 x.dtype=float32 equal=True
+  jackhammer       22883-7-39-0.wav       mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  siren            43806-8-0-0.wav        mu=table  (0.027518) len=32000 x.dtype=float32 equal=True
+  siren            43806-8-0-0.wav        mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  siren            24347-8-0-66.wav       mu=table  (0.027518) len=32000 x.dtype=float32 equal=True
+  siren            24347-8-0-66.wav       mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  street_music     194458-9-0-34.wav      mu=table  (0.00321977) len=32000 x.dtype=float32 equal=True
+  street_music     194458-9-0-34.wav      mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+  street_music     61790-9-1-20.wav       mu=table  (0.00321977) len=32000 x.dtype=float32 equal=True
+  street_music     61790-9-1-20.wav       mu=0.0059 (0.0059) len=32000 x.dtype=float32 equal=True
+[PASS] T1: 20/20 cases array_equal on e, W, d_all; failures=[]
+
+=== T1b Divergence reproduction (36263-9-0-13.wav at mu_global) ===
+  run_fxlms RuntimeError message: 'FxLMS diverged at sample 184: Error magnitude exploded (|e| = 10.35).'
+  FxLMSDiverged: sample=184 abs_e=10.348438277926515 reason=error_bound len(e_partial)=185 message='FxLMS diverged at sample 184: Error magnitude exploded (|e| = 10.35).'
+[PASS] T1b: run_fxlms sample=184 |e|=10.35; simulate sample=184 |e|=10.35; messages identical=True; e_partial len=185
+
+=== T2 State continuity (weights untouched by a swap) ===
+  n=32000, s=16240, mu1=0.016242004498666092, mu2=0.06245446210070417
+  one-call vs two-call: e equal=True (32000 samples), final W equal=True
+  W carried into 2nd call nonzero=True (no reset)
+  vs constant mu1: e equal at 0..16240=True; first differing index=16246
+[PASS] T2: e/W one-call==two-call; prefix 0..16240 equal; first diff vs const mu1 = 16246
+
+=== T3 Scheduling with scripted predictions ===
+  scripted windows: 31 (t = 16000..64000)
+  periodic k=3             applied=[(19440, 'air_conditioner'), (29040, 'jackhammer')] not_applied=[] mu_arr equal=True -> True
+  periodic k=1             applied=[(16240, 'air_conditioner'), (21040, 'jackhammer'), (24240, 'air_conditioner'), (25840, 'jackhammer'), (30640, 'siren'), (32240, 'jackhammer')] not_applied=[(64240, 'air_conditioner')] mu_arr equal=True -> True
+  one_shot                 applied=[(16240, 'air_conditioner')] not_applied=[] mu_arr equal=True -> True
+  true_class               applied=[(16240, 'air_conditioner'), (32000, 'street_music')] not_applied=[] mu_arr equal=True -> True
+  periodic k=3 hop 3200: windows=16, first applied swap=[22640] -> True
+  applied - t == 240 for 12/12 logged swaps (periodic k=3, k=1, one_shot, hop 3200)
+  mu actually used: k=3 run diverged at 33862; e equal at 0..19440=True; first differing index=19446
+[PASS] T3: 7/7 checks; first diff (k=3 vs const) = 19446
+
+=== T4 Start-up identity with FrozenClassifier ===
+  windows classified: 31 (t = 16000..64000, hop 1600)
+  predicted sequence: air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner street_music street_music jackhammer jackhammer jackhammer air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner air_conditioner
+  tuned_fixed          status=completed e[0..16240] identical=True first diff vs tuned_fixed=None swaps=[]
+  one_shot             status=completed e[0..16240] identical=True first diff vs tuned_fixed=16246 swaps=[(16240, 'air_conditioner')]
+  periodic             status=diverged  e[0..16240] identical=True first diff vs tuned_fixed=19446 swaps=[(19440, 'air_conditioner'), (43440, 'jackhammer'), (48240, 'air_conditioner')]
+  true_class           status=completed e[0..16240] identical=True first diff vs tuned_fixed=16246 swaps=[(16240, 'air_conditioner')]
+  periodic_unsmoothed  status=diverged  e[0..16240] identical=True first diff vs tuned_fixed=16246 swaps=[(16240, 'air_conditioner'), (37040, 'street_music'), (40240, 'jackhammer'), (45040, 'air_conditioner')]
+  fixed_0.0059 status=completed first index differing from tuned_fixed=18
+[PASS] T4: 5/5 runs identical at 0..16240; fixed_0.0059 first diff=18; statuses={'fixed_0.0059': 'completed', 'tuned_fixed': 'completed', 'one_shot': 'completed', 'periodic': 'diverged', 'true_class': 'completed', 'periodic_unsmoothed': 'diverged'}
+
+=== T5 Divergence handling ===
+  huge: status=diverged record={'sample': 1587, 'time_s': 0.0991875, 'abs_e': 10.430486696956695, 'reason': 'error_bound', 'message': 'FxLMS diverged at sample 1587: Error magnitude exploded (|e| = 10.43).', 'mu_in_use': 5.0, 'last_swap_applied': None, 'time_since_last_swap_s': None, 'active_class': None} len(e)=1588
+  tuned_fixed: status=completed len(e)=32000
+  huge with boundaries: segment_index=0 true_class=air_conditioner -> True
+  2-D x (shape (2, 32000)): run_all raised 'ValueError: x must be 1-D, got shape (2, 32000)' -> True
+[PASS] T5: huge diverged at sample 1587 (error_bound), tuned_fixed completed; 2-D x raised=True
+
+=== T6 Determinism (repeat T4 with fresh predictions) ===
+  fixed_0.0059         identical=True
+  tuned_fixed          identical=True
+  one_shot             identical=True
+  periodic             identical=True
+  true_class           identical=True
+  periodic_unsmoothed  identical=True
+  predictions identical (t, class, probabilities): True (31 windows)
+[PASS] T6: 31 predictions identical=True; 6/6 runs identical
+
+=== T7 Timing (informational; not part of PASS logic) ===
+  note: Desktop CPU, single window per call, threadpool_limits(1), FrozenClassifier.predict_proba (feature extraction + inference). 5 warm-up calls excluded. Not embedded figures.
+  cpu: AMD64 Family 23 Model 17 Stepping 0, AuthenticAMD
+  python: 3.10.20
+  predict_proba_calls: 301
+  median_ms: 11.602799990214407
+  p95_ms: 21.516599925234914
+  p99_ms: 34.23829993698746
+  max_ms: 52.980000036768615
+  calls_over_15ms: 32
+  share_over_15ms: 0.10631229235880399
+  simulate_samples: 64000
+  simulate_repeats: 3
+  simulate_median_s: 1.4739086999325082
+  simulate_samples_per_s: 43421.95687082288
+
+=== T8 Re-hash protected files ===
+[PASS] T8: 9/9 files unchanged; changed=[]
+
+=== SUMMARY ===
+T1: PASS
+T1b: PASS
+T2: PASS
+T3: PASS
+T4: PASS
+T5: PASS
+T6: PASS
+T8: PASS
+8/8 tests passed (T7 timing is informational)

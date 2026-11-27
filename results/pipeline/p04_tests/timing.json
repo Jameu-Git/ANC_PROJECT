@@ -1,0 +1,16 @@
+{
+  "note": "Desktop CPU, single window per call, threadpool_limits(1), FrozenClassifier.predict_proba (feature extraction + inference). 5 warm-up calls excluded. Not embedded figures.",
+  "cpu": "AMD64 Family 23 Model 17 Stepping 0, AuthenticAMD",
+  "python": "3.10.20",
+  "predict_proba_calls": 301,
+  "median_ms": 11.602799990214407,
+  "p95_ms": 21.516599925234914,
+  "p99_ms": 34.23829993698746,
+  "max_ms": 52.980000036768615,
+  "calls_over_15ms": 32,
+  "share_over_15ms": 0.10631229235880399,
+  "simulate_samples": 64000,
+  "simulate_repeats": 3,
+  "simulate_median_s": 1.4739086999325082,
+  "simulate_samples_per_s": 43421.95687082288
+}
