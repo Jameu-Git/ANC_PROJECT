@@ -1,0 +1,95 @@
+{
+    "optimal_mu": 0.016242004498666092,
+    "filter_length": 128,
+    "selection_criterion": "min convergence (no trial met threshold)",
+    "fallback_used": true,
+    "selected_trial_number": 92,
+    "n_trials_meeting_constraint": 0,
+    "n_trials_with_diverged_file": 74,
+    "search_time_batch_attenuation_db": 11.629770770688205,
+    "search_time_batch_convergence_ms": 258.39,
+    "post_hoc_batch_attenuation_db": 11.899556880564706,
+    "post_hoc_batch_convergence_ms": 258.39,
+    "pareto_front_size": 5,
+    "seed": 42,
+    "n_trials": 100,
+    "sampler": "TPESampler",
+    "mu_floor": 1e-05,
+    "mu_ceiling": 0.5,
+    "n_files": 50,
+    "train_files": {
+        "air_conditioner": [
+            "184805-0-0-104.wav",
+            "47160-0-0-3.wav",
+            "50901-0-1-0.wav",
+            "195969-0-0-22.wav",
+            "177726-0-0-28.wav",
+            "202516-0-0-5.wav",
+            "189987-0-0-0.wav",
+            "178686-0-0-67.wav",
+            "73524-0-0-74.wav",
+            "134717-0-0-8.wav"
+        ],
+        "engine_idling": [
+            "17578-5-0-5.wav",
+            "21187-5-0-0.wav",
+            "22885-5-0-0.wav",
+            "201652-5-3-1.wav",
+            "15544-5-0-15.wav",
+            "201652-5-5-4.wav",
+            "195451-5-0-15.wav",
+            "17578-5-0-3.wav",
+            "50668-5-0-0.wav",
+            "111386-5-1-4.wav"
+        ],
+        "jackhammer": [
+            "180937-7-1-15.wav",
+            "22883-7-39-0.wav",
+            "22883-7-43-2.wav",
+            "203929-7-3-2.wav",
+            "171305-7-8-1.wav",
+            "203929-7-5-6.wav",
+            "188823-7-6-0.wav",
+            "180937-7-0-6.wav",
+            "54697-7-0-3.wav",
+            "119809-7-0-1.wav"
+        ],
+        "siren": [
+            "43806-8-0-0.wav",
+            "24347-8-0-66.wav",
+            "105289-8-1-0.wav",
+            "159747-8-0-0.wav",
+            "135160-8-0-6.wav",
+            "159742-8-0-14.wav",
+            "117181-8-0-5.wav",
+            "159754-8-1-0.wav",
+            "159752-8-2-2.wav",
+            "159751-8-0-2.wav"
+        ],
+        "street_music": [
+            "194458-9-0-34.wav",
+            "61790-9-1-20.wav",
+            "61791-9-1-41.wav",
+            "41364-9-0-27.wav",
+            "172315-9-0-224.wav",
+            "44325-9-0-18.wav",
+            "36263-9-0-13.wav",
+            "194310-9-0-8.wav",
+            "78326-9-0-6.wav",
+            "132016-9-0-14.wav"
+        ]
+    },
+    "study_runtime_seconds": 3332.22,
+    "timestamp": "2026-11-27T23:26:49.104873",
+    "versions": {
+        "python": "3.10.20",
+        "numpy": "2.2.6",
+        "optuna": "4.9.0",
+        "librosa": "0.11.0",
+        "pandas": "2.3.3"
+    },
+    "sha256": {
+        "optuna_tuner.py": "6ada176cb1038b41e740c28c91eca116f368424d5347b3ea8139732cef380917",
+        "baseline_fxlms.py": "1f9d05b5196985feb3e03d0940e72441d379c69f2c8c1ae4acfe81f1304236b8"
+    }
+}

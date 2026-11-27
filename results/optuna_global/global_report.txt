@@ -1,0 +1,18 @@
+TUNING FILES ONLY — NOT A TEST RESULT
+
+Global mu = 0.016242004498666092 (one value for all classes); table mu = per-class values from results/optuna/optimal_params.json
+Attenuation (dB) and convergence (ms) are post-hoc batch means over 10 files per class; failed files count as 0 dB and, if diverged or non-positive, 1000 ms.
+
+class            mu set            mu  converged   att dB   conv ms  diverged
+air_conditioner  table     0.03402585      10/10   14.060    177.04         0
+air_conditioner  global    0.01624200      10/10   12.153    219.70         0
+engine_idling    table     0.01403568       9/10   13.287    190.39         0
+engine_idling    global    0.01624200       9/10   11.980    179.55         0
+jackhammer       table     0.06245446      10/10   17.547     96.05         0
+jackhammer       global    0.01624200      10/10   12.957    243.01         0
+siren            table     0.02751804      10/10   13.059    209.31         0
+siren            global    0.01624200      10/10   11.644    230.06         0
+street_music     table     0.00321977       8/10    7.016    298.18         0
+street_music     global    0.01624200       8/10   10.764    419.63         1
+ALL (50 files)   table                     47/50   12.994    194.19         0
+ALL (50 files)   global                    47/50   11.900    258.39         1

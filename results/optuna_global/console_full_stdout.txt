@@ -1,0 +1,66 @@
+[2026-11-27T22:30:33] === run start, mode: full ===
+[2026-11-27T22:30:33] Reusing existing protected hashes: 64 files
+[2026-11-27T22:30:35] Constants verified: {'N_TRIALS': 100, 'SEED': 42, 'MAX_MU_CEILING': 0.5, 'FIXED_FILTER_LENGTH': 128, 'MAX_ACCEPTABLE_CONVERGENCE_MS': 200.0}
+[2026-11-27T22:30:40] Step 1 PASS: 50 unique files match train_files (names and order); all load, non-empty, finite
+[2026-11-27T22:30:40] Folds of the 50 files: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[2026-11-27T22:30:40] Step 2: reproduction gate
+class                table mu      att dB      stored     conv ms      stored   |d att|  |d conv|  result
+[2026-11-27T22:30:48] gate/air_conditioner: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:30:48] air_conditioner    0.03402585   14.059541   14.059541   177.04375   177.04375   0.0e+00   0.0e+00  PASS
+[2026-11-27T22:30:55] gate/engine_idling: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:30:55] engine_idling      0.01403568   13.286768   13.286768   190.38750   190.38750   0.0e+00   0.0e+00  PASS
+[2026-11-27T22:31:02] gate/jackhammer: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:31:02] jackhammer         0.06245446   17.546933   17.546933    96.05000    96.05000   0.0e+00   0.0e+00  PASS
+[2026-11-27T22:31:09] gate/siren: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:31:09] siren              0.02751804   13.058659   13.058659   209.31250   209.31250   0.0e+00   0.0e+00  PASS
+[2026-11-27T22:31:16] gate/street_music: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:31:16] street_music       0.00321977    7.016054    7.016054   298.18125   298.18125   0.0e+00   0.0e+00  PASS
+[2026-11-27T22:31:16] gate stage: no unexpected exceptions (0 divergences so far)
+[2026-11-27T22:31:16] Gate PASS (5/5) in 36.2 s; estimated full run ~ 62.1 min
+[2026-11-27T22:31:16] TUNING STARTED: 100 trials x 50 files, seed 42
+[2026-11-27T22:36:23] trial 10/100 done, 307 s elapsed, 56 divergences so far, 0 unexpected
+[2026-11-27T22:41:19] trial 20/100 done, 603 s elapsed, 124 divergences so far, 0 unexpected
+[2026-11-27T22:46:25] trial 30/100 done, 909 s elapsed, 162 divergences so far, 0 unexpected
+[2026-11-27T22:51:15] trial 40/100 done, 1199 s elapsed, 230 divergences so far, 0 unexpected
+[2026-11-27T22:56:24] trial 50/100 done, 1508 s elapsed, 277 divergences so far, 0 unexpected
+[2026-11-27T23:02:17] trial 60/100 done, 1861 s elapsed, 340 divergences so far, 0 unexpected
+[2026-11-27T23:08:25] trial 70/100 done, 2229 s elapsed, 373 divergences so far, 0 unexpected
+[2026-11-27T23:14:31] trial 80/100 done, 2595 s elapsed, 420 divergences so far, 0 unexpected
+[2026-11-27T23:20:21] trial 90/100 done, 2945 s elapsed, 496 divergences so far, 0 unexpected
+[2026-11-27T23:26:48] trial 100/100 done, 3332 s elapsed, 515 divergences so far, 0 unexpected
+[2026-11-27T23:26:48] Study finished in 3332.2 s
+[2026-11-27T23:26:48] tuning stage: no unexpected exceptions (515 divergences so far)
+[2026-11-27T23:26:50] Selected trial 92: mu=0.016242004498666092, fallback=True, meeting constraint=0
+[2026-11-27T23:26:58] per-class/air_conditioner: no unexpected exceptions (515 divergences so far)
+[2026-11-27T23:27:05] per-class/engine_idling: no unexpected exceptions (515 divergences so far)
+[2026-11-27T23:27:14] per-class/jackhammer: no unexpected exceptions (515 divergences so far)
+[2026-11-27T23:27:21] per-class/siren: no unexpected exceptions (515 divergences so far)
+[2026-11-27T23:27:28] per-class/street_music: no unexpected exceptions (516 divergences so far)
+TUNING FILES ONLY — NOT A TEST RESULT
+
+Global mu = 0.016242004498666092 (one value for all classes); table mu = per-class values from results/optuna/optimal_params.json
+Attenuation (dB) and convergence (ms) are post-hoc batch means over 10 files per class; failed files count as 0 dB and, if diverged or non-positive, 1000 ms.
+
+class            mu set            mu  converged   att dB   conv ms  diverged
+air_conditioner  table     0.03402585      10/10   14.060    177.04         0
+air_conditioner  global    0.01624200      10/10   12.153    219.70         0
+engine_idling    table     0.01403568       9/10   13.287    190.39         0
+engine_idling    global    0.01624200       9/10   11.980    179.55         0
+jackhammer       table     0.06245446      10/10   17.547     96.05         0
+jackhammer       global    0.01624200      10/10   12.957    243.01         0
+siren            table     0.02751804      10/10   13.059    209.31         0
+siren            global    0.01624200      10/10   11.644    230.06         0
+street_music     table     0.00321977       8/10    7.016    298.18         0
+street_music     global    0.01624200       8/10   10.764    419.63         1
+ALL (50 files)   table                     47/50   12.994    194.19         0
+ALL (50 files)   global                    47/50   11.900    258.39         1
+[2026-11-27T23:27:28] per-class stage: no unexpected exceptions (516 divergences so far)
+[2026-11-27T23:28:08] check 5a: no unexpected exceptions (517 divergences so far)
+[2026-11-27T23:28:08] Check 5a PASS: objective values (11.629770770688205, 258.39) and all 7 user_attrs equal trial 92
+[2026-11-27T23:28:08] Check 5b PASS: CSV rule picks trial 92; 0 rows meet constraint
+[2026-11-27T23:28:08] mu / floor = 1624.2x; ceiling / mu = 30.78x
+[2026-11-27T23:28:08] Search-time: 11.6298 dB, 258.3900 ms
+[2026-11-27T23:28:08] Post-hoc   : 11.8996 dB, 258.3900 ms
+[2026-11-27T23:28:08] Trials with >=1 diverged file: 74/100
+[2026-11-27T23:28:08] Hash check: PASS: 64 protected files before, 64 now | changed: 0 | missing: 0 | added  : 0
+[2026-11-27T23:28:08] === run end, mode: full, exit code 0 ===
