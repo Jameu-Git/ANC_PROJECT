@@ -124,5 +124,13 @@
     "test_accuracy_5seed_mean": 0.7979,
     "test_accuracy_5seed_std": 0.0034
   },
-  "mu_lookup_table": "results/optuna/optimal_params.json"
+  "mu_lookup_table": "results/optuna/optimal_params.json",
+  "environment": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "librosa": "0.11.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  }
 }

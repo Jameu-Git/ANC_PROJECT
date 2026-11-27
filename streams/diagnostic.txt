@@ -1,0 +1,50 @@
+STREAM CLASSIFIER DIAGNOSTIC (report only)
+window 16000 samples, hop 1600, window-level accuracy, threadpool_limits(1)
+
+windows: 2720; pure 2180; mixed 540
+
+pure-window accuracy overall: 0.8294 (1808/2180)
+per class (true label):
+  air_conditioner  0.8123 (316/389)
+  engine_idling    0.5991 (269/449)
+  jackhammer       0.9683 (489/505)
+  siren            0.8664 (415/479)
+  street_music     0.8911 (319/358)
+per family:
+  all5             0.8389 (1250/1490)
+  triplet          0.7733 (348/450)
+  confusion        0.8750 (210/240)
+
+confusion matrix, pure windows (rows = true, columns = predicted, counts)
+                     air_conditio  engine_idlin    jackhammer         siren  street_music
+  air_conditioner             316            13            19             0            41
+  engine_idling                 4           269           102             0            74
+  jackhammer                    9             1           489             0             6
+  siren                        13             0             0           415            51
+  street_music                  2             2            21            14           319
+
+pure-window accuracy by source time of the window
+  0-2s      overall      0.8318 (623/749)
+            air_conditioner  0.8284 (111/134)
+            engine_idling    0.6266 (99/158)
+            jackhammer       0.9767 (168/172)
+            siren            0.8415 (138/164)
+            street_music     0.8843 (107/121)
+  2-4s      overall      0.8416 (627/745)
+            air_conditioner  0.8321 (109/131)
+            engine_idling    0.5817 (89/153)
+            jackhammer       0.9714 (170/175)
+            siren            0.9193 (148/161)
+            street_music     0.8880 (111/125)
+  straddle  overall      0.8134 (558/686)
+            air_conditioner  0.7742 (96/124)
+            engine_idling    0.5870 (81/138)
+            jackhammer       0.9557 (151/158)
+            siren            0.8377 (129/154)
+            street_music     0.9018 (101/112)
+
+detection lag (first of >= 3 consecutive new-class windows; end_sample - boundary; excludes decision latency)
+  all boundaries              : boundaries 54; detected 50; never 4; lag ms median 725.0, min 75.0, max 2225.0
+  already new before boundary : 1 of 54
+  without those               : boundaries 53; detected 49; never 4; lag ms median 775.0, min 75.0, max 2225.0
+  only those                  : boundaries 1; detected 1; never 0; lag ms median 175.0, min 175.0, max 175.0

@@ -1,0 +1,1135 @@
+{
+  "sr": 16000,
+  "segment_samples": 64000,
+  "crossfade_samples": 800,
+  "seed": 42,
+  "class_names": [
+    "air_conditioner",
+    "engine_idling",
+    "jackhammer",
+    "siren",
+    "street_music"
+  ],
+  "streams": [
+    {
+      "name": "A_00",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "1d9004d37ba1e73c8f24348639a42656358c31a88fedf6729777296e317b5dd5",
+      "segments": [
+        {
+          "class": "air_conditioner",
+          "file": "189988-0-0-5.wav",
+          "fold": 9,
+          "fsID": 189988,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.32727527618408203,
+          "rms_0_2s": 0.07560792637337252,
+          "rms_2_4s": 0.07862242262691187
+        },
+        {
+          "class": "jackhammer",
+          "file": "98859-7-2-5.wav",
+          "fold": 9,
+          "fsID": 98859,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.6390403509140015,
+          "rms_0_2s": 0.06147963784880611,
+          "rms_2_4s": 0.07488631847339518
+        },
+        {
+          "class": "siren",
+          "file": "88121-8-0-0.wav",
+          "fold": 10,
+          "fsID": 88121,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.01482878066599369,
+          "rms_0_2s": 0.0032586651749490657,
+          "rms_2_4s": 0.0031309246847508513
+        },
+        {
+          "class": "engine_idling",
+          "file": "12812-5-0-2.wav",
+          "fold": 9,
+          "fsID": 12812,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.9952731132507324,
+          "rms_0_2s": 0.2114804374275291,
+          "rms_2_4s": 0.19968981023532587
+        },
+        {
+          "class": "street_music",
+          "file": "155242-9-0-4.wav",
+          "fold": 9,
+          "fsID": 155242,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.6108264923095703,
+          "rms_0_2s": 0.1262087298402528,
+          "rms_2_4s": 0.12326999140383232
+        }
+      ]
+    },
+    {
+      "name": "A_01",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "fda979282ebd74289d4ae756a1549be429a9157cffd69617fcbc0dec43595603",
+      "segments": [
+        {
+          "class": "siren",
+          "file": "208652-8-0-0.wav",
+          "fold": 10,
+          "fsID": 208652,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.04858286678791046,
+          "rms_0_2s": 0.006262208491640724,
+          "rms_2_4s": 0.006795663077202425
+        },
+        {
+          "class": "engine_idling",
+          "file": "22882-5-0-0.wav",
+          "fold": 9,
+          "fsID": 22882,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.32963624596595764,
+          "rms_0_2s": 0.04726315170693002,
+          "rms_2_4s": 0.05022916203593339
+        },
+        {
+          "class": "jackhammer",
+          "file": "162134-7-11-4.wav",
+          "fold": 10,
+          "fsID": 162134,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.8060892820358276,
+          "rms_0_2s": 0.09627934444346997,
+          "rms_2_4s": 0.08148388811972417
+        },
+        {
+          "class": "air_conditioner",
+          "file": "189989-0-0-0.wav",
+          "fold": 9,
+          "fsID": 189989,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.34167182445526123,
+          "rms_0_2s": 0.08315352528563323,
+          "rms_2_4s": 0.07538294173019769
+        },
+        {
+          "class": "street_music",
+          "file": "136558-9-1-39.wav",
+          "fold": 10,
+          "fsID": 136558,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.6238105297088623,
+          "rms_0_2s": 0.10002803513369828,
+          "rms_2_4s": 0.06352342874332709
+        }
+      ]
+    },
+    {
+      "name": "A_02",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "5768da5b9f210130854c2030800a8d22997702779b79ca65f603281a69ccb0a1",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "18592-5-0-3.wav",
+          "fold": 9,
+          "fsID": 18592,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.0930107906460762,
+          "rms_0_2s": 0.035100233844339045,
+          "rms_2_4s": 0.0372946669342702
+        },
+        {
+          "class": "air_conditioner",
+          "file": "101729-0-0-21.wav",
+          "fold": 9,
+          "fsID": 101729,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.8633166551589966,
+          "rms_0_2s": 0.10572983256060488,
+          "rms_2_4s": 0.10263654612905024
+        },
+        {
+          "class": "jackhammer",
+          "file": "105029-7-2-14.wav",
+          "fold": 9,
+          "fsID": 105029,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.5349128842353821,
+          "rms_0_2s": 0.054796085149636006,
+          "rms_2_4s": 0.053486456241711236
+        },
+        {
+          "class": "siren",
+          "file": "157866-8-0-19.wav",
+          "fold": 9,
+          "fsID": 157866,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.6675766706466675,
+          "rms_0_2s": 0.18602501332938376,
+          "rms_2_4s": 0.184829944565248
+        },
+        {
+          "class": "street_music",
+          "file": "145390-9-0-13.wav",
+          "fold": 9,
+          "fsID": 145390,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.8881383538246155,
+          "rms_0_2s": 0.13372405676405874,
+          "rms_2_4s": 0.08440070750798621
+        }
+      ]
+    },
+    {
+      "name": "A_03",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "cb3e8af1c94abd5845c83fb4f87ada0311cbe835204b53a58c87bdc6458767c4",
+      "segments": [
+        {
+          "class": "air_conditioner",
+          "file": "83502-0-0-6.wav",
+          "fold": 10,
+          "fsID": 83502,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.2529468834400177,
+          "rms_0_2s": 0.023323680168918618,
+          "rms_2_4s": 0.021473760455590747
+        },
+        {
+          "class": "street_music",
+          "file": "77901-9-0-4.wav",
+          "fold": 10,
+          "fsID": 77901,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.573355495929718,
+          "rms_0_2s": 0.07772849259763086,
+          "rms_2_4s": 0.06444442787235262
+        },
+        {
+          "class": "jackhammer",
+          "file": "178261-7-1-0.wav",
+          "fold": 10,
+          "fsID": 178261,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.5770356059074402,
+          "rms_0_2s": 0.11779938318400962,
+          "rms_2_4s": 0.09898143424126134
+        },
+        {
+          "class": "siren",
+          "file": "159748-8-2-3.wav",
+          "fold": 9,
+          "fsID": 159748,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.12060470134019852,
+          "rms_0_2s": 0.0238951469679515,
+          "rms_2_4s": 0.023648788613701396
+        },
+        {
+          "class": "engine_idling",
+          "file": "119449-5-0-4.wav",
+          "fold": 9,
+          "fsID": 119449,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.2078421711921692,
+          "rms_0_2s": 0.08883504538431121,
+          "rms_2_4s": 0.08907934860744861
+        }
+      ]
+    },
+    {
+      "name": "A_04",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "64ef145414a6a75afdd68d51769512d4bc068eb694f1262ccb4b6c3121a1cfb5",
+      "segments": [
+        {
+          "class": "siren",
+          "file": "159744-8-0-5.wav",
+          "fold": 9,
+          "fsID": 159744,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.02730320766568184,
+          "rms_0_2s": 0.0029213887593235845,
+          "rms_2_4s": 0.005557616298968961
+        },
+        {
+          "class": "jackhammer",
+          "file": "188813-7-11-1.wav",
+          "fold": 10,
+          "fsID": 188813,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.09444111585617065,
+          "rms_0_2s": 0.010539966587559731,
+          "rms_2_4s": 0.01118159711966364
+        },
+        {
+          "class": "street_music",
+          "file": "185374-9-0-60.wav",
+          "fold": 9,
+          "fsID": 185374,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.2873297333717346,
+          "rms_0_2s": 0.05360917877290643,
+          "rms_2_4s": 0.03935700646443886
+        },
+        {
+          "class": "air_conditioner",
+          "file": "167464-0-0-20.wav",
+          "fold": 10,
+          "fsID": 167464,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.3236367702484131,
+          "rms_0_2s": 0.06442253426901691,
+          "rms_2_4s": 0.06193352866692095
+        },
+        {
+          "class": "engine_idling",
+          "file": "106014-5-0-1.wav",
+          "fold": 10,
+          "fsID": 106014,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.2474818229675293,
+          "rms_0_2s": 0.06754781874414817,
+          "rms_2_4s": 0.06190445858922333
+        }
+      ]
+    },
+    {
+      "name": "A_05",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "53f6bf6015a8b17d6d5be18888521a09813199c6433787e6c6aa9a6cc35c5fd2",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "118558-5-2-0.wav",
+          "fold": 10,
+          "fsID": 118558,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.1627224087715149,
+          "rms_0_2s": 0.04159093528564044,
+          "rms_2_4s": 0.028279650565978674
+        },
+        {
+          "class": "air_conditioner",
+          "file": "189985-0-0-4.wav",
+          "fold": 10,
+          "fsID": 189985,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.3927021622657776,
+          "rms_0_2s": 0.08917954221879427,
+          "rms_2_4s": 0.08819533557078532
+        },
+        {
+          "class": "jackhammer",
+          "file": "34050-7-6-0.wav",
+          "fold": 10,
+          "fsID": 34050,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.2673446238040924,
+          "rms_0_2s": 0.037894022363931926,
+          "rms_2_4s": 0.03256222331014954
+        },
+        {
+          "class": "street_music",
+          "file": "83195-9-0-7.wav",
+          "fold": 10,
+          "fsID": 83195,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.6379725337028503,
+          "rms_0_2s": 0.13816695284187383,
+          "rms_2_4s": 0.13524250240823876
+        },
+        {
+          "class": "siren",
+          "file": "66601-8-0-2.wav",
+          "fold": 9,
+          "fsID": 66601,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.10800876468420029,
+          "rms_0_2s": 0.024600792682033985,
+          "rms_2_4s": 0.02440465987982154
+        }
+      ]
+    },
+    {
+      "name": "A_06",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "21239381298a5df8c8a8580e5c3de5641a816825d9fd8d3739ee7342745e3452",
+      "segments": [
+        {
+          "class": "street_music",
+          "file": "117889-9-0-36.wav",
+          "fold": 10,
+          "fsID": 117889,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.10424815118312836,
+          "rms_0_2s": 0.021688000275630556,
+          "rms_2_4s": 0.016058670585988255
+        },
+        {
+          "class": "jackhammer",
+          "file": "98859-7-2-4.wav",
+          "fold": 9,
+          "fsID": 98859,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.650659441947937,
+          "rms_0_2s": 0.09606440670881183,
+          "rms_2_4s": 0.06147959096060789
+        },
+        {
+          "class": "air_conditioner",
+          "file": "165454-0-0-1.wav",
+          "fold": 9,
+          "fsID": 165454,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.146712526679039,
+          "rms_0_2s": 0.04261389469329967,
+          "rms_2_4s": 0.04160910178874959
+        },
+        {
+          "class": "siren",
+          "file": "159755-8-0-3.wav",
+          "fold": 9,
+          "fsID": 159755,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.09682890772819519,
+          "rms_0_2s": 0.007074755601660775,
+          "rms_2_4s": 0.03441638326797806
+        },
+        {
+          "class": "engine_idling",
+          "file": "103249-5-0-11.wav",
+          "fold": 9,
+          "fsID": 103249,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.05905216932296753,
+          "rms_0_2s": 0.017941637086701986,
+          "rms_2_4s": 0.018885255107197133
+        }
+      ]
+    },
+    {
+      "name": "A_07",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "b9cac47b68833701d60422885d8e073a9bbd4556361f68bccdb06de71ea85e75",
+      "segments": [
+        {
+          "class": "jackhammer",
+          "file": "162134-7-8-5.wav",
+          "fold": 10,
+          "fsID": 162134,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.6350281238555908,
+          "rms_0_2s": 0.091988809828214,
+          "rms_2_4s": 0.09567073437495875
+        },
+        {
+          "class": "siren",
+          "file": "74364-8-1-0.wav",
+          "fold": 10,
+          "fsID": 74364,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.08426371216773987,
+          "rms_0_2s": 0.0120428190329518,
+          "rms_2_4s": 0.007588791820095787
+        },
+        {
+          "class": "engine_idling",
+          "file": "39856-5-0-4.wav",
+          "fold": 9,
+          "fsID": 39856,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 1.3174744844436646,
+          "rms_0_2s": 0.4397581114993374,
+          "rms_2_4s": 0.4012808385311855
+        },
+        {
+          "class": "air_conditioner",
+          "file": "189982-0-0-18.wav",
+          "fold": 10,
+          "fsID": 189982,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.36588960886001587,
+          "rms_0_2s": 0.08529464540961884,
+          "rms_2_4s": 0.087991581057343
+        },
+        {
+          "class": "street_music",
+          "file": "152570-9-1-42.wav",
+          "fold": 9,
+          "fsID": 152570,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.09852663427591324,
+          "rms_0_2s": 0.023301143149647912,
+          "rms_2_4s": 0.024406814783701766
+        }
+      ]
+    },
+    {
+      "name": "A_08",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "b312149a16d8475d63565e3eb93a5612e3763115833287c79d281864471834bd",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "187075-5-0-0.wav",
+          "fold": 9,
+          "fsID": 187075,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.18297196924686432,
+          "rms_0_2s": 0.03561535704156442,
+          "rms_2_4s": 0.04655184379832173
+        },
+        {
+          "class": "air_conditioner",
+          "file": "79089-0-0-138.wav",
+          "fold": 9,
+          "fsID": 79089,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.42811962962150574,
+          "rms_0_2s": 0.04493582463261901,
+          "rms_2_4s": 0.07460389849146204
+        },
+        {
+          "class": "jackhammer",
+          "file": "105029-7-1-10.wav",
+          "fold": 9,
+          "fsID": 105029,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.5971313714981079,
+          "rms_0_2s": 0.05775636341074406,
+          "rms_2_4s": 0.05401139885513172
+        },
+        {
+          "class": "siren",
+          "file": "159745-8-1-2.wav",
+          "fold": 9,
+          "fsID": 159745,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.01799006015062332,
+          "rms_0_2s": 0.004401756339280275,
+          "rms_2_4s": 0.002611131138127005
+        },
+        {
+          "class": "street_music",
+          "file": "14527-9-0-2.wav",
+          "fold": 9,
+          "fsID": 14527,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.1147482693195343,
+          "rms_0_2s": 0.024140665552729635,
+          "rms_2_4s": 0.022826839531451284
+        }
+      ]
+    },
+    {
+      "name": "A_09",
+      "family": "all5",
+      "length_samples": 316800,
+      "length_s": 19.8,
+      "npz_sha256": "19c7fb51b64c9691e7ee8839a51994bb54844df9d2f19641dce7914ad4532900",
+      "segments": [
+        {
+          "class": "siren",
+          "file": "93567-8-0-5.wav",
+          "fold": 10,
+          "fsID": 93567,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.2668831944465637,
+          "rms_0_2s": 0.052618223590945326,
+          "rms_2_4s": 0.05786707992021985
+        },
+        {
+          "class": "jackhammer",
+          "file": "178261-7-2-0.wav",
+          "fold": 10,
+          "fsID": 178261,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.6755338907241821,
+          "rms_0_2s": 0.13341668052090386,
+          "rms_2_4s": 0.07684367410120717
+        },
+        {
+          "class": "street_music",
+          "file": "203424-9-0-26.wav",
+          "fold": 10,
+          "fsID": 203424,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 189600,
+          "peak_abs": 0.6962671279907227,
+          "rms_0_2s": 0.09992444102154077,
+          "rms_2_4s": 0.09285817993347804
+        },
+        {
+          "class": "engine_idling",
+          "file": "102857-5-0-19.wav",
+          "fold": 10,
+          "fsID": 102857,
+          "stream_start": 189600,
+          "stream_end": 253600,
+          "pure_start": 190400,
+          "pure_end": 252800,
+          "peak_abs": 0.32985398173332214,
+          "rms_0_2s": 0.12865428952173985,
+          "rms_2_4s": 0.12949539867979928
+        },
+        {
+          "class": "air_conditioner",
+          "file": "119067-0-0-1.wav",
+          "fold": 10,
+          "fsID": 119067,
+          "stream_start": 252800,
+          "stream_end": 316800,
+          "pure_start": 253600,
+          "pure_end": 316800,
+          "peak_abs": 0.03242858126759529,
+          "rms_0_2s": 0.009083952868476112,
+          "rms_2_4s": 0.0087980278763539
+        }
+      ]
+    },
+    {
+      "name": "B_00",
+      "family": "triplet",
+      "length_samples": 190400,
+      "length_s": 11.9,
+      "npz_sha256": "3ed671e68e2d7e46f34811f9e0a00967ff47380212a5b8c3ac4fdec0832d0e8a",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "103438-5-0-1.wav",
+          "fold": 10,
+          "fsID": 103438,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.20260067284107208,
+          "rms_0_2s": 0.03867012290910998,
+          "rms_2_4s": 0.04412655375245648
+        },
+        {
+          "class": "siren",
+          "file": "165166-8-0-1.wav",
+          "fold": 10,
+          "fsID": 165166,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 1.024780511856079,
+          "rms_0_2s": 0.05681226686538494,
+          "rms_2_4s": 0.1890684806679671
+        },
+        {
+          "class": "jackhammer",
+          "file": "188813-7-10-3.wav",
+          "fold": 10,
+          "fsID": 188813,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 190400,
+          "peak_abs": 0.10428775101900101,
+          "rms_0_2s": 0.009916196401354759,
+          "rms_2_4s": 0.008988633257444869
+        }
+      ]
+    },
+    {
+      "name": "B_01",
+      "family": "triplet",
+      "length_samples": 190400,
+      "length_s": 11.9,
+      "npz_sha256": "cca5f835940f11a6aac2a9d64fcf5c0268254c717e98fdf48cff1839bb9f7471",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "200786-5-1-3.wav",
+          "fold": 10,
+          "fsID": 200786,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.24994193017482758,
+          "rms_0_2s": 0.04000406359991398,
+          "rms_2_4s": 0.03890924793829071
+        },
+        {
+          "class": "siren",
+          "file": "88121-8-0-3.wav",
+          "fold": 10,
+          "fsID": 88121,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.040744632482528687,
+          "rms_0_2s": 0.005035920993647663,
+          "rms_2_4s": 0.00636567135626282
+        },
+        {
+          "class": "jackhammer",
+          "file": "98859-7-2-1.wav",
+          "fold": 9,
+          "fsID": 98859,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 190400,
+          "peak_abs": 0.49787408113479614,
+          "rms_0_2s": 0.07965471913419248,
+          "rms_2_4s": 0.06650521577313778
+        }
+      ]
+    },
+    {
+      "name": "B_02",
+      "family": "triplet",
+      "length_samples": 190400,
+      "length_s": 11.9,
+      "npz_sha256": "e5e735aecc36999aff48fc36e9b6546986dc29216dbd42deee2904e5a632ba3e",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "39847-5-0-4.wav",
+          "fold": 10,
+          "fsID": 39847,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 1.2760469913482666,
+          "rms_0_2s": 0.4487613823088278,
+          "rms_2_4s": 0.4505616681035422
+        },
+        {
+          "class": "siren",
+          "file": "157866-8-0-0.wav",
+          "fold": 9,
+          "fsID": 157866,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.6675126552581787,
+          "rms_0_2s": 0.18783574530915648,
+          "rms_2_4s": 0.18482237448563338
+        },
+        {
+          "class": "jackhammer",
+          "file": "162134-7-10-1.wav",
+          "fold": 10,
+          "fsID": 162134,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 190400,
+          "peak_abs": 0.627161979675293,
+          "rms_0_2s": 0.0850111137933136,
+          "rms_2_4s": 0.09177512708349175
+        }
+      ]
+    },
+    {
+      "name": "B_03",
+      "family": "triplet",
+      "length_samples": 190400,
+      "length_s": 11.9,
+      "npz_sha256": "dd8e0ba5f35b097712165f3d08212df971761cf7ae33771cfc949369dbdda831",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "62567-5-0-9.wav",
+          "fold": 9,
+          "fsID": 62567,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.6370449066162109,
+          "rms_0_2s": 0.1355385880358836,
+          "rms_2_4s": 0.21947577928509637
+        },
+        {
+          "class": "siren",
+          "file": "159748-8-0-4.wav",
+          "fold": 9,
+          "fsID": 159748,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.09837672114372253,
+          "rms_0_2s": 0.02303105984361524,
+          "rms_2_4s": 0.022775393339762914
+        },
+        {
+          "class": "jackhammer",
+          "file": "105029-7-3-3.wav",
+          "fold": 9,
+          "fsID": 105029,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 190400,
+          "peak_abs": 0.4045814871788025,
+          "rms_0_2s": 0.04717518811260227,
+          "rms_2_4s": 0.04894342820700903
+        }
+      ]
+    },
+    {
+      "name": "B_04",
+      "family": "triplet",
+      "length_samples": 190400,
+      "length_s": 11.9,
+      "npz_sha256": "cf7936e0afbd741c3f28683a8ccf6ca6a3137e48092bb8baa5b04b2382da57b1",
+      "segments": [
+        {
+          "class": "engine_idling",
+          "file": "12812-5-0-0.wav",
+          "fold": 9,
+          "fsID": 12812,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.9942251443862915,
+          "rms_0_2s": 0.1932601675389697,
+          "rms_2_4s": 0.21421646850674708
+        },
+        {
+          "class": "siren",
+          "file": "159744-8-0-11.wav",
+          "fold": 9,
+          "fsID": 159744,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 126400,
+          "peak_abs": 0.06848235428333282,
+          "rms_0_2s": 0.01668136510177422,
+          "rms_2_4s": 0.004308126110185509
+        },
+        {
+          "class": "jackhammer",
+          "file": "178261-7-3-2.wav",
+          "fold": 10,
+          "fsID": 178261,
+          "stream_start": 126400,
+          "stream_end": 190400,
+          "pure_start": 127200,
+          "pure_end": 190400,
+          "peak_abs": 0.41900819540023804,
+          "rms_0_2s": 0.07858745065798697,
+          "rms_2_4s": 0.08411859392984239
+        }
+      ]
+    },
+    {
+      "name": "C_00",
+      "family": "confusion",
+      "length_samples": 127200,
+      "length_s": 7.95,
+      "npz_sha256": "0da7db164a4a22942622de22d6bd30eb018113972c6bda44882a6ac187a1fdef",
+      "segments": [
+        {
+          "class": "air_conditioner",
+          "file": "75743-0-0-22.wav",
+          "fold": 9,
+          "fsID": 75743,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.07202820479869843,
+          "rms_0_2s": 0.01603649900615232,
+          "rms_2_4s": 0.01637767693094929
+        },
+        {
+          "class": "jackhammer",
+          "file": "188813-7-10-0.wav",
+          "fold": 10,
+          "fsID": 188813,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 127200,
+          "peak_abs": 0.10160395503044128,
+          "rms_0_2s": 0.012953614220501503,
+          "rms_2_4s": 0.011453722045000522
+        }
+      ]
+    },
+    {
+      "name": "C_01",
+      "family": "confusion",
+      "length_samples": 127200,
+      "length_s": 7.95,
+      "npz_sha256": "c0e7a87502d46ca6d839221351bb2ba031baaa503b02873d67d1629ae8265e68",
+      "segments": [
+        {
+          "class": "jackhammer",
+          "file": "98859-7-2-3.wav",
+          "fold": 9,
+          "fsID": 98859,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.6506593227386475,
+          "rms_0_2s": 0.059623824463203856,
+          "rms_2_4s": 0.09606426192853373
+        },
+        {
+          "class": "air_conditioner",
+          "file": "189988-0-0-4.wav",
+          "fold": 9,
+          "fsID": 189988,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 127200,
+          "peak_abs": 0.29148921370506287,
+          "rms_0_2s": 0.0773846945006435,
+          "rms_2_4s": 0.07560825561790625
+        }
+      ]
+    },
+    {
+      "name": "C_02",
+      "family": "confusion",
+      "length_samples": 127200,
+      "length_s": 7.95,
+      "npz_sha256": "57813de3847944ac65ef69c4356c15255c74ddc9d6c3d18309eb0123ea89f14e",
+      "segments": [
+        {
+          "class": "air_conditioner",
+          "file": "189989-0-0-2.wav",
+          "fold": 9,
+          "fsID": 189989,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.3669792413711548,
+          "rms_0_2s": 0.07821749874799329,
+          "rms_2_4s": 0.0737195148048942
+        },
+        {
+          "class": "street_music",
+          "file": "171406-9-0-7.wav",
+          "fold": 9,
+          "fsID": 171406,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 127200,
+          "peak_abs": 0.04012462496757507,
+          "rms_0_2s": 0.008888432616465766,
+          "rms_2_4s": 0.009144539819292731
+        }
+      ]
+    },
+    {
+      "name": "C_03",
+      "family": "confusion",
+      "length_samples": 127200,
+      "length_s": 7.95,
+      "npz_sha256": "5774bca3c91086b9f89acbd8a27d5827868e06a9c3634df69af28358b7292666",
+      "segments": [
+        {
+          "class": "siren",
+          "file": "66601-8-0-3.wav",
+          "fold": 9,
+          "fsID": 66601,
+          "stream_start": 0,
+          "stream_end": 64000,
+          "pure_start": 0,
+          "pure_end": 63200,
+          "peak_abs": 0.08929502964019775,
+          "rms_0_2s": 0.02440452241258037,
+          "rms_2_4s": 0.01962116518206631
+        },
+        {
+          "class": "street_music",
+          "file": "172519-9-0-10.wav",
+          "fold": 10,
+          "fsID": 172519,
+          "stream_start": 63200,
+          "stream_end": 127200,
+          "pure_start": 64000,
+          "pure_end": 127200,
+          "peak_abs": 0.7060298919677734,
+          "rms_0_2s": 0.09156547031939151,
+          "rms_2_4s": 0.10053394611956219
+        }
+      ]
+    }
+  ]
+}

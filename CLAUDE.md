@@ -18,7 +18,7 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise. Slow loop: every ~100 
 1. **Do not modify, move or delete existing files** unless the task explicitly says so. Write new files instead. Never touch `models/classifier.pkl`, `models/label_encoder.pkl`, `results/optuna/optimal_params.json`, or anything in `models/final/` unless told to.
 2. **Do not retrain or re-tune** anything (classifier, Optuna μ table) unless explicitly asked.
 3. **Classifier access only via `FrozenClassifier`** in `classifier_runtime.py` (project root; it loads the model and config from `models/final/`). Never hand-build feature vectors. Reason: the old Phase 4 model expects interleaved columns (mean_0, std_0, mean_1, …), while all windowed models expect means-first order; a wrong order silently drops accuracy (0.80 → 0.24). Call inference inside `threadpoolctl.threadpool_limits(1)`.
-4. Audio input to the classifier is a float array in [-1, 1] at 16 kHz.
+4. 4. Audio is a float array at 16 kHz on librosa's nominal [-1, 1] scale. Do not clip or rescale; a few loud clips exceed 1.
 5. **Folds 1–8 are for training/selection; folds 9–10 are for reporting only.** The 50 μ-tuning files (listed in `results/optuna/study_stats.json`, `train_files`) must not appear in test streams.
 6. **Never commit** `models/windowed/*.joblib` (about 661 MB; two files exceed GitHub's 100 MB limit). `models/windowed/feature_columns.json` is tracked on purpose. Do not run `git commit` or `git push` unless I ask. Before any commit, show me `git status` and the file list.
 7. Do not delete files. If something should be removed, tell me and I will do it.
