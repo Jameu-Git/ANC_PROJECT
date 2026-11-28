@@ -1,0 +1,12 @@
+PASS  M1 nr_db: 9/9 cases
+PASS  M2 segment_spans / segment_nr: 13/13 cases
+PASS  M3 transition_settled: 11/11 cases
+PASS  M4 worse_than_off: 16/16 cases
+PASS  M5 time_to_threshold: 29/29 cases
+PASS  M6 early_nr: 5/5 cases
+PASS  M7 compare_times / compare_early: 16/16 cases
+PASS  M8 class_verdicts: 10/10 cases
+PASS  M9 choose_threshold: 7/7 cases
+PASS  M10 segment_differences: 11/11 cases
+PASS  M11 evaluate_run: 85/85 cases
+TOTAL: 212/212 cases pass; ALL PASS
