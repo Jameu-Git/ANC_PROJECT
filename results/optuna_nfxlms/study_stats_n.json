@@ -1,0 +1,250 @@
+{
+    "air_conditioner": {
+        "train_files": [
+            "184805-0-0-104.wav",
+            "47160-0-0-3.wav",
+            "50901-0-1-0.wav",
+            "195969-0-0-22.wav",
+            "177726-0-0-28.wav",
+            "202516-0-0-5.wav",
+            "189987-0-0-0.wav",
+            "178686-0-0-67.wav",
+            "73524-0-0-74.wav",
+            "134717-0-0-8.wav"
+        ],
+        "trials": 100,
+        "k_samples": 10,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.16598161435678999,
+        "best_attenuation": 25.468800736684297,
+        "best_convergence": 56.31875,
+        "selected_trial_number": 72,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 72,
+        "pareto_front_size": 9,
+        "runtime_seconds": 189.35,
+        "timestamp": "2026-11-28T23:12:07.609349",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "engine_idling": {
+        "train_files": [
+            "17578-5-0-5.wav",
+            "21187-5-0-0.wav",
+            "22885-5-0-0.wav",
+            "201652-5-3-1.wav",
+            "15544-5-0-15.wav",
+            "201652-5-5-4.wav",
+            "195451-5-0-15.wav",
+            "17578-5-0-3.wav",
+            "50668-5-0-0.wav",
+            "111386-5-1-4.wav"
+        ],
+        "trials": 100,
+        "k_samples": 10,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.17822060104691761,
+        "best_attenuation": 25.808951280874673,
+        "best_convergence": 128.85625,
+        "selected_trial_number": 91,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 39,
+        "pareto_front_size": 3,
+        "runtime_seconds": 184.41,
+        "timestamp": "2026-11-28T23:15:12.075972",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "jackhammer": {
+        "train_files": [
+            "180937-7-1-15.wav",
+            "22883-7-39-0.wav",
+            "22883-7-43-2.wav",
+            "203929-7-3-2.wav",
+            "171305-7-8-1.wav",
+            "203929-7-5-6.wav",
+            "188823-7-6-0.wav",
+            "180937-7-0-6.wav",
+            "54697-7-0-3.wav",
+            "119809-7-0-1.wav"
+        ],
+        "trials": 100,
+        "k_samples": 10,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.19542367311863307,
+        "best_attenuation": 24.881015372197293,
+        "best_convergence": 32.49375,
+        "selected_trial_number": 82,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 60,
+        "pareto_front_size": 11,
+        "runtime_seconds": 231.69,
+        "timestamp": "2026-11-28T23:19:03.830445",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "siren": {
+        "train_files": [
+            "43806-8-0-0.wav",
+            "24347-8-0-66.wav",
+            "105289-8-1-0.wav",
+            "159747-8-0-0.wav",
+            "135160-8-0-6.wav",
+            "159742-8-0-14.wav",
+            "117181-8-0-5.wav",
+            "159754-8-1-0.wav",
+            "159752-8-2-2.wav",
+            "159751-8-0-2.wav"
+        ],
+        "trials": 100,
+        "k_samples": 10,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.18458564742235703,
+        "best_attenuation": 27.039686312011593,
+        "best_convergence": 32.66875,
+        "selected_trial_number": 61,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 59,
+        "pareto_front_size": 11,
+        "runtime_seconds": 238.38,
+        "timestamp": "2026-11-28T23:23:02.278538",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "street_music": {
+        "train_files": [
+            "194458-9-0-34.wav",
+            "61790-9-1-20.wav",
+            "61791-9-1-41.wav",
+            "41364-9-0-27.wav",
+            "172315-9-0-224.wav",
+            "44325-9-0-18.wav",
+            "36263-9-0-13.wav",
+            "194310-9-0-8.wav",
+            "78326-9-0-6.wav",
+            "132016-9-0-14.wav"
+        ],
+        "trials": 100,
+        "k_samples": 10,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.18029132161525183,
+        "best_attenuation": 26.468535451210204,
+        "best_convergence": 24.63125,
+        "selected_trial_number": 79,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 58,
+        "pareto_front_size": 8,
+        "runtime_seconds": 215.64,
+        "timestamp": "2026-11-28T23:26:37.986607",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "global": {
+        "train_files": {
+            "air_conditioner": [
+                "184805-0-0-104.wav",
+                "47160-0-0-3.wav",
+                "50901-0-1-0.wav",
+                "195969-0-0-22.wav",
+                "177726-0-0-28.wav",
+                "202516-0-0-5.wav",
+                "189987-0-0-0.wav",
+                "178686-0-0-67.wav",
+                "73524-0-0-74.wav",
+                "134717-0-0-8.wav"
+            ],
+            "engine_idling": [
+                "17578-5-0-5.wav",
+                "21187-5-0-0.wav",
+                "22885-5-0-0.wav",
+                "201652-5-3-1.wav",
+                "15544-5-0-15.wav",
+                "201652-5-5-4.wav",
+                "195451-5-0-15.wav",
+                "17578-5-0-3.wav",
+                "50668-5-0-0.wav",
+                "111386-5-1-4.wav"
+            ],
+            "jackhammer": [
+                "180937-7-1-15.wav",
+                "22883-7-39-0.wav",
+                "22883-7-43-2.wav",
+                "203929-7-3-2.wav",
+                "171305-7-8-1.wav",
+                "203929-7-5-6.wav",
+                "188823-7-6-0.wav",
+                "180937-7-0-6.wav",
+                "54697-7-0-3.wav",
+                "119809-7-0-1.wav"
+            ],
+            "siren": [
+                "43806-8-0-0.wav",
+                "24347-8-0-66.wav",
+                "105289-8-1-0.wav",
+                "159747-8-0-0.wav",
+                "135160-8-0-6.wav",
+                "159742-8-0-14.wav",
+                "117181-8-0-5.wav",
+                "159754-8-1-0.wav",
+                "159752-8-2-2.wav",
+                "159751-8-0-2.wav"
+            ],
+            "street_music": [
+                "194458-9-0-34.wav",
+                "61790-9-1-20.wav",
+                "61791-9-1-41.wav",
+                "41364-9-0-27.wav",
+                "172315-9-0-224.wav",
+                "44325-9-0-18.wav",
+                "36263-9-0-13.wav",
+                "194310-9-0-8.wav",
+                "78326-9-0-6.wav",
+                "132016-9-0-14.wav"
+            ]
+        },
+        "trials": 100,
+        "k_samples": 50,
+        "sampler": "TPESampler",
+        "seed": 42,
+        "best_mu": 0.1788101219120661,
+        "best_attenuation": 25.865798419792906,
+        "best_convergence": 53.69875,
+        "selected_trial_number": 91,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "n_trials_meeting_constraint": 53,
+        "pareto_front_size": 4,
+        "runtime_seconds": 686.04,
+        "timestamp": "2026-11-28T23:38:04.140771",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    }
+}

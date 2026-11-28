@@ -1,0 +1,131 @@
+[2026-11-28T23:07:56] === P09 full run start ===
+[2026-11-28T23:07:56] Saved hashes of 92 protected files -> results\optuna_nfxlms\hashes_before.json
+[2026-11-28T23:07:58] Constants verified: {'N_TRIALS': 100, 'SEED': 42, 'K_TRAIN_SAMPLES': 10, 'FIXED_FILTER_LENGTH': 128, 'MAX_ACCEPTABLE_CONVERGENCE_MS': 200.0}; DELTA=0.000128; mu~ range=[0.0001, 1.0] (log)
+[2026-11-28T23:08:02] Files PASS: 5 x 10 = 50 unique files equal study_stats train_files and df.sample(n=10, random_state=42) (names and order); all load, non-empty, finite
+[2026-11-28T23:08:02] Folds of the 50 files: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[2026-11-28T23:08:02] G1: normalize=False at each stored optimal_mu, 10 files per class (stored keys: batch_avg_attenuation_db, batch_avg_convergence_ms)
+class                        optimal_mu           post att dB                stored     d    post conv ms        stored     d  div  result
+air_conditioner     0.03402584646976291    14.059540986251292    14.059540986251292     0       177.04375     177.04375     0    0  PASS
+engine_idling      0.014035680695928343    13.286768200746701    13.286768200746701     0        190.3875      190.3875     0    0  PASS
+jackhammer          0.06245446210070417    17.546932726928315    17.546932726928315     0           96.05         96.05     0    0  PASS
+siren               0.02751804496272084       13.058659220681       13.058659220681     0        209.3125      209.3125     0    0  PASS
+street_music      0.0032197691575725365     7.016054208789451     7.016054208789451     0       298.18125     298.18125     0    0  PASS
+[2026-11-28T23:08:21] G1 PASS: 5 cases checked (19.1 s)
+[2026-11-28T23:08:21] G2: normalize=False at mu_global=0.016242004498666092 on all 50 files
+  post_hoc_batch_attenuation_db      computed 11.899556880564706     stored 11.899556880564706     diff 0.0  PASS
+  post_hoc_batch_convergence_ms      computed 258.39                 stored 258.39                 diff 0.0  PASS
+  search_time_batch_attenuation_db   computed 11.629770770688205     stored 11.629770770688205     diff 0.0  PASS
+  search_time_batch_convergence_ms   computed 258.39                 stored 258.39                 diff 0.0  PASS
+  diverged files                     computed 1  global_per_file.csv 1  PASS
+  per-file rows (raw att, raw conv, status, message) equal to global_per_file.csv: 50/50  PASS
+[2026-11-28T23:08:29] G2 PASS: 4 stored keys + diverged count + 50 per-file rows
+[2026-11-28T23:08:29] G3: first 3 trials of a throwaway in-memory study (air_conditioner, normalize=True), pool vs no pool
+  trial 0: mu~=0.003148911647956862 values=[11.108083038075682, 132.58125] | serial mu~=0.003148911647956862 values=[11.108083038075682, 132.58125] | params, values, all 7 user_attrs equal: True
+  trial 1: mu~=0.6351221010640696 values=[0.0, 1000.0] | serial mu~=0.6351221010640696 values=[0.0, 1000.0] | params, values, all 7 user_attrs equal: True
+  trial 2: mu~=0.08471801418819976 values=[23.57915771287815, 33.15] | serial mu~=0.08471801418819976 values=[23.57915771287815, 33.15] | params, values, all 7 user_attrs equal: True
+[2026-11-28T23:08:58] G3 PASS: 3 trial pairs compared (28.9 s)
+[2026-11-28T23:08:58] GATE PASS (G1 5/5, G2, G3 3/3)
+[2026-11-28T23:08:58] STUDY air_conditioner: 100 trials x 10 files, TPESampler(seed=42)
+[2026-11-28T23:09:16]   trial 10/100, 18 s, 20 diverged file-runs so far
+[2026-11-28T23:09:35]   trial 20/100, 37 s, 35 diverged file-runs so far
+[2026-11-28T23:09:50]   trial 30/100, 52 s, 69 diverged file-runs so far
+[2026-11-28T23:10:07]   trial 40/100, 70 s, 89 diverged file-runs so far
+[2026-11-28T23:10:29]   trial 50/100, 91 s, 97 diverged file-runs so far
+[2026-11-28T23:10:49]   trial 60/100, 111 s, 107 diverged file-runs so far
+[2026-11-28T23:11:10]   trial 70/100, 132 s, 116 diverged file-runs so far
+[2026-11-28T23:11:27]   trial 80/100, 149 s, 144 diverged file-runs so far
+[2026-11-28T23:11:47]   trial 90/100, 169 s, 154 diverged file-runs so far
+[2026-11-28T23:12:07]   trial 100/100, 189 s, 164 diverged file-runs so far
+[2026-11-28T23:12:07]   air_conditioner: selected trial 72, mu~=0.16598161435678999, branch=constrained (72 trials <= 200.0 ms), post-hoc 25.4688 dB / 56.3188 ms, 0 diverged; runtime 189.4 s
+[2026-11-28T23:12:07] STUDY engine_idling: 100 trials x 10 files, TPESampler(seed=42)
+[2026-11-28T23:12:27]   trial 10/100, 20 s, 17 diverged file-runs so far
+[2026-11-28T23:12:45]   trial 20/100, 38 s, 36 diverged file-runs so far
+[2026-11-28T23:13:03]   trial 30/100, 56 s, 55 diverged file-runs so far
+[2026-11-28T23:13:21]   trial 40/100, 74 s, 75 diverged file-runs so far
+[2026-11-28T23:13:39]   trial 50/100, 92 s, 94 diverged file-runs so far
+[2026-11-28T23:14:00]   trial 60/100, 113 s, 99 diverged file-runs so far
+[2026-11-28T23:14:17]   trial 70/100, 130 s, 117 diverged file-runs so far
+[2026-11-28T23:14:31]   trial 80/100, 144 s, 159 diverged file-runs so far
+[2026-11-28T23:14:53]   trial 90/100, 166 s, 161 diverged file-runs so far
+[2026-11-28T23:15:12]   trial 100/100, 184 s, 180 diverged file-runs so far
+[2026-11-28T23:15:12]   engine_idling: selected trial 91, mu~=0.17822060104691761, branch=constrained (39 trials <= 200.0 ms), post-hoc 25.8090 dB / 128.8562 ms, 0 diverged; runtime 184.4 s
+[2026-11-28T23:15:12] STUDY jackhammer: 100 trials x 10 files, TPESampler(seed=42)
+[2026-11-28T23:15:33]   trial 10/100, 21 s, 12 diverged file-runs so far
+[2026-11-28T23:15:56]   trial 20/100, 44 s, 31 diverged file-runs so far
+[2026-11-28T23:16:19]   trial 30/100, 68 s, 44 diverged file-runs so far
+[2026-11-28T23:16:42]   trial 40/100, 90 s, 61 diverged file-runs so far
+[2026-11-28T23:17:06]   trial 50/100, 114 s, 77 diverged file-runs so far
+[2026-11-28T23:17:28]   trial 60/100, 137 s, 98 diverged file-runs so far
+[2026-11-28T23:17:52]   trial 70/100, 160 s, 115 diverged file-runs so far
+[2026-11-28T23:18:16]   trial 80/100, 184 s, 123 diverged file-runs so far
+[2026-11-28T23:18:42]   trial 90/100, 211 s, 123 diverged file-runs so far
+[2026-11-28T23:19:03]   trial 100/100, 232 s, 149 diverged file-runs so far
+[2026-11-28T23:19:03]   jackhammer: selected trial 82, mu~=0.19542367311863307, branch=constrained (60 trials <= 200.0 ms), post-hoc 24.8810 dB / 32.4937 ms, 0 diverged; runtime 231.7 s
+[2026-11-28T23:19:03] STUDY siren: 100 trials x 10 files, TPESampler(seed=42)
+[2026-11-28T23:19:27]   trial 10/100, 23 s, 14 diverged file-runs so far
+[2026-11-28T23:19:50]   trial 20/100, 46 s, 33 diverged file-runs so far
+[2026-11-28T23:20:13]   trial 30/100, 70 s, 47 diverged file-runs so far
+[2026-11-28T23:20:36]   trial 40/100, 93 s, 63 diverged file-runs so far
+[2026-11-28T23:21:02]   trial 50/100, 118 s, 63 diverged file-runs so far
+[2026-11-28T23:21:24]   trial 60/100, 141 s, 82 diverged file-runs so far
+[2026-11-28T23:21:46]   trial 70/100, 162 s, 100 diverged file-runs so far
+[2026-11-28T23:22:13]   trial 80/100, 189 s, 100 diverged file-runs so far
+[2026-11-28T23:22:37]   trial 90/100, 213 s, 107 diverged file-runs so far
+[2026-11-28T23:23:02]   trial 100/100, 238 s, 111 diverged file-runs so far
+[2026-11-28T23:23:02]   siren: selected trial 61, mu~=0.18458564742235703, branch=constrained (59 trials <= 200.0 ms), post-hoc 27.0397 dB / 32.6688 ms, 0 diverged; runtime 238.4 s
+[2026-11-28T23:23:02] STUDY street_music: 100 trials x 10 files, TPESampler(seed=42)
+[2026-11-28T23:23:25]   trial 10/100, 24 s, 18 diverged file-runs so far
+[2026-11-28T23:23:50]   trial 20/100, 48 s, 36 diverged file-runs so far
+[2026-11-28T23:24:10]   trial 30/100, 69 s, 64 diverged file-runs so far
+[2026-11-28T23:24:31]   trial 40/100, 89 s, 78 diverged file-runs so far
+[2026-11-28T23:24:50]   trial 50/100, 108 s, 97 diverged file-runs so far
+[2026-11-28T23:25:09]   trial 60/100, 128 s, 111 diverged file-runs so far
+[2026-11-28T23:25:33]   trial 70/100, 151 s, 120 diverged file-runs so far
+[2026-11-28T23:25:56]   trial 80/100, 174 s, 138 diverged file-runs so far
+[2026-11-28T23:26:16]   trial 90/100, 194 s, 163 diverged file-runs so far
+[2026-11-28T23:26:37]   trial 100/100, 216 s, 167 diverged file-runs so far
+[2026-11-28T23:26:37]   street_music: selected trial 79, mu~=0.18029132161525183, branch=constrained (58 trials <= 200.0 ms), post-hoc 26.4685 dB / 24.6313 ms, 0 diverged; runtime 215.6 s
+[2026-11-28T23:26:37] STUDY global: 100 trials x 50 files, TPESampler(seed=42)
+[2026-11-28T23:27:51]   trial 10/100, 74 s, 81 diverged file-runs so far
+[2026-11-28T23:29:03]   trial 20/100, 146 s, 170 diverged file-runs so far
+[2026-11-28T23:30:03]   trial 30/100, 205 s, 309 diverged file-runs so far
+[2026-11-28T23:31:13]   trial 40/100, 276 s, 378 diverged file-runs so far
+[2026-11-28T23:32:18]   trial 50/100, 340 s, 485 diverged file-runs so far
+[2026-11-28T23:33:30]   trial 60/100, 412 s, 556 diverged file-runs so far
+[2026-11-28T23:34:36]   trial 70/100, 479 s, 645 diverged file-runs so far
+[2026-11-28T23:35:45]   trial 80/100, 547 s, 726 diverged file-runs so far
+[2026-11-28T23:37:02]   trial 90/100, 624 s, 742 diverged file-runs so far
+[2026-11-28T23:38:04]   trial 100/100, 686 s, 866 diverged file-runs so far
+[2026-11-28T23:38:04]   global: selected trial 91, mu~=0.1788101219120661, branch=constrained (53 trials <= 200.0 ms), post-hoc 25.8658 dB / 53.6987 ms, 0 diverged; runtime 686.0 s
+
+=== SELECTED (post-hoc user_attrs of the selected trial; tuning files, NOT a test result) ===
+study                               mu~ trial  branch          att dB   conv ms  div  conv/N  runtime s
+air_conditioner     0.16598161435678999    72  constrained    25.4688   56.3188    0   10/10      189.4
+engine_idling       0.17822060104691761    91  constrained    25.8090  128.8562    0   10/10      184.4
+jackhammer          0.19542367311863307    82  constrained    24.8810   32.4937    0   10/10      231.7
+siren               0.18458564742235703    61  constrained    27.0397   32.6688    0   10/10      238.4
+street_music        0.18029132161525183    79  constrained    26.4685   24.6313    0   10/10      215.6
+global               0.1788101219120661    91  constrained    25.8658   53.6987    0   50/50      686.0
+class mu~ max/min = 0.19542367311863307 / 0.16598161435678999 = 1.1774
+  edge flag air_conditioner  mu~=0.165982  mu~/LOW=1659.8  HIGH/mu~=6.02  -> no
+  edge flag engine_idling    mu~=0.178221  mu~/LOW=1782.2  HIGH/mu~=5.61  -> no
+  edge flag jackhammer       mu~=0.195424  mu~/LOW=1954.2  HIGH/mu~=5.12  -> no
+  edge flag siren            mu~=0.184586  mu~/LOW=1845.9  HIGH/mu~=5.42  -> no
+  edge flag street_music     mu~=0.180291  mu~/LOW=1802.9  HIGH/mu~=5.55  -> no
+  edge flag global           mu~=0.17881  mu~/LOW=1788.1  HIGH/mu~=5.59  -> no
+
+=== IN-SAMPLE COMPARISON on the same tuning files (NOT a result) ===
+plain = baseline_fxlms engine at stored mu (G1/G2 re-evaluation); norm = nfxlms at selected mu~
+class                         plain table              norm table            plain global             norm global
+air_conditioner         14.060/  177.04/0       25.469/   56.32/0       12.153/  219.70/0       25.305/   57.83/0
+engine_idling           13.287/  190.39/0       25.809/  128.86/0       11.980/  179.55/0       25.807/  128.78/0
+jackhammer              17.547/   96.05/0       24.881/   32.49/0       12.957/  243.01/0       24.725/   26.43/0
+siren                   13.059/  209.31/0       27.040/   32.67/0       11.644/  230.06/0       27.027/   32.19/0
+street_music             7.016/  298.18/0       26.469/   24.63/0       10.764/  419.63/1       26.465/   23.27/0
+ALL 50                  12.994/  194.19/0       25.933/   54.99/0       11.900/  258.39/1       25.866/   53.70/0
+cells: post-hoc att dB / post-hoc conv ms / diverged files
+
+Diverged file-runs over all 600 trials: 1637 of 10000; per study {'air_conditioner': 164, 'engine_idling': 180, 'jackhammer': 149, 'siren': 111, 'street_music': 167, 'global': 866}
+Divergence reasons: {'error_bound': 1637}
+[2026-11-28T23:38:20] Hash check: PASS: 92 protected files before, 92 after | changed: 0 | missing: 0 | added  : 0
+[2026-11-28T23:38:20] === P09 full run end, exit code 0 ===

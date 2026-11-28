@@ -1,0 +1,72 @@
+{
+    "air_conditioner": {
+        "optimal_mu": 0.16598161435678999,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 25.468800736684297,
+        "batch_avg_convergence_ms": 56.31875,
+        "train_sample_count": 10,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "engine_idling": {
+        "optimal_mu": 0.17822060104691761,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 25.808951280874673,
+        "batch_avg_convergence_ms": 128.85625,
+        "train_sample_count": 10,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "jackhammer": {
+        "optimal_mu": 0.19542367311863307,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 24.881015372197293,
+        "batch_avg_convergence_ms": 32.49375,
+        "train_sample_count": 10,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "siren": {
+        "optimal_mu": 0.18458564742235703,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 27.039686312011593,
+        "batch_avg_convergence_ms": 32.66875,
+        "train_sample_count": 10,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    },
+    "street_music": {
+        "optimal_mu": 0.18029132161525183,
+        "filter_length": 128,
+        "batch_avg_attenuation_db": 26.468535451210204,
+        "batch_avg_convergence_ms": 24.63125,
+        "train_sample_count": 10,
+        "selection_criterion": "max attenuation with convergence \u2264 200.0 ms",
+        "engine": "nfxlms",
+        "delta": 0.000128,
+        "mu_tilde_range": [
+            0.0001,
+            1.0
+        ]
+    }
+}
