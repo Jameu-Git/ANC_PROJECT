@@ -1,0 +1,19 @@
+[PASS] (a) source clips (50 distinct files) and class order of 10 streams [checked: 50]
+[PASS] (b) pure regions bit-identical, 3136000 samples compared [checked: 50]
+[PASS] (c) lengths, 40 boundaries, positions, npz format (vs streams/A_00.npz) and manifest agreement [checked: 10]
+[PASS] (d) crossfades equal the cos/sin mix, max diff 2.976e-08 (tol 1e-6) [checked: 40]
+[PASS] (e) npz SHA-256 identical (disk, manifest, separate-process rebuild); temporary folder deleted: True [checked: 10]
+[PASS] (f) no NaN/inf in 3168000 samples [checked: 10]
+
+levels (descriptive)
+  peak |x|: CAL_00=0.869418  CAL_01=1.086230  CAL_02=0.397856  CAL_03=0.960393  CAL_04=0.616639
+  peak |x|: CAL_05=0.782010  CAL_06=0.786189  CAL_07=0.912684  CAL_08=0.477751  CAL_09=0.620437
+  samples with |x| > 1: total 480; per stream (non-zero only): {'CAL_01': 480}
+  segment RMS min 0.001821  (CAL_00 siren 148632-8-0-11.wav)
+  segment RMS max 0.379610  (CAL_01 engine_idling 39857-5-5-1.wav)
+  max/min ratio over 50 segments: 46.38 dB
+
+RESULT: 6/6 checks passed
+
+=== STEP 5: protection check ===
+[PASS] protected files: 75/75 SHA-256 match; changed 0, missing 0, added 0
