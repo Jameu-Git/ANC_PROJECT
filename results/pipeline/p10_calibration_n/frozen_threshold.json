@@ -1,0 +1,53 @@
+{
+  "choose_threshold_return": [
+    "threshold",
+    15
+  ],
+  "reach_counts": {
+    "3": 40,
+    "5": 40,
+    "8": 40,
+    "10": 40,
+    "12": 40,
+    "15": 40
+  },
+  "reach_rates": {
+    "3": 1.0,
+    "5": 1.0,
+    "8": 1.0,
+    "10": 1.0,
+    "12": 1.0,
+    "15": 1.0
+  },
+  "n_boundaries": 40,
+  "run": "tuned_fixed_n",
+  "streams": [
+    "CAL_00",
+    "CAL_01",
+    "CAL_02",
+    "CAL_03",
+    "CAL_04",
+    "CAL_05",
+    "CAL_06",
+    "CAL_07",
+    "CAL_08",
+    "CAL_09"
+  ],
+  "rule": "highest candidate with reach rate >= 0.80 over the 40 calibration boundaries; early_nr if 3 dB < 0.80",
+  "REACH_RATE": 0.8,
+  "CANDIDATES_DB": [
+    3,
+    5,
+    8,
+    10,
+    12,
+    15
+  ],
+  "engine": "nfxlms",
+  "normalize": true,
+  "delta": 0.000128,
+  "mu_tilde_global": 0.1788101219120661,
+  "git_head": "4d64d9948e1b3890b03bcff983b954929e4252b2",
+  "date": "2026-11-29T00:32:06",
+  "note": "frozen before any test-stream run; never changed afterwards"
+}

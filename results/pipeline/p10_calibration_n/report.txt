@@ -1,0 +1,96 @@
+==============================================================================
+STEP 0 - protection and inputs
+==============================================================================
+hashes recorded: 116 files  {'streams': 27, 'streams_calib': 16, 'models/final': 2, 'results/optuna': 31, 'results/optuna_global': 10, 'results/optuna_nfxlms': 26}  + 4 code files
+git rev-parse HEAD: 4d64d9948e1b3890b03bcff983b954929e4252b2
+mu~ values, exact float equality with the task's expected values:
+  air_conditioner  0.16598161435678999      expected 0.16598161435678999      equal=True
+  engine_idling    0.17822060104691761      expected 0.17822060104691761      equal=True
+  jackhammer       0.19542367311863307      expected 0.19542367311863307      equal=True
+  siren            0.18458564742235703      expected 0.18458564742235703      equal=True
+  street_music     0.18029132161525183      expected 0.18029132161525183      equal=True
+  global           0.1788101219120661       expected 0.1788101219120661       equal=True
+mu~ checks passed: 6 of 6
+nfxlms.DELTA = 0.000128; delta in json files: [0.000128]; all equal to DELTA: True (checked 6)
+engine in json files: ['nfxlms']
+==============================================================================
+STEP 1 - runs (7 per stream x 10 streams), engine nfxlms normalize=True
+==============================================================================
+streams: 10 (CAL_00..CAL_09), all start with 'CAL_'
+runs done in 175.0 s wall (8 worker processes)
+  CAL_00: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']  137.1 s
+  CAL_01: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['engine_idling', 'jackhammer', 'siren', 'street_music', 'air_conditioner']  97.6 s
+  CAL_02: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['jackhammer', 'siren', 'street_music', 'air_conditioner', 'engine_idling']  100.5 s
+  CAL_03: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['siren', 'street_music', 'air_conditioner', 'engine_idling', 'jackhammer']  130.5 s
+  CAL_04: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['street_music', 'air_conditioner', 'engine_idling', 'jackhammer', 'siren']  95.4 s
+  CAL_05: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['air_conditioner', 'jackhammer', 'street_music', 'engine_idling', 'siren']  96.9 s
+  CAL_06: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['engine_idling', 'siren', 'air_conditioner', 'jackhammer', 'street_music']  110.4 s
+  CAL_07: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['jackhammer', 'street_music', 'engine_idling', 'siren', 'air_conditioner']  135.5 s
+  CAL_08: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['siren', 'air_conditioner', 'jackhammer', 'street_music', 'engine_idling']  76.1 s
+  CAL_09: n=316800  boundaries=[63600, 126800, 190000, 253200]  classes=['street_music', 'engine_idling', 'siren', 'air_conditioner', 'jackhammer']  75.4 s
+total boundaries: 40
+boundaries per new class: {'air_conditioner': 8, 'engine_idling': 8, 'jackhammer': 8, 'siren': 8, 'street_music': 8}
+
+Table 1 - divergence counts per run (streams diverged of 10)
+  tuned_fixed_n               0 / 10  
+  true_class_n                0 / 10  
+  fixed_air_conditioner_n     0 / 10  
+  fixed_engine_idling_n       0 / 10  
+  fixed_jackhammer_n          0 / 10  
+  fixed_siren_n               0 / 10  
+  fixed_street_music_n        0 / 10  
+  total: 0 of 70 runs diverged
+
+start-up identity tuned_fixed_n vs true_class_n on [0, min(16240, len_a, len_b)): 10 of 10 streams equal; m per stream: [16240, 16240, 16240, 16240, 16240, 16240, 16240, 16240, 16240, 16240]
+
+==============================================================================
+STEP 2 - freeze rule
+==============================================================================
+FROZEN: ('threshold', 15)
+Table 2 - reach rates, tuned_fixed_n (used for the freeze); boundaries counted: 40 (streams completed: 10)
+   3 dB  40 / 40  rate 1.000
+   5 dB  40 / 40  rate 1.000
+   8 dB  40 / 40  rate 1.000
+  10 dB  40 / 40  rate 1.000
+  12 dB  40 / 40  rate 1.000
+  15 dB  40 / 40  rate 1.000
+
+==============================================================================
+STEP 3 - descriptive tables (decide nothing)
+==============================================================================
+Table 3 - tuned_fixed_n per new class, at the frozen threshold 15 dB (streams completed: 10)
+  class            reached  median_ms  mean_early_nr_dB (n)
+  air_conditioner   8 / 8      100.0     45.06 (8)
+  engine_idling     8 / 8      100.0     38.37 (8)
+  jackhammer        8 / 8      100.0     33.04 (8)
+  siren             8 / 8      100.0     52.56 (8)
+  street_music      8 / 8      100.0     55.10 (8)
+Table 4 - mean segment NR (dB) by mu~ used (rows, fixed_<class>_n) x true segment class (cols); first segment from 16240; cell count in ()
+                             air_conditio     engine_idlin       jackhammer            siren     street_music
+  mu~ air_conditioner          42.76 (10)       39.75 (10)       36.83 (10)       49.67 (10)       51.79 (10)
+  mu~ engine_idling            43.11 (10)       40.21 (10)       37.33 (10)       50.18 (10)       52.28 (10)
+  mu~ jackhammer               43.41 (10)       40.48 (10)       37.93 (10)       50.83 (10)       52.15 (10)
+  mu~ siren                    43.27 (10)       40.43 (10)       37.58 (10)       50.43 (10)       52.49 (10)
+  mu~ street_music             43.16 (10)       40.28 (10)       37.41 (10)       50.26 (10)       52.35 (10)
+Table 5 - segment_differences(true_class_n, tuned_fixed_n), calibration data, not a result; streams both completed: 10 ['CAL_00', 'CAL_01', 'CAL_02', 'CAL_03', 'CAL_04', 'CAL_05', 'CAL_06', 'CAL_07', 'CAL_08', 'CAL_09']
+  n_pairs=50 n_skipped=0 mean_diff=0.172 median_diff=0.161 better=6 within=44 worse=0 (margin 0.5 dB)
+Table 6 - whole-stream NR from 1.015 s (completed runs only) and worse_than_off share_negative
+  run                        n  mean_NR_dB  std_NR_dB  mean_share_negative
+  tuned_fixed_n              10      39.64       4.68       0.0000 (n=10)
+  true_class_n               10      39.70       4.76       0.0000 (n=10)
+  fixed_air_conditioner_n    10      39.24       4.64       0.0000 (n=10)
+  fixed_engine_idling_n      10      39.62       4.67       0.0000 (n=10)
+  fixed_jackhammer_n         10      40.02       4.76       0.0000 (n=10)
+  fixed_siren_n              10      39.81       4.69       0.0000 (n=10)
+  fixed_street_music_n       10      39.68       4.68       0.0000 (n=10)
+Table 7 - reference, P07a stream_runs.csv (read only): plain tuned_fixed completed 4/10, mean whole-stream NR 24.31 dB on those 4 ['CAL_02', 'CAL_05', 'CAL_07', 'CAL_08']
+
+rows written: runs.csv 70, boundaries.csv 280, divergences.csv 0, reach_rates.csv 6
+
+==============================================================================
+STEP 4 - protection check
+==============================================================================
+files checked: 116; matching: 116; changed: 0; missing: 0; added: 0
+hash check: PASS
+classifier_runtime imported: False; calibrate imported: False
+run time: 176.6 s (wall clock, whole script)
