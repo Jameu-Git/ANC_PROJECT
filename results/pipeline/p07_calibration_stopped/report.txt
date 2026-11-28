@@ -1,0 +1,37 @@
+P07 calibrate.py  started 2026-11-28T21:15:27
+python D:\Anaconda3\envs\anc_env\python.exe  numpy 2.2.6
+stream_metrics: START=16240 CANDIDATES_DB=(3, 5, 8, 10, 12, 15) REACH_RATE=0.8
+==============================================================================
+STEP 0 - protection and inputs
+==============================================================================
+hashes recorded: 90 files  {'streams': 27, 'streams_calib': 16, 'models/final': 2, 'results/optuna': 31, 'results/optuna_global': 10}  + 4 code files
+git rev-parse HEAD: 49ae9a9a57279d5fdc1e8243f9dc2b5aaff10393
+pipeline.py facts:
+  L89: def simulate(x, mu_arr, d_all=None, state=None)
+  L278: def schedule_fixed(n, mu)
+  L330: def schedule_true_class(n, boundaries, seg_classes, mu_table, mu_start, start=16240)
+  L412: def run_all(x, runs, preds, mu_table, mu_global, boundaries=None, seg_classes=None, delay=240)
+  L67: class FxLMSDiverged(RuntimeError):
+  L80: self.sample = int(sample)
+  L81: self.abs_e = float(abs_e)
+  L82: self.reason = str(reason)
+  L83: self.e_partial = e_partial
+  L126: d_all = np.convolve(x, P, mode="full")[:N]
+  L173: e_partial=e[: n + 1].copy(),
+  L193: e_partial=e[: n + 1].copy(),
+  L202: return {"e": e, "W": W, "d_all": d_all, "state": new_state}
+  L423: d_all = np.convolve(x, P, mode="full")[:n]
+mu values (label order), exact float equality with V10 16.5:
+  air_conditioner  0.03402584646976291      OK
+  engine_idling    0.014035680695928343     OK
+  jackhammer       0.06245446210070417      OK
+  siren            0.02751804496272084      OK
+  street_music     0.0032197691575725365    OK
+  mu_global        0.016242004498666092     OK
+mu check: 6/6 equal
+
+==============================================================================
+STEP 1 - runs (7 per stream x 10 streams)
+==============================================================================
+CAL_00: n=316800 boundaries=[63600, 126800, 190000, 253200] classes=['air_c', 'engin', 'jackh', 'siren', 'stree'] diverged=5/7 tuned_fixed=DIV@96646 true_class=DIV@17021 fixed_air_conditioner=DIV@384 fixed_jackhammer=DIV@216 fixed_siren=DIV@416 (16.5 s)
+STOP: start-up identity failed on CAL_01

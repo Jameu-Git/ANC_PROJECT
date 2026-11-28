@@ -1,0 +1,173 @@
+P07a stability_diagnostic.py  started 2026-11-28T21:35:09
+python D:\Anaconda3\envs\anc_env\python.exe  numpy 2.2.6  workers 8
+==============================================================================
+STEP 0 - protection and inputs
+==============================================================================
+hashes recorded: 90 files  {'streams': 27, 'streams_calib': 16, 'models/final': 2, 'results/optuna': 31, 'results/optuna_global': 10}  + 4 code files
+git rev-parse HEAD: 49ae9a9a57279d5fdc1e8243f9dc2b5aaff10393
+mu values (label order), exact float equality with V10 16.5:
+  air_conditioner  0.03402584646976291      OK
+  engine_idling    0.014035680695928343     OK
+  jackhammer       0.06245446210070417      OK
+  siren            0.02751804496272084      OK
+  street_music     0.0032197691575725365    OK
+  mu_global        0.016242004498666092     OK
+mu check: 6/6 equal
+inputs: 10 calibration streams, 50 calibration clips, 50 tuning files
+
+==============================================================================
+PART A - calibration streams, 7 runs each, to the end or divergence
+==============================================================================
+CAL_00: n=316800 classes=['air_c', 'engin', 'jackh', 'siren', 'stree'] diverged=5/7 tuned_fixed=DIV@96646 true_class=DIV@17021 fixed_air_conditioner=DIV@384 fixed_jackhammer=DIV@216 fixed_siren=DIV@416 (32.0 s)
+CAL_01: n=316800 classes=['engin', 'jackh', 'siren', 'stree', 'air_c'] diverged=6/7 tuned_fixed=DIV@1501 true_class=DIV@1501 fixed_air_conditioner=DIV@494 fixed_engine_idling=DIV@1517 fixed_jackhammer=DIV@198 fixed_siren=DIV@1446 (12.9 s)
+  start-up: both diverged before 16240 at the same sample (tf=1501, tc=1501); equal on [0, 1502)
+CAL_02: n=316800 classes=['jackh', 'siren', 'stree', 'air_c', 'engin'] diverged=0/7  (84.6 s)
+CAL_03: n=316800 classes=['siren', 'stree', 'air_c', 'engin', 'jackh'] diverged=5/7 tuned_fixed=DIV@87410 fixed_air_conditioner=DIV@69343 fixed_engine_idling=DIV@87429 fixed_jackhammer=DIV@68764 fixed_siren=DIV@69374 (38.9 s)
+CAL_04: n=316800 classes=['stree', 'air_c', 'engin', 'jackh', 'siren'] diverged=6/7 tuned_fixed=DIV@46177 true_class=DIV@68740 fixed_air_conditioner=DIV@162 fixed_engine_idling=DIV@46241 fixed_jackhammer=DIV@95 fixed_siren=DIV@524 (21.5 s)
+CAL_05: n=316800 classes=['air_c', 'jackh', 'stree', 'engin', 'siren'] diverged=2/7 fixed_air_conditioner=DIV@213637 fixed_jackhammer=DIV@195479 (78.7 s)
+CAL_06: n=316800 classes=['engin', 'siren', 'air_c', 'jackh', 'stree'] diverged=5/7 tuned_fixed=DIV@253914 fixed_air_conditioner=DIV@253579 fixed_engine_idling=DIV@254082 fixed_jackhammer=DIV@253361 fixed_siren=DIV@253623 (72.0 s)
+CAL_07: n=316800 classes=['jackh', 'stree', 'engin', 'siren', 'air_c'] diverged=4/7 true_class=DIV@16962 fixed_air_conditioner=DIV@98283 fixed_jackhammer=DIV@6530 fixed_siren=DIV@101465 (46.1 s)
+CAL_08: n=316800 classes=['siren', 'air_c', 'jackh', 'stree', 'engin'] diverged=3/7 true_class=DIV@121871 fixed_air_conditioner=DIV@121871 fixed_jackhammer=DIV@68801 (60.0 s)
+CAL_09: n=316800 classes=['stree', 'engin', 'siren', 'air_c', 'jackh'] diverged=6/7 tuned_fixed=DIV@158877 true_class=DIV@130523 fixed_air_conditioner=DIV@130286 fixed_engine_idling=DIV@158967 fixed_jackhammer=DIV@127251 fixed_siren=DIV@130520 (43.2 s)
+start-up identity tuned_fixed vs true_class on [0, min(16240, len_a, len_b)): 10/10 streams pass
+consistency with P07 CAL_00 (stopped run): MATCH {'tuned_fixed': 96646, 'true_class': 17021, 'fixed_air_conditioner': 384, 'fixed_jackhammer': 216, 'fixed_siren': 416}
+
+run                      diverged/10   whole-stream NR from 16240 (completed): mean, min, max dB; streams
+tuned_fixed                   6/10     24.31  18.91  30.08  n=4 CAL_{02,05,07,08}
+true_class                    6/10     26.66  18.47  34.61  n=4 CAL_{02,03,05,06}
+fixed_air_conditioner         9/10     22.01  22.01  22.01  n=1 CAL_{02}
+fixed_engine_idling           5/10     24.82  18.31  29.78  n=5 CAL_{00,02,05,07,08}
+fixed_jackhammer              9/10     24.64  24.64  24.64  n=1 CAL_{02}
+fixed_siren                   7/10     24.34  21.11  29.29  n=3 CAL_{02,05,08}
+fixed_street_music            0/10     20.86  12.50  34.27  n=10 CAL_{00,01,02,03,04,05,06,07,08,09}
+
+divergence list (42 cases, sorted by run; full list in divergences_streams.csv)
+  run / stream / sample / seg:class / since seg start / mu / since mu change / |e| reason / seg RMS4s / RMS x,d pre 100 ms
+  tuned_fixed            CAL_00 s= 96646 seg1:engin + 2065.4ms mu=0.01624 + 6040.4ms(from0) |e|=10.13 error_bound rms4s=0.2254 x=0.2551 d=0.4306
+  tuned_fixed            CAL_01 s=  1501 seg0:engin +   93.8ms mu=0.01624 +   93.8ms(from0) |e|=11.41 error_bound rms4s=0.3796 x=0.2902 d=0.4644
+  tuned_fixed            CAL_03 s= 87410 seg1:stree + 1488.1ms mu=0.01624 + 5463.1ms(from0) |e|=12.20 error_bound rms4s=0.1197 x=0.1779 d=0.2721
+  tuned_fixed            CAL_04 s= 46177 seg0:stree + 2886.1ms mu=0.01624 + 2886.1ms(from0) |e|=10.82 error_bound rms4s=0.1160 x=0.1697 d=0.2826
+  tuned_fixed            CAL_06 s=253914 seg4:stree +   44.6ms mu=0.01624 +15869.6ms(from0) |e|=10.19 error_bound rms4s=0.2818 x=0.1980 d=0.3222
+  tuned_fixed            CAL_09 s=158877 seg2:siren + 2004.8ms mu=0.01624 + 9929.8ms(from0) |e|=10.74 error_bound rms4s=0.2000 x=0.2176 d=0.3532
+  true_class             CAL_00 s= 17021 seg0:air_c + 1063.8ms mu=0.03403 +   48.8ms(chg) |e|=10.92 error_bound rms4s=0.2024 x=0.2177 d=0.3665
+  true_class             CAL_01 s=  1501 seg0:engin +   93.8ms mu=0.01624 +   93.8ms(from0) |e|=11.41 error_bound rms4s=0.3796 x=0.2902 d=0.4644
+  true_class             CAL_04 s= 68740 seg1:air_c +  321.2ms mu=0.03403 +  321.2ms(chg) |e|=12.02 error_bound rms4s=0.1323 x=0.1285 d=0.2166
+  true_class             CAL_07 s= 16962 seg0:jackh + 1060.1ms mu=0.06245 +   45.1ms(chg) |e|=10.49 error_bound rms4s=0.0940 x=0.1142 d=0.1818
+  true_class             CAL_08 s=121871 seg1:air_c + 3641.9ms mu=0.03403 + 3641.9ms(chg) |e|=12.19 error_bound rms4s=0.1092 x=0.1676 d=0.2856
+  true_class             CAL_09 s=130523 seg2:siren +  232.7ms mu=0.02752 +  232.7ms(chg) |e|=10.17 error_bound rms4s=0.2000 x=0.2563 d=0.4098
+  fixed_air_conditioner  CAL_00 s=   384 seg0:air_c +   24.0ms mu=0.03403 +   24.0ms(from0) |e|=11.60 error_bound rms4s=0.2024 x=0.2262 d=0.3795
+  fixed_air_conditioner  CAL_01 s=   494 seg0:engin +   30.9ms mu=0.03403 +   30.9ms(from0) |e|=10.05 error_bound rms4s=0.3796 x=0.2669 d=0.4233
+  fixed_air_conditioner  CAL_03 s= 69343 seg1:stree +  358.9ms mu=0.03403 + 4333.9ms(from0) |e|=11.78 error_bound rms4s=0.1197 x=0.1641 d=0.2763
+  fixed_air_conditioner  CAL_04 s=   162 seg0:stree +   10.1ms mu=0.03403 +   10.1ms(from0) |e|=11.28 error_bound rms4s=0.1160 x=0.2514 d=0.4202
+  fixed_air_conditioner  CAL_05 s=213637 seg3:engin + 1477.3ms mu=0.03403 +13352.3ms(from0) |e|=10.07 error_bound rms4s=0.1612 x=0.2016 d=0.3285
+  fixed_air_conditioner  CAL_06 s=253579 seg4:stree +   23.7ms mu=0.03403 +15848.7ms(from0) |e|=10.39 error_bound rms4s=0.2818 x=0.1368 d=0.2203
+  fixed_air_conditioner  CAL_07 s= 98283 seg1:stree + 2167.7ms mu=0.03403 + 6142.7ms(from0) |e|=10.68 error_bound rms4s=0.1308 x=0.1784 d=0.2916
+  fixed_air_conditioner  CAL_08 s=121871 seg1:air_c + 3641.9ms mu=0.03403 + 7616.9ms(from0) |e|=11.08 error_bound rms4s=0.1092 x=0.1676 d=0.2856
+  fixed_air_conditioner  CAL_09 s=130286 seg2:siren +  217.9ms mu=0.03403 + 8142.9ms(from0) |e|=11.12 error_bound rms4s=0.2000 x=0.2209 d=0.3521
+  fixed_engine_idling    CAL_01 s=  1517 seg0:engin +   94.8ms mu=0.01404 +   94.8ms(from0) |e|=10.41 error_bound rms4s=0.3796 x=0.2950 d=0.4656
+  fixed_engine_idling    CAL_03 s= 87429 seg1:stree + 1489.3ms mu=0.01404 + 5464.3ms(from0) |e|=15.15 error_bound rms4s=0.1197 x=0.1911 d=0.3158
+  fixed_engine_idling    CAL_04 s= 46241 seg0:stree + 2890.1ms mu=0.01404 + 2890.1ms(from0) |e|=10.36 error_bound rms4s=0.1160 x=0.1766 d=0.2933
+  fixed_engine_idling    CAL_06 s=254082 seg4:stree +   55.1ms mu=0.01404 +15880.1ms(from0) |e|=10.10 error_bound rms4s=0.2818 x=0.2277 d=0.3721
+  fixed_engine_idling    CAL_09 s=158967 seg2:siren + 2010.4ms mu=0.01404 + 9935.4ms(from0) |e|=10.25 error_bound rms4s=0.2000 x=0.2314 d=0.3767
+  fixed_jackhammer       CAL_00 s=   216 seg0:air_c +   13.5ms mu=0.06245 +   13.5ms(from0) |e|=10.47 error_bound rms4s=0.2024 x=0.1891 d=0.3132
+  fixed_jackhammer       CAL_01 s=   198 seg0:engin +   12.4ms mu=0.06245 +   12.4ms(from0) |e|=11.32 error_bound rms4s=0.3796 x=0.2333 d=0.3861
+  fixed_jackhammer       CAL_03 s= 68764 seg1:stree +  322.8ms mu=0.06245 + 4297.8ms(from0) |e|=10.82 error_bound rms4s=0.1197 x=0.1092 d=0.1787
+  fixed_jackhammer       CAL_04 s=    95 seg0:stree +    5.9ms mu=0.06245 +    5.9ms(from0) |e|=10.89 error_bound rms4s=0.1160 x=0.2597 d=0.4148
+  fixed_jackhammer       CAL_05 s=195479 seg3:engin +  342.4ms mu=0.06245 +12217.4ms(from0) |e|=10.01 error_bound rms4s=0.1612 x=0.1819 d=0.2799
+  fixed_jackhammer       CAL_06 s=253361 seg4:stree +   10.1ms mu=0.06245 +15835.1ms(from0) |e|=10.28 error_bound rms4s=0.2818 x=0.0966 d=0.1521
+  fixed_jackhammer       CAL_07 s=  6530 seg0:jackh +  408.1ms mu=0.06245 +  408.1ms(from0) |e|=10.61 error_bound rms4s=0.0940 x=0.1132 d=0.1786
+  fixed_jackhammer       CAL_08 s= 68801 seg1:air_c +  325.1ms mu=0.06245 + 4300.1ms(from0) |e|=10.50 error_bound rms4s=0.1092 x=0.1053 d=0.1791
+  fixed_jackhammer       CAL_09 s=127251 seg2:siren +   28.2ms mu=0.06245 + 7953.2ms(from0) |e|=13.61 error_bound rms4s=0.2000 x=0.1102 d=0.1713
+  fixed_siren            CAL_00 s=   416 seg0:air_c +   26.0ms mu=0.02752 +   26.0ms(from0) |e|=10.69 error_bound rms4s=0.2024 x=0.2185 d=0.3684
+  fixed_siren            CAL_01 s=  1446 seg0:engin +   90.4ms mu=0.02752 +   90.4ms(from0) |e|=10.10 error_bound rms4s=0.3796 x=0.2704 d=0.4184
+  fixed_siren            CAL_03 s= 69374 seg1:stree +  360.9ms mu=0.02752 + 4335.9ms(from0) |e|=13.59 error_bound rms4s=0.1197 x=0.1681 d=0.2829
+  fixed_siren            CAL_04 s=   524 seg0:stree +   32.8ms mu=0.02752 +   32.8ms(from0) |e|=10.37 error_bound rms4s=0.1160 x=0.2323 d=0.3936
+  fixed_siren            CAL_06 s=253623 seg4:stree +   26.4ms mu=0.02752 +15851.4ms(from0) |e|=10.10 error_bound rms4s=0.2818 x=0.1441 d=0.2319
+  fixed_siren            CAL_07 s=101465 seg1:stree + 2366.6ms mu=0.02752 + 6341.6ms(from0) |e|=10.04 error_bound rms4s=0.1308 x=0.1585 d=0.2591
+  fixed_siren            CAL_09 s=130520 seg2:siren +  232.5ms mu=0.02752 + 8157.5ms(from0) |e|=10.54 error_bound rms4s=0.2000 x=0.2562 d=0.4091
+
+==============================================================================
+PART B - 50 calibration clips alone, empty filter, constant mu, 4.0 s (64000 samples)
+==============================================================================
+manifest RMS cross-check vs loaded audio: 50/50 clips, max |diff| = 0.000e+00
+--- Part B: divergence counts (clips diverged of 50) ---
+mu                    value  div  <2s  2-4s  per class (ac/ei/jh/si/sm)
+air_conditioner    0.034026   16   13     3  4/4/1/2/5 of 10/10/10/10/10
+engine_idling      0.014036    5    3     2  0/1/0/1/3 of 10/10/10/10/10
+jackhammer         0.062454   20   20     0  4/5/2/4/5 of 10/10/10/10/10
+siren              0.027518   12    9     3  3/3/0/2/4 of 10/10/10/10/10
+street_music       0.003220    0    0     0  0/0/0/0/0 of 10/10/10/10/10
+mu_global          0.016242    6    3     3  0/2/0/1/3 of 10/10/10/10/10
+--- Part B: level boundary per mu (4 s RMS of x) ---
+mu                min RMS diverged  max RMS stable  overlap       <0.03   0.03-0.1    0.1-0.2      >=0.2   (diverged/n per bin)
+air_conditioner             0.0543          0.1280      yes        0/14       1/19       9/11        6/6
+engine_idling               0.1160          0.2254      yes        0/14       0/19       2/11        3/6
+jackhammer                  0.0543          0.1119      yes        0/14       4/19      10/11        6/6
+siren                       0.1160          0.1612      yes        0/14       0/19       6/11        6/6
+street_music                     -          0.3796        -        0/14       0/19       0/11        0/6
+mu_global                   0.1160          0.2028      yes        0/14       0/19       2/11        4/6
+
+==============================================================================
+PART C - 50 mu-tuning files, uncapped load, samples 0:min(len, 64000), constant mu
+==============================================================================
+files shorter than 64000 samples: 3/50  [('21187-5-0-0.wav', 19520), ('188823-7-6-0.wav', 29369), ('159754-8-1-0.wav', 11133)]
+--- Part C: divergence counts (clips diverged of 50) ---
+mu                    value  div  <2s  2-4s  per class (ac/ei/jh/si/sm)
+air_conditioner    0.034026    9    6     3  2/2/0/1/4 of 10/10/10/10/10
+engine_idling      0.014036    1    1     0  0/0/0/0/1 of 10/10/10/10/10
+jackhammer         0.062454   12   12     0  3/3/0/2/4 of 10/10/10/10/10
+siren              0.027518    5    4     1  0/2/0/0/3 of 10/10/10/10/10
+street_music       0.003220    1    0     1  0/0/0/0/1 of 10/10/10/10/10
+mu_global          0.016242    2    1     1  0/0/0/0/2 of 10/10/10/10/10
+--- Part C: level boundary per mu (4 s RMS of x; full length if shorter) ---
+mu                min RMS diverged  max RMS stable  overlap       <0.03   0.03-0.1    0.1-0.2      >=0.2   (diverged/n per bin)
+air_conditioner             0.0993          0.1315      yes        0/15       1/23        5/9        3/3
+engine_idling               0.4330          0.2146       no        0/15       0/23        0/9        1/3
+jackhammer                  0.0389          0.1315      yes        0/15       4/23        5/9        3/3
+siren                       0.1407          0.1771      yes        0/15       0/23        2/9        3/3
+street_music                0.4330          0.2146       no        0/15       0/23        0/9        1/3
+mu_global                   0.1643          0.2146      yes        0/15       0/23        1/9        1/3
+
+anchor 36263-9-0-13.wav at mu_global (P03: diverged at sample 184, 2 s capped load):
+  uncapped (this task, n=64000): diverged=True sample=184 |e|=10.35 error_bound
+  supplementary, 2 s capped load (n=32000): diverged=True sample=184; capped vs uncapped first 32000: first differing sample 31853, max |diff| 2.373e-02
+
+==============================================================================
+PART D - levels: RMS of x (no FxLMS); 4 s = full length if shorter
+==============================================================================
+counts: tuning 50, calib 50, test 73
+set     class              n     2s min   median      max     4s min   median      max
+tuning  air_conditioner   10     0.0081   0.0698   0.1644     0.0080   0.0624   0.1771
+tuning  engine_idling     10     0.0286   0.0453   0.2139     0.0285   0.0461   0.2146
+tuning  jackhammer        10     0.0221   0.0712   0.1427     0.0242   0.0671   0.1309
+tuning  siren             10     0.0008   0.0533   0.1402     0.0009   0.0556   0.1402
+tuning  street_music      10     0.0130   0.0474   0.4478     0.0149   0.0477   0.4330
+tuning  ALL               50     0.0008   0.0590   0.4478     0.0009   0.0596   0.4330
+calib   air_conditioner   10     0.0047   0.0513   0.2011     0.0066   0.0544   0.2024
+calib   engine_idling     10     0.0114   0.0916   0.3860     0.0117   0.0918   0.3796
+calib   jackhammer        10     0.0329   0.0592   0.1441     0.0312   0.0549   0.1519
+calib   siren             10     0.0021   0.0251   0.1780     0.0018   0.0207   0.2000
+calib   street_music      10     0.0091   0.0631   0.3178     0.0098   0.0591   0.2818
+calib   ALL               50     0.0021   0.0556   0.3860     0.0018   0.0546   0.3796
+test    air_conditioner   13     0.0091   0.0756   0.1057     0.0089   0.0760   0.1042
+test    engine_idling     15     0.0179   0.0675   0.4488     0.0184   0.0648   0.4497
+test    jackhammer        17     0.0099   0.0615   0.1334     0.0095   0.0734   0.1089
+test    siren             16     0.0029   0.0199   0.1878     0.0032   0.0225   0.1863
+test    street_music      12     0.0089   0.0846   0.1382     0.0090   0.0776   0.1367
+test    ALL               73     0.0029   0.0568   0.4488     0.0032   0.0616   0.4497
+4 s RMS bins (clips per bin):
+  tuning  <0.03: 15  0.03-0.1: 23  0.1-0.2: 9  >=0.2: 3   (n=50)
+  calib   <0.03: 14  0.03-0.1: 19  0.1-0.2: 11  >=0.2: 6   (n=50)
+  test    <0.03: 23  0.03-0.1: 35  0.1-0.2: 11  >=0.2: 4   (n=73)
+
+==============================================================================
+STEP E - protection check
+==============================================================================
+files before: 90  after: 90
+changed: 0 []
+missing: 0 []
+added: 0 []
+PASS: 90/90 hashes match
+
+classifier_runtime imported: False; choose_threshold called: no; test-stream audio loaded: no
+run time: 266.5 s (wall clock, whole script, 8 worker processes)

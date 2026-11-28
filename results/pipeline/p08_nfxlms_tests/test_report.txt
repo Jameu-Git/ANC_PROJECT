@@ -1,0 +1,167 @@
+P08 test_nfxlms.py started 2026-11-28T22:33:50
+python D:\Anaconda3\envs\anc_env\python.exe  numpy 2.2.6
+hashes recorded: 90 files
+mu (from optimal_params.json / global_mu.json): air_conditioner=0.03402584646976291, engine_idling=0.014035680695928343, jackhammer=0.06245446210070417, siren=0.02751804496272084, street_music=0.0032197691575725365, mu_global=0.016242004498666092
+nfxlms constants: DELTA=0.000128 MU_TILDE_LOW=0.0001 MU_TILDE_HIGH=1.0
+identity checks: nf.FxLMSDiverged is pl.FxLMSDiverged = True; P/S/S_hat are pipeline's = True
+  simulate_n(x, mu_arr, d_all=None, state=None, normalize=True, delta=0.000128)
+  run_file_n(filepath, mu, normalize=True, delta=0.000128, filter_length=128, mse_window=200, active_threshold_ratio=0.05)
+  run_all_n(x, runs, preds, mu_table, mu_global, boundaries=None, seg_classes=None, delay=240, normalize=True, delta=0.000128)
+tuning files: 50
+
+=== N1 Plain mirror, engine: simulate_n(normalize=False) vs pipeline.simulate ===
+  184805-0-0-104.wav     air_co mu=table_air_conditioner  n=32000 completed    equal=True
+  184805-0-0-104.wav     air_co mu=0.0059                 n=32000 completed    equal=True
+  47160-0-0-3.wav        air_co mu=table_air_conditioner  n=32000 completed    equal=True
+  47160-0-0-3.wav        air_co mu=0.0059                 n=32000 completed    equal=True
+  17578-5-0-5.wav        engine mu=table_engine_idling    n=32000 completed    equal=True
+  17578-5-0-5.wav        engine mu=0.0059                 n=32000 completed    equal=True
+  21187-5-0-0.wav        engine mu=table_engine_idling    n=19520 completed    equal=True
+  21187-5-0-0.wav        engine mu=0.0059                 n=19520 completed    equal=True
+  180937-7-1-15.wav      jackha mu=table_jackhammer       n=32000 completed    equal=True
+  180937-7-1-15.wav      jackha mu=0.0059                 n=32000 completed    equal=True
+  22883-7-39-0.wav       jackha mu=table_jackhammer       n=32000 completed    equal=True
+  22883-7-39-0.wav       jackha mu=0.0059                 n=32000 completed    equal=True
+  43806-8-0-0.wav        siren  mu=table_siren            n=32000 completed    equal=True
+  43806-8-0-0.wav        siren  mu=0.0059                 n=32000 completed    equal=True
+  24347-8-0-66.wav       siren  mu=table_siren            n=32000 completed    equal=True
+  24347-8-0-66.wav       siren  mu=0.0059                 n=32000 completed    equal=True
+  194458-9-0-34.wav      street mu=table_street_music     n=32000 completed    equal=True
+  194458-9-0-34.wav      street mu=0.0059                 n=32000 completed    equal=True
+  61790-9-1-20.wav       street mu=table_street_music     n=32000 completed    equal=True
+  61790-9-1-20.wav       street mu=0.0059                 n=32000 completed    equal=True
+  CAL_00 true_class n=316800 DIV@17021/17021 expected DIV@17021 -> equal=True sample_match=True
+  CAL_01 true_class n=316800 DIV@1501/1501 expected DIV@1501 -> equal=True sample_match=True
+N1: PASS (22 checked) 22/22 identical (e, W, d_all, state or exception)
+
+=== N2 Plain mirror, file level: run_file_n(normalize=False) vs run_fxlms(show_plots=False) ===
+  184805-0-0-104.wav     mu=table_air_conditioner  completed, 12 keys, mismatched=[]
+  184805-0-0-104.wav     mu=0.0059                 completed, 12 keys, mismatched=[]
+  47160-0-0-3.wav        mu=table_air_conditioner  completed, 12 keys, mismatched=[]
+  47160-0-0-3.wav        mu=0.0059                 completed, 12 keys, mismatched=[]
+  17578-5-0-5.wav        mu=table_engine_idling    completed, 12 keys, mismatched=[]
+  17578-5-0-5.wav        mu=0.0059                 completed, 12 keys, mismatched=[]
+  21187-5-0-0.wav        mu=table_engine_idling    completed, 12 keys, mismatched=[]
+  21187-5-0-0.wav        mu=0.0059                 completed, 12 keys, mismatched=[]
+  180937-7-1-15.wav      mu=table_jackhammer       completed, 12 keys, mismatched=[]
+  180937-7-1-15.wav      mu=0.0059                 completed, 12 keys, mismatched=[]
+  22883-7-39-0.wav       mu=table_jackhammer       completed, 12 keys, mismatched=[]
+  22883-7-39-0.wav       mu=0.0059                 completed, 12 keys, mismatched=[]
+  43806-8-0-0.wav        mu=table_siren            completed, 12 keys, mismatched=[]
+  43806-8-0-0.wav        mu=0.0059                 completed, 12 keys, mismatched=[]
+  24347-8-0-66.wav       mu=table_siren            completed, 12 keys, mismatched=[]
+  24347-8-0-66.wav       mu=0.0059                 completed, 12 keys, mismatched=[]
+  194458-9-0-34.wav      mu=table_street_music     completed, 12 keys, mismatched=[]
+  194458-9-0-34.wav      mu=0.0059                 completed, 12 keys, mismatched=[]
+  61790-9-1-20.wav       mu=table_street_music     completed, 12 keys, mismatched=[]
+  61790-9-1-20.wav       mu=0.0059                 completed, 12 keys, mismatched=[]
+  anchor 36263-9-0-13.wav mu_global: run_file_n DIV@184, run_fxlms DIV@184; expected 184 -> True
+  issubclass(FxLMSDiverged, RuntimeError) = True
+N2: PASS (21 checked) 21/21 (20 file cases + anchor)
+
+=== N3 Normalized update vs independent pure-Python reference ===
+  zero-power rule (engine and reference): update skipped when delta + E == 0
+  seed=0 mu~=0.01 delta=DELTA e ok=True W ok=True max|de|=5.55e-17 max|dW|=2.78e-17 ref skipped updates=0
+  seed=0 mu~=0.01 delta=0.0   e ok=True W ok=True max|de|=4.16e-17 max|dW|=1.04e-17 ref skipped updates=5
+  seed=0 mu~=0.5  delta=DELTA e ok=True W ok=True max|de|=1.94e-16 max|dW|=1.67e-16 ref skipped updates=0
+  seed=0 mu~=0.5  delta=0.0   e ok=True W ok=True max|de|=1.67e-16 max|dW|=1.11e-16 ref skipped updates=5
+  seed=1 mu~=0.01 delta=DELTA e ok=True W ok=True max|de|=5.55e-17 max|dW|=2.78e-17 ref skipped updates=0
+  seed=1 mu~=0.01 delta=0.0   e ok=True W ok=True max|de|=5.55e-17 max|dW|=2.78e-17 ref skipped updates=5
+  seed=1 mu~=0.5  delta=DELTA e ok=True W ok=True max|de|=2.22e-16 max|dW|=1.11e-16 ref skipped updates=0
+  seed=1 mu~=0.5  delta=0.0   e ok=True W ok=True max|de|=1.94e-16 max|dW|=9.61e-17 ref skipped updates=5
+  seed=2 mu~=0.01 delta=DELTA e ok=True W ok=True max|de|=5.55e-17 max|dW|=2.78e-17 ref skipped updates=0
+  seed=2 mu~=0.01 delta=0.0   e ok=True W ok=True max|de|=5.55e-17 max|dW|=2.78e-17 ref skipped updates=5
+  seed=2 mu~=0.5  delta=DELTA e ok=True W ok=True max|de|=1.94e-16 max|dW|=1.94e-16 ref skipped updates=0
+  seed=2 mu~=0.5  delta=0.0   e ok=True W ok=True max|de|=2.22e-16 max|dW|=1.39e-16 ref skipped updates=5
+N3: PASS (12 checked) 12/12 cases within rtol=1e-10, atol=1e-15
+
+=== N4 Level invariance (delta = 0, normalize=True, mu~ = 0.05) ===
+  clips (first per class in study_stats order with max|d| <= 0.5): 184805-0-0-104.wav (air_co, max|d|=0.078), 22885-5-0-0.wav (engine, max|d|=0.284), 203929-7-3-2.wav (jackha, max|d|=0.475)
+  184805-0-0-104.wav     k=0.1  W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=3.11e-16 max|de|/max|k e|=1.30e-15
+  184805-0-0-104.wav     k=10.0 W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=7.77e-16 max|de|/max|k e|=1.24e-15
+  22885-5-0-0.wav        k=0.1  W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=9.02e-16 max|de|/max|k e|=6.62e-16
+  22885-5-0-0.wav        k=10.0 W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=7.89e-16 max|de|/max|k e|=6.45e-16
+  203929-7-3-2.wav       k=0.1  W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=4.20e-16 max|de|/max|k e|=4.27e-16
+  203929-7-3-2.wav       k=10.0 W ok=True e ok=True (atol=0: W True, e True) max|dW|/max|W|=4.20e-16 max|de|/max|k e|=4.34e-16
+N4: PASS (6 checked) 6/6 (allclose rtol=1e-9, default atol)
+  descriptive, delta = DELTA: max|W_k - W_1| / max|W_1| per case:
+    184805-0-0-104.wav     k=0.1  1.200e-01
+    184805-0-0-104.wav     k=10.0 6.296e-03
+    22885-5-0-0.wav        k=0.1  1.393e-02
+    22885-5-0-0.wav        k=10.0 1.936e-04
+    203929-7-3-2.wav       k=0.1  6.769e-03
+    203929-7-3-2.wav       k=10.0 9.358e-05
+
+=== N5 Swap invariance on CAL_02, normalize=True, mu~ 0.01 -> 0.1 ===
+  s=16240: one-call vs two-call e equal=True (316800 samples), final W equal=True; W carried nonzero=True; e[0..16240] equal to constant mu~1=True; first diff=16246 (s+6)
+  s=100000: one-call vs two-call e equal=True (316800 samples), final W equal=True; W carried nonzero=True; e[0..100000] equal to constant mu~1=True; first diff=100006 (s+6)
+  s=200000: one-call vs two-call e equal=True (316800 samples), final W equal=True; W carried nonzero=True; e[0..200000] equal to constant mu~1=True; first diff=200006 (s+6)
+N5: PASS (3 checked) 3/3 swap points
+
+=== N6 run_all_n(normalize=False) vs pipeline.run_all, CAL_00 and CAL_01, 7 runs ===
+  CAL_00 tuned_fixed            diverged  DIV@96646  equal=True
+  CAL_00 true_class             diverged  DIV@17021  equal=True
+  CAL_00 fixed_air_conditioner  diverged  DIV@384    equal=True
+  CAL_00 fixed_engine_idling    completed            equal=True
+  CAL_00 fixed_jackhammer       diverged  DIV@216    equal=True
+  CAL_00 fixed_siren            diverged  DIV@416    equal=True
+  CAL_00 fixed_street_music     completed            equal=True
+  CAL_00 divergence samples vs P07a: MATCH {'tuned_fixed': 96646, 'true_class': 17021, 'fixed_air_conditioner': 384, 'fixed_jackhammer': 216, 'fixed_siren': 416}
+  CAL_01 tuned_fixed            diverged  DIV@1501   equal=True
+  CAL_01 true_class             diverged  DIV@1501   equal=True
+  CAL_01 fixed_air_conditioner  diverged  DIV@494    equal=True
+  CAL_01 fixed_engine_idling    diverged  DIV@1517   equal=True
+  CAL_01 fixed_jackhammer       diverged  DIV@198    equal=True
+  CAL_01 fixed_siren            diverged  DIV@1446   equal=True
+  CAL_01 fixed_street_music     completed            equal=True
+  CAL_01 divergence samples vs P07a: MATCH {'tuned_fixed': 1501, 'true_class': 1501, 'fixed_air_conditioner': 494, 'fixed_engine_idling': 1517, 'fixed_jackhammer': 198, 'fixed_siren': 1446}
+N6a: PASS (16 checked) 16/16 (14 run comparisons + 2 divergence-set checks)
+
+=== N6b Start-up identity, normalize=True, tuned_fixed vs true_class, 10 calibration streams ===
+  (mu_global and the table values are used as mu~ here: mechanics only)
+  CAL_00: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_01: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_02: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_03: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_04: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_05: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_06: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_07: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_08: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+  CAL_09: tf completed, tc completed, equal on [0, 16240) = True; first diff = 16246
+N6b: PASS (10 checked) 10/10 streams equal on [0, min(16240, len_a, len_b))
+
+=== N7 Descriptive stability sweep (not pass/fail; nothing decided) ===
+engine                   mu  div/10  divergence samples           NR from 16240 over completed: mean   min    max  n
+norm                  0.001    0/10  -                             15.01  10.21  21.13 10 CAL_{00,01,02,03,04,05,06,07,08,09}
+norm                   0.01    0/10  -                             24.48  19.10  28.64 10 CAL_{00,01,02,03,04,05,06,07,08,09}
+norm                    0.1    0/10  -                             36.50  29.53  42.22 10 CAL_{00,01,02,03,04,05,06,07,08,09}
+norm                    1.0   10/10  00:46 01:92 02:143 03:117 04:33 05:99 06:58 07:137 08:155 09:86      -      -      -  0 CAL_{}
+plain  0.016242004498666092    6/10  00:96646 01:1501 03:87410 04:46177 06:253914 09:158877  24.31  18.91  30.08  4 CAL_{02,05,07,08}
+  plain mu_global vs P07a tuned_fixed (status, sample, NR exact): 10/10 streams match
+
+=== Timing on CAL_02 (desktop CPU, single process, median of 3 full-stream calls) ===
+  pipeline.simulate      mu=0.016242004498666092   316800 samples, median 8.51 s -> 37,233 samples/s (runs 9.58, 8.51, 8.47 s)
+  simulate_n plain       mu=0.016242004498666092   316800 samples, median 8.26 s -> 38,355 samples/s (runs 8.13, 8.44, 8.26 s)
+  simulate_n normalized  mu=0.01                   316800 samples, median 9.34 s -> 33,934 samples/s (runs 9.73, 9.19, 9.34 s)
+  ratio normalized / pipeline.simulate time = 1.097; plain / pipeline = 0.971
+
+=== Protection check ===
+files before: 90  after: 90
+changed: 0 []
+missing: 0 []
+added: 0 []
+PASS: 90/90 hashes match
+
+classifier_runtime imported: False
+
+=== Summary ===
+  N1   PASS  (22 checked)
+  N2   PASS  (21 checked)
+  N3   PASS  (12 checked)
+  N4   PASS  (6 checked)
+  N5   PASS  (3 checked)
+  N6a  PASS  (16 checked)
+  N6b  PASS  (10 checked)
+  7/7 test groups pass; hash check PASS
+run time: 800.5 s (wall clock)
