@@ -1,5 +1,5 @@
 # FYDP Thesis Reference Document
-**Preserved State — November 28, 2026 (v10)**
+**Preserved State — December 2, 2026 (v11)**
 **For: Md. Al Jameu Islam (0242310005101499) & Tasmia Islam (0242310005101493)**
 **Supervisor: Md. Aynul Hasan Nahid | Daffodil International University, Dept. of CSE**
 **Course: CSE499 — Final Year Design Project (FYDP)**
@@ -10,34 +10,43 @@
 
 **Machine Learning–Assisted Parameter Tuning for Adaptive ANC: A Simulation-Based Evaluation**
 
+*v11: the title is unchanged. Since November 29, 2026 the thesis is framed as an evaluation study (Section 15.18): the subtitle "A Simulation-Based Evaluation" now describes the main contribution.*
+
 ---
 
 ## 2. Project Summary
 
-This project investigates whether machine-learning–assisted parameter tuning can improve the performance of adaptive Active Noise Cancellation (ANC) algorithms in a controlled simulation environment.
+**Status in one paragraph (v11).** The pipeline is built and the main evaluation is done. The thesis is framed as an **evaluation study** (Section 15.18): it measures whether making the learning rate (step size) of an adaptive FxLMS controller noise-aware is worth it for budget hardware. Plain FxLMS with per-class step sizes proved unstable on louder audio, so before any test-stream run the main engine became **power-normalized FxLMS** (Section 15.16). On the 19 test streams the noise-aware periodic schedule gained **+0.14 dB** mean per-segment noise reduction over one tuned step size (95% interval +0.006 to +0.246 dB; a perfect-classifier diagnostic gained +0.26 dB), and the pre-registered speed target was **not met** (all boundaries tied at the metric's floor). Summary of the answer: Section 15.23.
 
-The core implementation:
-- A classical **Filtered-x Least Mean Squares (FxLMS)** algorithm as the adaptive ANC engine — chosen over Variable Step-Size FxLMS (VSS-FxLMS) after explicit evaluation; see Section 4.3
-- An **Optuna** hyperparameter optimizer to automatically tune the step-size parameter (μ), and optionally filter length (N), per noise category
-- A **lightweight noise classifier** that identifies incoming noise type from 80-dim MFCC statistics (40 means + 40 stds). **Final choice (November 26, 2026): HistGradientBoostingClassifier (HGBC) on 1.0 s context windows with a 100 ms hop, frozen in `models/final/`** (Sections 15.4–15.5). The Phase 4 Random Forest remains the clip-level baseline and the comparison point
-- A **two-timescale architecture**: FxLMS runs a fast, per-sample adaptation loop; the classifier runs a slower, periodic reclassification loop (~50–100ms) that hot-swaps μ into the running filter as the acoustic environment changes — see Section 4.4
-- A **fixed set of 19 non-stationary test streams** with known switch points, built and validated on November 27, 2026 (Section 15.9)
-- A **tuned single global μ = 0.016242004498666092** (P03, November 27, 2026) as the main fixed-μ baseline, tuned on the same 50 files with the same method as the per-class table (Section 15.10)
-- **Pipeline design settled (November 28, 2026):** the classifier hears the reference signal, a fixed 15 ms decision delay, five main comparison runs plus supporting runs, and every metric fixed before any stream result (Section 15.11)
-- Evaluation using **UrbanSound8K** dataset (traffic, sirens, crowds, etc.)
-- Performance measured via MSE convergence, convergence time, noise reduction in dB, and switching-transient behavior at reclassification boundaries
+The implementation:
+- **Adaptive engine:** classical FxLMS, N = 128 taps, as the fast loop. **Main engine since v11: power-normalized FxLMS (NFxLMS)**, step g = μ̃ / (δ + ‖x′‖²) with δ = 1.28 × 10⁻⁴ (Section 15.16). Plain FxLMS is kept as the original-design reference. VSS-FxLMS was considered and rejected (Section 4.3).
+- **Optuna step-size tuning** on the same 50 tuning files with one method: plain per-class table (Phase 3) and plain global μ = 0.016242 (P03); normalized per-class table (μ̃ 0.166–0.195) and normalized global μ̃ = 0.1788101219120661 (P09, Section 15.17). N stayed fixed at 128 (Gap #1 deferred).
+- **Lightweight noise classifier:** HistGradientBoostingClassifier (HGBC) on 80-dim MFCC statistics of 1.0 s windows with a 100 ms hop, frozen in `models/final/` (1.89 MB; ≈ 79.6% window-level test accuracy; Sections 15.4–15.5). The Phase 4 Random Forest remains the clip-level baseline.
+- **Two-timescale architecture (Section 4.4):** the classifier hears the reference signal x(n); fixed 15 ms decision delay; μ changes after 3 identical predictions in a row; the filter weights are never reset by a swap.
+- **Data:** UrbanSound8K, 5 classes. 19 non-stationary test streams (folds 9–10; 54 boundaries, 73 segments; Section 15.9) and 10 calibration streams (folds 1–8; 40 boundaries; Section 15.14).
+- **Metrics fixed before results** (Section 15.11; code in `stream_metrics.py`, Section 15.13): per-segment noise reduction NR = 10·log10(Σd²/Σe²); time to a calibrated NR threshold after each boundary (frozen at 15 dB, Section 15.19); early NR (supporting).
+- **Results and report assets:** `results/pipeline/p11_main/` (all runs) and `results/report_assets/` (tables T1–T6, figures F1–F7, captions, and `numbers.json`, the single source of every quoted number; Sections 15.21–15.22).
+- **Paths check (Section 15.20):** the simulated primary and secondary paths are exactly invertible, so on this testbed the optimal control filter does not depend on the noise type; realistic paths are future work.
 
 ---
 
-## 3. Current Novelty Statement
+## 3. Contribution Statement (v11)
+
+> *"This work evaluates whether the learning rate (step size) of an adaptive FxLMS active noise controller is worth making noise-aware. A lightweight classifier (1.89 MB gradient-boosted trees on MFCC statistics) periodically identifies the noise type from the reference signal and hot-swaps a per-class step size, tuned with Optuna, into a continuously adapting controller. On non-stationary UrbanSound8K streams, with every setting fixed before testing, the noise-aware schedule is compared with a single tuned step size, a one-shot classification and a perfect-classifier diagnostic, under plain and power-normalized FxLMS."*
+
+**Contributions that the numbers support:**
+1. **A pre-registered, measured answer to the question.** With a power-normalized engine, the noise-aware step size gains +0.14 dB mean per-segment NR over one tuned step size (oracle +0.26 dB); periodic updating is not distinguishable from choosing once (+0.05 dB). The speed target was not met (Section 15.21).
+2. **A stability finding.** Plain FxLMS with tuned per-class step sizes diverges on louder audio (divergence goes with larger μ and louder input, as LMS stability theory predicts); a misclassification that selects a large μ makes it worse, but divergence also happens with the correct μ. Power normalization removed divergence completely (0 of 70 calibration and 0 of 171 test runs). The stability benefit comes from the engine, not from the classifier (Sections 15.15–15.16, 15.21).
+3. **A testbed finding, with a check of its limits.** Simple, exactly invertible acoustic paths make the optimal filter identical for every noise type, so on this testbed noise awareness can change only how fast the filter adapts, not what it adapts to. On band-pass and causality-limited paths a single pooled filter came within 1.85 dB of class-specific filters, while the worst wrong-class filter cost 4–10 dB (Section 15.20).
+4. **A complete, reproducible lightweight pipeline:** two-timescale design, frozen classifier behind one wrapper, measured latency, non-stationary streams with exact ground truth, test suites that all pass (P04: 8 tests; P05: 212 cases; P08: 7 groups), protected-file hashes and value gates.
+
+**Positioning (details in Sections 4.1–4.2):** commercial devices and SFANC make the *filter or operating mode* noise-aware; VSS-FxLMS changes μ every sample with a fixed formula. Neither tests whether the *learning rate itself* benefits from noise awareness. This thesis does, and finds that once the update is power-normalized it benefits very little, which is consistent with what commercial devices do.
+
+**Superseded V10 statement (kept for history; do not use as the lead claim):**
 
 > *"This work proposes a two-timescale, noise-aware ML parameter selection pipeline that periodically reclassifies the acoustic environment (~50–100ms) and dynamically re-assigns category-optimized FxLMS step-size parameters in real time — preserving continuous sample-level adaptation while tracking non-stationary environments — using a lightweight, interpretable, non-neural approach distinct from both SFANC's frozen-filter lookup and VSS-FxLMS's hand-crafted heuristic adaptation."*
 
-**Honest novelty score: ~3.5–4 / 5** (with the classifier + periodic reclassification pipeline included).
-
-Important: the periodic-reclassification layer **strengthens** this existing contribution — it is not a second, independent novelty pillar. Do not present it as a separate pillar in the abstract or introduction.
-
-Without the classifier (Optuna-on-FxLMS only): **2.5 / 5** — incremental, not novel.
+V10 scored this ~3.5–4 / 5 as a novelty claim. Under the evaluation framing the work is judged on the clarity and rigour of its answer rather than on a novelty score, so no new score is given.
 
 ---
 
@@ -65,6 +74,8 @@ Without the classifier (Optuna-on-FxLMS only): **2.5 / 5** — incremental, not 
 **One-line distinction for the paper:**
 > "Unlike SFANC, which replaces adaptation with lookup, this method augments an always-active adaptive system by intelligently controlling its learning rate — preserving FxLMS's self-correcting properties while adding environment-awareness that updates continuously, not just once."
 
+**v11 notes on this table:** "If classifier is wrong — recoverable" holds for the normalized engine (no test run diverged; the class step sizes differ by at most 1.18×) but **not for plain FxLMS**, where a wrong large μ can make the filter diverge within tens of milliseconds (Section 15.7 row 30). "Handles unseen noise — reasonably" was not tested (Gap #4 not run). P10a (Section 15.20) suggests that on the simulated paths filter selection itself would gain little over one pooled filter, while a wrong filter costs 4–10 dB.
+
 ### 4.2 Why This Is Distinct from VSS-FxLMS
 
 Variable Step-Size FxLMS methods use fixed mathematical heuristics (e.g., error-squared functions) to adjust μ continuously, every sample. They still require manual tuning of the heuristic's own parameters and lack data-driven adaptability. This project uses a data-driven ML optimizer (Optuna) to derive μ from actual acoustic data patterns, rather than a hand-crafted formula.
@@ -80,6 +91,8 @@ VSS-FxLMS (continuous, per-sample heuristic step-size adaptation) was seriously 
 3. **Timeline and defense risk** — a new adaptation law means new stability bounds, a higher-dimensional Optuna search, and more code to defend from scratch at a title defense, for a payoff that isn't clearly worth it given the above.
 
 **Decision:** keep classical FxLMS as the adaptive engine. Use the classifier + Optuna-tuned μ pipeline, made periodic (Section 4.4), to close the adaptivity gap instead.
+
+**v11 addition:** the engine was later changed to power-normalized FxLMS for stability (Section 15.16). This does not reverse the decision above: NFxLMS uses a fixed formula with one fixed regularizer and no heuristic parameters, at the cost of one dot product (or a running-sum update) per sample. See Section 13.0 for how to answer this at the defense.
 
 ### 4.4 The Two-Timescale Architecture
 
@@ -107,6 +120,12 @@ The original pipeline design (Phase 5) classified the acoustic environment once,
 - **Start-up:** until the first context window is full (the first 1.0 s), no classification exists, so a start-up μ (conservative/fallback) must be defined. **Decided (v10):** the tuned global μ is used until the first decision can take effect at 1.015 s (Section 15.11).
 - **Weights untouched** across a swap stays the rule (Gap #2); a wrong μ then costs adaptation speed and dB, which is what Plot 4 quantifies.
 
+**Measured on the test streams (v11, Sections 15.21–15.22):**
+- **Switching lag:** after each boundary the class in use changes about 1 s late (F4: the 1.0 s window must fill with the new sound, then 3 identical predictions are needed). After start-up, periodic used the true class's μ̃ for 68.9% of samples (per class 0.50–0.78).
+- **Decision latency:** median 10.29 ms per classifier call (desktop CPU, one thread, after warm-up), 0.9% of 9,510 calls over the 15 ms budget, max 71.58 ms. The simulation always applies exactly 15 ms.
+- **Hop sweep:** 50 / 100 / 200 ms gave +0.168 / +0.142 / +0.106 dB against tuned_fixed (μ changes per stream 7.21 / 5.95 / 4.74); intervals overlap. Delay 0 / 15 / 100 ms: +0.144 / +0.142 / +0.131 dB.
+- **The "open tension" above** (convergence slower than a hop) no longer matters in practice: with NFxLMS the tuning-file convergence times are 25–129 ms and the stream NR per segment is 37–59 dB by class.
+
 ---
 
 ## 5. Gap Analysis Table (Updated)
@@ -118,6 +137,16 @@ The original pipeline design (Phase 5) classified the acoustic environment once,
 | Mathematical VSS-FxLMS (MDPI 2025) | Still requires manual tuning of heuristic boundaries, not data-driven; and even where data-driven, evaluates a heuristic every audio sample | Data-driven Optuna framework finds optimal μ from actual noise data, updated periodically (~50–100ms) rather than continuously — see Section 4.3 |
 | SFANC / CNN-based selective filter (Shi et al. 2021) | Selects entire frozen filter banks — no runtime adaptation, poor on unseen noise | Selects only μ, keeping FxLMS fully adaptive; graceful degradation on unseen noise |
 | This project's own original design (one-shot classification) | Classified once at file start, froze μ for the whole file — could not track non-stationary acoustic environments within a stream | Periodic reclassification (~50–100ms hop) hot-swaps μ throughout playback — mirrors Sony/Apple's real-world cadence (Section 4.4, Section 6.1) |
+
+### 5.1 What the evaluation found for each row (v11)
+
+| Row above | What was measured | Result |
+|---|---|---|
+| Fixed-step FxLMS | One tuned step size (plain μ_global; normalized μ̃_global) | Plain: diverged on 6/19 test streams. Normalized: 0/19, and only 0.14 dB behind the noise-aware schedule |
+| End-to-end deep ANC | Not compared experimentally | Lightweight claim rests on size/latency (1.89 MB, ≈ 10 ms per 100 ms) |
+| VSS-FxLMS | Not compared experimentally | Engine revised to NFxLMS (fixed formula, no heuristic), Section 15.16 |
+| SFANC | Not compared experimentally | P10a: on band-pass/causality-limited paths a pooled filter is within 1.85 dB of class filters; a wrong filter costs 4–10 dB (least-squares check, not SFANC itself) |
+| One-shot classification | periodic − one_shot | +0.05 dB, interval includes zero: periodic updating adds nothing measurable on these streams |
 
 ---
 
@@ -154,9 +183,13 @@ The original pipeline design (Phase 5) classified the acoustic environment once,
 
 Neither Sony's AI Noise Mapping nor Apple's H2 pipeline runs continuous per-sample heuristic adaptation — both operate on a **periodic reclassify-and-update cadence** (50ms and 110–130ms respectively). This is the direct real-world precedent for this project's two-timescale design (Section 4.4): classify periodically, hot-swap a parameter into an always-adaptive DSP loop, rather than either (a) freezing a filter after one classification (SFANC) or (b) continuously evaluating an adaptation heuristic every sample (VSS-FxLMS). This project's architecture is best framed as a **lightweight, interpretable approximation of the actual premium-tier pattern** — running the same classify-then-update loop at a coarser cadence and a fraction of the computational cost, suitable for budget hardware.
 
+**v11 caution:** the cadence figures (Sony ~50 ms, Apple ~110–130 ms) and the device descriptions in this section have not been checked against an official source in this document. Verify and cite them before using them in the report, or leave them out (Section 15.8 item 28). Under the evaluation framing they are motivation only; no result depends on them.
+
 ---
 
 ## 7. Proposed Gaps to Address (From Discussion)
+
+**v11 status of the gaps:** Gap #1 (μ + N tuning) — not done; N = 128 throughout. **Gap #2 (noise-aware μ with periodic reclassification) — evaluated: +0.14 dB over one tuned step size, oracle +0.26 dB, speed target not met (Section 15.21).** Gap #3 (optimizer comparison) — not done. Gap #4 (unseen noise) — not done; future work. Gap #5 (Pareto) — partly: Pareto fronts exist for plain (Phase 3) and normalized (P09) tuning; no μ–N surface.
 
 ### Gap #1 — Multi-Parameter Simultaneous Tuning (RECOMMENDED, WITH CAVEAT)
 Tune both μ (step-size) AND filter length (N) simultaneously using Optuna's multi-objective search, per noise category, for offline analysis and the Gap #5 Pareto plot.
@@ -197,8 +230,8 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 | ML Classifier | scikit-learn: final HistGradientBoostingClassifier (HGBC); Random Forest, ExtraTrees, SVM-RBF and logistic regression as comparisons; joblib for model files; threadpoolctl for single-thread inference timing |
 | Hyperparameter Optimization | Optuna |
 | Dataset | UrbanSound8K (free, pre-labeled, 10 noise categories) |
-| ANC Algorithm | FxLMS (custom implementation) |
-| Environment | Conda env `anc_env`; run as `D:\Anaconda3\envs\anc_env\python.exe` (bare `python` resolves to base); versions recorded in `classifier_config.json`: python 3.10.20, numpy 2.2.6, scikit-learn 1.7.2, librosa 0.11.0, joblib 1.5.3, threadpoolctl 3.6.0 |
+| ANC Algorithm | FxLMS (custom: `baseline_fxlms.py`, array-based `pipeline.py`) and power-normalized FxLMS (`nfxlms.py`, main engine since v11) |
+| Environment | Conda env `anc_env`; run as `D:\Anaconda3\envs\anc_env\python.exe` (bare `python` resolves to base); versions recorded in `classifier_config.json`: python 3.10.20, numpy 2.2.6, scikit-learn 1.7.2, librosa 0.11.0, joblib 1.5.3, threadpoolctl 3.6.0; also optuna 4.9.0, pandas 2.3.3, matplotlib 3.10.9 (P09/P12 logs) |
 
 ---
 
@@ -240,7 +273,8 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 - **Still open from Phase 4b:** hop sweep (50/100/200 ms) never run on the classifier; 0.75 s and 1.5 s contexts untested; smoothing k and low-confidence fallback to be decided on the streams (Section 15.8).
 - Neural options stayed out of scope (they would blur the distinction from SFANC).
 
-### Phase 5 — Two-Timescale Pipeline Integration (Week 4)
+### Phase 5 — Two-Timescale Pipeline Integration (Week 4) — ✅ COMPLETE (P04–P11, November 28 – December 2, 2026)
+- **v11 status:** done — P04 `pipeline.py` (15.12), P05 `stream_metrics.py` (15.13), P06 calibration streams (15.14), P07/P07a stability check (15.15), P08 NFxLMS engine (15.16), P09 normalized step-size tuning (15.17), P10 calibration and frozen threshold (15.19), P10a paths check (15.20), P11 main and supporting runs (15.21). The bullets below are the V10 plan, kept as history; where they differ, the Section 15 entries are what was done.
 - ✅ **Done (P02, November 27, 2026):** non-stationary test streams built and validated by concatenating UrbanSound8K clips with 50 ms crossfades and known boundaries (19 streams, 54 boundaries, 4.0 s segments, folds 9–10; Section 15.9). They drive Plot 5 and the switching-transient analysis.
 - ✅ **Done (P03, November 27, 2026):** tuned single global μ = 0.016242004498666092 for the main fixed-μ baseline (Section 15.10).
 - **Use the frozen classifier only via `FrozenClassifier`** (Section 15.5): float input in [−1, 1] at 16 kHz, means-first feature order handled inside, μ lookup from `classifier_config.json`. Never hand-assemble feature columns (Section 15.4.8). Call inference single-threaded (`threadpool_limits(1)`), ≈11 ms versus ≈15 ms.
@@ -254,7 +288,8 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 - **Order of work:** P04 (`pipeline.py` + tests) → build calibration streams from folds 1–8 and run the tuned global μ only → freeze the speed threshold → main runs on the 19 test streams → supporting experiments.
 - Build in stages: fast loop with a settable μ (check it reproduces the baseline output exactly) → hot-swap with an assertion that the weight vector is unchanged across a swap → 15 ms swap-timing tests and the start-up identity test → one-shot vs periodic → hop-size sweep.
 
-### Phase 6 — Evaluation (Week 5)
+### Phase 6 — Evaluation (Week 5) — ✅ RUN (P11–P12, December 2, 2026); target NOT met
+- **v11 status (what replaced each planned plot):** Plot 1 (MSE curves) — not produced on streams; per-segment NR is used instead (T1, F1). Plot 2 (convergence time) — speed at 15 dB, all 54 boundaries tied (T4). Plot 3 (NR) — T1, T2, T3, F1, F2. Plot 4 (misclassification cost) — answered in part: oracle vs periodic (+0.26 vs +0.14 dB), the plain-engine divergences with a wrong-class μ (T5), and P10a's wrong-class filter loss (F7); dedicated pair experiments were not run. Plot 5 (μ over time) — F4 (class in use over time, which is the μ̃ schedule). Plot 6 (Pareto μ–N) — not done. Generalization test — not done. N by category — not varied. Periodic vs one-shot — answered: +0.05 dB, interval includes zero. The planned bullets below are kept as history.
 - Plot 1: Side-by-side MSE convergence curves per noise category
 - Plot 2: Bar chart — convergence time, all methods, all categories
 - Plot 3: Bar chart — noise reduction in dB, all methods
@@ -266,7 +301,8 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 - State plainly whether N varied meaningfully by category (Section 7, Gap #1) and whether periodic reclassification measurably outperformed one-shot classification, or whether switching overhead offset the gains
 - **Stream metrics and the Phase 6 target are defined in Section 15.11** (per-segment noise reduction; time to a calibrated noise-reduction threshold after each boundary; target judged against the tuned global μ). Plots 1–2 on the streams use these definitions, not the Phase 2–3 peak-anchored convergence time.
 
-### Phase 7 — Write-Up (Week 6+)
+### Phase 7 — Write-Up (Week 6+) — IN PROGRESS (December 2026)
+- **v11 outline (evaluation framing; adjust to the DIU template if one is given):** Introduction (budget ANC motivation; the research question) → Background (FxLMS, NFxLMS, VSS-FxLMS, SFANC, ML for ANC) → Related work with a verified comparison table → Method (engine, Optuna tuning, classifier, two-timescale pipeline, streams, metrics, pre-registration and disclosed revisions) → Results (stability; main result; speed target; supporting comparisons; classifier behaviour on streams; paths check) → Discussion (why the gain is small; what it means for budget devices) → Limitations and future work → Conclusion. Numbers only from `results/report_assets/numbers.json`. The planned bullets below are V10's and still useful for the background and method chapters.
 - Introduction: use budget ANC earbuds (e.g., QCY HT15) as real-world motivation; frame the two-timescale design as approximating Sony/Apple's real cadence (Section 6.1)
 - Background: FxLMS, VSS-FxLMS, SFANC (position distinctly — Section 4)
 - Architecture decision: briefly justify the FxLMS-over-VSS-FxLMS choice (Section 4.3) — committee members may ask about this directly
@@ -285,8 +321,8 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 | Phase 3 | Different categories produce meaningfully different optimal μ values; if N was jointly tuned, check (and state plainly) whether N varies meaningfully by category or converges to similar values across categories | ✅ Met — μ values vary meaningfully by category (0.0032–0.0625, Section 15.2); N-tuning deferred (Section 7, Gap #1); siren/street_music fallback selections diagnosed as batch-mean artifacts (Section 15.2) |
 | Phase 4 | Classifier accuracy >80% on held-out test set | ✅ Met at clip level — 80.22% (production model), 81.41% (ablation baseline re-split); see Section 15.3. Single-seed (≈1.3 pts seed std). Window-level accuracy was measured in Phase 4b (Section 15.4) |
 | Phase 4b | Window-level accuracy reported on sliding context windows with the same leak-free fold split; model-family comparison logged | ✅ Met — HGBC at C=1.0 s / H=100 ms: 79.6% window-level test (CV 0.658); five model families × three contexts logged; classifier frozen (Sections 15.4–15.5) |
-| Phase 5 | Periodic pipeline runs end-to-end without errors; μ hot-swaps correctly during playback without resetting filter weights; at least one hop-size value tested | Not yet started. Prerequisites: classifier frozen ✅; non-stationary streams built and validated ✅ (Section 15.9); tuned global μ baseline ✅ (Section 15.10); design settled ✅ (Section 15.11); `pipeline.py` (P04) still an empty placeholder |
-| Phase 6 | ML-tuned μ converges faster than fixed μ on at least 3 of 5 categories; periodic reclassification is compared against the original one-shot design, and the result (improvement or null) is stated as it actually came out. *Operational definition (v10, Section 15.11):* periodic vs the tuned global μ, per boundary, time to a calibrated noise-reduction threshold; a class is won with more wins than losses; the target is met if ≥ 3 of 5 classes are won | Not yet started |
+| Phase 5 | Periodic pipeline runs end-to-end without errors; μ hot-swaps correctly during playback without resetting filter weights; at least one hop-size value tested | ✅ Met — runs end to end (P11: 228 stream runs, 9 normalized runs with 0 divergences); weights unchanged across swaps (P04 assertion); swap timing and start-up identity tested; hops 50 / 100 / 200 ms tested (Sections 15.12, 15.21) |
+| Phase 6 | ML-tuned μ converges faster than fixed μ on at least 3 of 5 categories; periodic reclassification is compared against the original one-shot design, and the result (improvement or null) is stated as it actually came out. *Operational definition (v10, Section 15.11):* periodic vs the tuned global μ, per boundary, time to a calibrated noise-reduction threshold; a class is won with more wins than losses; the target is met if ≥ 3 of 5 classes are won | ❌ **Not met** — periodic won 0 of 5 classes against the tuned fixed μ̃: all 54 boundaries tied, 51 at the 100 ms measurement floor. Periodic vs one-shot: +0.05 dB mean per-segment NR (interval includes zero). Stated as it came out (Section 15.21) |
 
 **Note:** If Phase 3 produces similar μ values across all categories, the core hypothesis is weakened but the null result is itself publishable. The same applies if N doesn't vary meaningfully by category, or if periodic reclassification doesn't measurably beat one-shot classification. State the result as it actually came out, whichever way that is.
 
@@ -318,9 +354,32 @@ Use Optuna's multi-objective mode to plot the trade-off curve between convergenc
 
 **Literature in the Defense Project (added v8):** the Project holds 18 PDFs (e.g., the Ferrer et al. low-complexity ML-for-ANC paper, SFANC/selective fixed-filter papers, the fuzzy-feedback neural ANC controller, a Journal of Electrical and Computer Engineering 2023 ML-for-ANC investigation, and several arXiv preprints 2504.04450, 2504.19173, 2508.00603, 2601.06981, 2208.08440, 2208.08082, 2603.00508). They have **not** been summarized into this document; read a paper before citing it, and add verified entries to the list above.
 
+**v11:** the Project PDFs are still not summarized here. Before writing related work, read at least Luo et al. 2022 (its hybrid SFANC-FxNLMS already pairs filter selection with a *normalized* FxLMS, which bears directly on the engine revision) and the most recent selective and ML-for-ANC papers in the Project, and add verified entries (Section 15.8 item 27).
+
 ---
 
 ## 13. Important Framing Notes for the Paper
+
+### 13.0 V11 framing notes (December 2026) — these take precedence over older notes below where they conflict
+
+- **The thesis is an evaluation study (Option A, 15.18).** Lead with the research question: *is it worth making the learning rate of an adaptive FxLMS controller noise-aware, with a lightweight classifier suitable for budget hardware?* The pipeline (classifier → μ̃ table → hot-swap) is the instrument that answers it. Do not present the small gain as a win, and do not hide it.
+- **Main result sentence (use these numbers from `numbers.json`):** *"On 19 non-stationary test streams (73 segments), the noise-aware periodic schedule improved mean per-segment noise reduction over a single tuned step size by 0.14 dB (median 0.16 dB; 95% cluster-bootstrap interval 0.006–0.246 dB; 11 segments better by more than 0.5 dB, 59 within ±0.5 dB, 3 worse). A perfect-classifier diagnostic improved it by 0.26 dB."* Then: periodic captures ≈ 55% of a very small ceiling.
+- **Phase 6 target: state it plainly as not met.** *"The pre-registered speed target (faster to 15 dB in at least 3 of 5 classes) was not met: all 54 boundaries tied, 51 of them at the 100 ms measurement floor, so this measure could not separate the schedules on this testbed."* Mention early NR (10 wins vs 3, 4/5 classes) only as a supporting observation, in the same paragraph, never as a replacement.
+- **Periodic vs one-shot:** +0.05 dB, interval includes zero. Say updating every 100 ms is not distinguishable from choosing once on these streams.
+- **Engine effect, not ML effect:** the +30.4 dB of periodic over fixed 0.0059 comes from power normalization. Never present it as a classifier gain. The stability story (plain 6/19 and 12/19 divergences vs 0/171 normalized runs) is a real finding about the engine.
+- **Plain-engine pair:** not claimed better (rule 15.11 decision 6.7). Wording: *"With plain FxLMS, noise-aware switching diverged on 12 of 19 streams against 6 of 19 for one fixed step size; six of its divergences happened with a wrong class's step size, four with the correct one and two at start-up."*
+- **Why the gain is small (two reasons, both measured):** (1) once normalized, the tuned class step sizes are within 1.18× of each other (P09); (2) on the simulated paths the optimal filter is identical for every noise type (exact inversion, 15.20). State the second as a property of the testbed and a limitation, not as a general law.
+- **P10a wording:** descriptive least-squares check, not an adaptive-filter result. *"On band-pass and causality-limited paths, one pooled filter came within 1.85 dB of class-specific filters, while the worst wrong-class filter cost 4–10 dB."* Scope the 1.85 dB to those two setups; mention the siren exception in one clause.
+- **Hop reporting rule (user, Nov 28) applies:** report all three hops in one table with equal detail, and in the results and conclusion: *"A 50 ms hop gave the highest mean (+0.17 dB, 0.03 dB above the pre-specified 100 ms); this was found on the test streams and was not chosen in advance; the three intervals overlap."*
+- **Classifier lag:** report the true-μ share (68.9%) and the ≈ 1 s switching lag after each boundary (F4); label the "mostly lag, not misclassification" reading as an estimate.
+- **Timing:** median 10.29 ms per call on a desktop CPU (one thread, after warm-up), 0.9% of calls over the 15 ms budget, max 71.58 ms; not an embedded figure.
+- **NFxLMS vs VSS-FxLMS (expect the question):** NFxLMS normalizes by input power with a fixed formula and one fixed regularizer (δ = 1.28 × 10⁻⁴); it has no heuristic parameters to tune, costs one dot product (or a running-sum update) per sample, and ran ≈ 1.10× slower than plain FxLMS in this simulation. Section 4.3's rejection of VSS-FxLMS still stands; the engine revision is a disclosed, standard stability remedy.
+- **Revisions must be visible:** the engine change (15.16), the new baseline (15.19) and the frozen threshold (15.19) were all made before any test-stream run, on tuning and calibration data. Say so in the methodology, and report the plain-engine runs as the original design.
+- **Positioning (replaces "lightweight approximation of premium devices" as the lead claim):** commercial devices and SFANC make the *filter or mode* noise-aware; VSS-FxLMS adapts μ with a fixed formula; this thesis measures whether the *learning rate* is worth making noise-aware. The answer, on this testbed, is "very little once normalized", which is consistent with what devices do.
+- **Use `numbers.json` and `results/report_assets/` as the only source of numbers in the report**; round in the text, keep full precision in tables.
+- **The Phase 2–4 material (convergence-time metric, Phase 3 Pareto fronts, classifier ablations) is now background and method history.** Keep it short in the report; it is no longer the headline.
+
+### 13.1 Earlier framing notes (V10 and before; still valid unless 13.0 says otherwise)
 
 - **Do not claim** this replaces deep learning ANC — claim it is a lightweight, interpretable alternative for resource-constrained systems
 - **Position against SFANC explicitly** — same high-level idea (classify then adapt), different mechanism (μ selection vs filter selection), different property (always-adaptive vs lookup-based)
@@ -411,12 +470,26 @@ Record of major design decisions made after the original proposal, kept here for
 | Speed = time to reach a noise-reduction threshold after each boundary; threshold calibrated on separate folds 1–8 streams with the tuned global μ only; early NR as a pre-set backup and supporting result (user, Nov 28) | The old peak-anchored metric is fooled by level changes; a threshold set without the test streams cannot be chosen to favour the method | Section 15.11 |
 | Smoothing: μ changes after 3 identical predictions in a row; no low-confidence fallback; unsmoothed run as a supporting result (user, Nov 28) | k = 3 reuses V9's detection-lag rule instead of being tuned on the test streams; no clean data to set a confidence cut-off | Section 15.11 |
 | Hop sweep last; 100 ms is the pre-specified main result; 50/200 ms supporting and reported in full if better (user, Nov 28) | Picking the best hop on the test streams would overstate its gain | Section 15.11 |
+| Smoothed periodic run needs 3 identical predictions also for its first switch (earliest swap 1.215 s); unsmoothed may swap at 1.015 s; one-shot uses the 1.0 s prediction (user, Nov 28) | Same rule from start-up as everywhere else; no special case | Section 15.12 |
+| Add a stability check to the calibration step: tuned global μ, true-class run and each table μ fixed, on calibration streams only (user, Nov 28) | P04 mechanics tests showed a jackhammer μ swapped into an adapted filter diverging within 47–300 ms | Sections 15.12, 15.15 |
+| Treat "identical error signals on the common prefix, both diverging at the same sample" as a start-up identity pass (Nov 28) | P07's check demanded 16,240 samples that never existed when both runs diverged at 1501 (false STOP) | Section 15.15 |
+| **Main engine: power-normalized FxLMS** (δ = 1.28 × 10⁻⁴), re-tune the μ̃ table and global μ̃ on the same 50 files; plain design kept as a supporting reference (user, Nov 28) | 42/70 plain calibration runs diverged; divergence follows μ × input power; normalization removes the level dependence. Developed on tuning and calibration data only, before any test-stream run | Sections 15.15–15.17 |
+| Zero-power rule: skip the update when δ + E = 0 (accepted, Nov 28) | Only reachable with δ = 0; a definition, not a change of the formula | Section 15.16 |
+| **Reframe the thesis as an evaluation study, no new experiments ("Option A")** (user, Nov 29) | Normalized class μ̃ values lie within 1.18× of each other, so a per-class table was unlikely to beat one μ̃; the question "is a noise-aware learning rate worth it?" is distinct from what devices and SFANC do | Section 15.18 |
+| Speed threshold frozen at 15 dB by the pre-set rule (P10, Nov 29) | All candidates reached at 40/40 calibration boundaries; the rule picks the highest. The 100 ms floor was visible and was not used to change the metric | Section 15.19 |
+| P11 run set: normalized tuned_fixed (μ̃_global) is the main baseline; five normalized main runs, four normalized supporting runs, three plain references reported separately (Nov 29, committed b8f71ad before P11) | Follows from the engine revision; disclosed revision of 15.11 decisions 4 and 6.6 | Section 15.19 |
+| Run a least-squares paths feasibility check (P10a) before the main run (user, Dec 1) | To learn whether the simulated paths leave any room for noise awareness | Section 15.20 |
+| Run P11 on the current paths as pre-registered; realistic or measured paths are future work (user, Dec 1) | Finish the FYDP on the pre-registered design; the supervisor advised refining after the defense if publishing | Section 15.20 |
+| Warm-up of 5 untimed classifier calls before timing in P11 (executor, from the dry run) | The first call took 14.4 s (one-time loading cost), which would distort the timing log | Section 15.21 |
+| P12: report tables and figures from saved results only, with value gates; cluster-bootstrap CIs over streams (descriptive) | No new experiments; every quoted number traceable to `numbers.json` | Section 15.22 |
+| F7 without the current-paths bars (P12a, Dec 2) | Their NR ≈ 280–293 dB is floating-point noise and would invite a wrong reading | Section 15.22 |
+| Full V11 rewrite of this document instead of a short addendum (user, Dec 2) | Keep one complete source of truth for the report and the defense | Changelog |
 
 *Add new rows here as further decisions are made in future sessions.*
 
 ---
 
-## 15. Implementation Progress Log (Phases 2–4, Phase 3 closure, Phase 4b, classifier freeze, test streams, global μ baseline and pipeline design)
+## 15. Implementation Progress Log (Phases 2–4, Phase 3 closure, Phase 4b, classifier freeze, test streams, global μ baseline, pipeline design, pipeline code, engine revision and evaluation)
 
 This section is a chronological record of what was actually built, tested, debugged, and decided — kept so that context is not lost between sessions. Update this section (don't just replace it) as work continues.
 
@@ -874,6 +947,15 @@ Intermediate agent reports and some of my own chat messages contained statements
 | 26 | My guess (planner chat, Nov 27) that the `opt_history_*` and `slice_*` plots came from the Phase 3 single-file round | **Withdrawn** | Origin unknown; the current tuner does not create them. Keep them out of the thesis (Section 15.10) |
 | 27 | `verify_all_stability.py` "unseen-file" stability results | **Invalid** | It reads a `sample_file` key that the current tuner does not save, so it excludes nothing; `sample(n=3, random_state=42)` returns the first 3 files of the tuner's `sample(n=10, random_state=42)`, i.e. tuning files (checked on dummy data, pandas 3.0.5) |
 | 28 | My first PowerShell folder comparison printed "IDENTICAL: 0 files" | **False pass** | A function named `H` collided with PowerShell's built-in alias for `Get-History`. The fixed check requires 31 valid SHA-256 hashes on each side; it passed before and after P03 |
+| 29 | P07 "start-up identity FAILED" on CAL_01 | **False STOP** | Both runs diverged at sample 1501 with identical error signals; compared on the common prefix they pass (P07a: 10/10) |
+| 30 | V10 4.1 table: "If classifier is wrong — recoverable: FxLMS self-corrects" | **Overstated for plain FxLMS** | With the plain engine a wrong large μ can make the filter diverge within tens of milliseconds (P04 tests; 4 jackhammer-μ divergences in non-jackhammer segments on the test streams, P11). With NFxLMS no test run diverged and wrong μ̃ costs little (classes' μ̃ within 1.18×) |
+| 31 | V10 15.11 decision 4: the plain tuned global μ is the main baseline; decision 6.6: five-run table including 0.0059 | **Superseded (disclosed revision, before P11)** | Main baseline = normalized tuned_fixed (μ̃_global = 0.1788); four-run normalized main table; plain runs reported separately (15.19) |
+| 32 | Planner's P11 audit wording: "plain_periodic's divergences link to wrong-class jackhammer μ" (as the explanation) | **Incomplete** | 6 of 12 with a wrong-class μ, 4 with the correct μ, 2 at start-up. Say: "the plain engine is fragile, and a wrong-class μ makes it worse; normalization removes both" |
+| 33 | P10a report line "max \|NR diff\| on own eval class = 5.684 dB" (QR-reduced vs direct fit) read as a problem for the realistic setups | **Misreading** | The maximum comes from the current setup (NR ≈ 290 dB, float noise); band-pass 4.2e-8 dB, causality-limited 1.9e-11 dB |
+| 34 | "Max pooled-filter loss +1.85 dB" stated without scope | **Scope needed** | Holds for the band-pass and causality-limited setups; the current setup shows +3.99 dB at NR ≈ 290 dB, which is not meaningful |
+| 35 | V10 4.4: "≈ 11–15 ms every 100 ms leaves headroom" (implied: always within the 15 ms budget) | **Incomplete** | P11 (with warm-up): median 10.29 ms, but 0.9% of calls exceed 15 ms (max 71.58 ms); P04 (no warm-up, 301 calls): 10.6% over 15 ms. The simulation always applies exactly 15 ms |
+| 36 | "Hop 50 ms is best" | **Do not use** | Highest mean by 0.026 dB, found on the test streams, intervals overlap, no test. Report with the hop rule wording (Section 13) |
+| 37 | "The method is faster to converge" (Phase 6 wording) | **Not supported** | All 54 boundaries tied at 15 dB, 51 at the 100 ms floor; the metric cannot separate the runs on this testbed |
 
 **Superseded files:** `Windowed model classification Report.pdf` (in `temp/`) and the agent-written `phase5_report.md` (in the agent's own folder, outside the project) contain claims 1, 2, 3, 7 and 13. Rename the PDF to something like `SUPERSEDED_...` so nothing is cited from it. *(v10: the user's directory listing shows `temp/SUPERSEDED.pdf`, so the rename appears done; not yet confirmed that it is the same PDF.)* Use `results/windowed/*.csv/.txt` as the source of truth (the saved `rf_constrained.txt`, for example, is more careful than the agent's chat summary of the same run).
 
@@ -898,20 +980,34 @@ Intermediate agent reports and some of my own chat messages contained statements
 9. **Plots vs JSON attenuation definition** — choose one definition for the thesis and make table and plots consistent or labeled (Section 13). *(v10: the P03 global tuning has both too: 11.63 dB search-time vs 11.90 dB post-hoc.)*
 10. **First real tuner run after the refactor** will exercise the two edited `user_attrs` read lines in `run_optimization()` for the first time; check its output against the current `optimal_params.json` if it is ever rerun.
 11. **Housekeeping:** the Phase 3 scratch files are already in `temp/`. Still to do: (a) ~~commit the project without `models/windowed/` (≈661 MB; GitHub rejects files > 100 MB)~~ — **`.gitignore` fixed by the user on November 27, 2026** (Section 16.4); the `git check-ignore` / `git ls-files models` verification has not been reported yet; (b) rename the superseded PDF in `temp/` (Section 15.7); (c) decide which windowed models to delete (none is used downstream except via `models/final/`); (d) keep a backup of `models/classifier.pkl` and `models/label_encoder.pkl` outside git (the new `.gitignore` ignores them); (e) ~~optionally ignore the regenerable windowed CSVs~~ — done (`features/windowed_*.csv` is in the new `.gitignore`); (f) decide whether the root `temp/` folder (Phase 3 scratch files, superseded PDF) should be tracked or ignored; (g) consider ignoring `.claude/settings.local.json` (Claude Code's local permission file) and keep `CLAUDE.md` tracked. **v9 update:** `CLAUDE.md` created; `git ls-files models` (P01) listed only `models/final/classifier_config.json`, `models/final/hgbc_C1.0_H100.joblib` and `models/windowed/feature_columns.json`, so the `.gitignore` check in (a) is done. Items (b), (c), (d), (f), (g) have no reported progress. New: P01 noted that `temp/verify_targeted.py` imports `optuna_tuner_old`, which it did not find among the project's `.py` files, and that `temp/temp.py` builds filtered-x from a separate buffer with no divergence guards (scratch files; not used). **v10:** (b) appears done (`temp/SUPERSEDED.pdf` in the user's listing; confirm it is the same PDF).
-12. **`pipeline.py` and `evaluate.py` are still empty placeholders.** `pipeline.py` is the hardest and riskiest piece (fast loop with settable μ, hot-swap without touching the weight vector, exact reproduction of the baseline at constant μ). Plan: have a stronger model write it together with its tests and review the code before running it (Section 16.2). **Next: P04 (Opus 5.5 / High)**, specified by Section 15.11.
+12. **[Resolved, v11]** ~~`pipeline.py` and `evaluate.py` are still empty placeholders.~~ `pipeline.py` is the hardest and riskiest piece (fast loop with settable μ, hot-swap without touching the weight vector, exact reproduction of the baseline at constant μ). Plan: have a stronger model write it together with its tests and review the code before running it (Section 16.2). **Next: P04 (Opus 5.5 / High)**, specified by Section 15.11.
 13. ~~Decisions to settle in Phase 5.~~ — **Resolved (November 27–28, 2026).** All settled with the user, one at a time (Section 15.11). Detection lag will be reported as a limit of the design.
 14. **Untested context lengths:** 0.75 s and 1.5 s. Only 0.5 / 1.0 / 2.0 s were compared, and C=2.0 is not a true sliding window.
 15. **Phase 4 headline and CV caveat:** 80.22% is a single-seed, single-split clip-level number; window models show CV ≈66–68% vs ≈80% on folds 9–10. Decide how to present both (Section 13).
 16. **Wrapper verification gaps** (Section 15.5): the code of parity test (a) is still uninspected; `float32` vs `float64` input not compared. *Closed in v9:* `sample_rate` check exists; library versions recorded.
 17. **"Interpretable" wording:** HGBC is less directly interpretable than RF; decide whether the novelty statement keeps "interpretable" and what it refers to (Section 13).
 18. **Literature in the Defense Project** (18 PDFs, Section 12) has not been summarized into this document; read a paper before citing it.
-19. **FxLMS stability on the streams is untested.** Segment RMS spans 43 dB and plain FxLMS is sensitive to level; μ was tuned on 2.0 s clips only. First stress case: the two loud segments from recording 12812 (RMS ≈ 0.21) are predicted jackhammer in all their pure windows, which would give them 4.45× the engine_idling μ. *v10:* on the 50 tuning files, divergence rises with μ (Section 15.10); divergence handling is decided (Section 15.11).
+19. **[Resolved, v11: engine revised to NFxLMS, 15.15–15.16]** ~~FxLMS stability on the streams is untested.~~ Segment RMS spans 43 dB and plain FxLMS is sensitive to level; μ was tuned on 2.0 s clips only. First stress case: the two loud segments from recording 12812 (RMS ≈ 0.21) are predicted jackhammer in all their pure windows, which would give them 4.45× the engine_idling μ. *v10:* on the 50 tuning files, divergence rises with μ (Section 15.10); divergence handling is decided (Section 15.11).
 20. **Prediction instability:** the argmax changes 194 times across the streams' window sequences against 54 true boundaries (all windows, pure and mixed). Relevant to the smoothing / fallback decisions. *v10:* smoothing decided (3 in a row, Section 15.11).
 21. **engine_idling on the streams** (59.9% pure-window accuracy, 5 of 15 segments almost entirely wrong) differs from its test-set recall (82.0%). The cause has not been investigated.
 22. **`verify_all_stability.py` must not be cited** (15.7 row 27). It and `verify_audio.py` are in the project root but were not listed in Section 16.3 before v10; `verify_audio.py` has not been reviewed.
 23. **1000 ms non-convergence penalty flaw** (Section 15.10): record it in the limitations; do not change Phase 3 retroactively; not used for stream metrics.
-24. **`CLAUDE.md` needs an update:** current phase, the settled decisions, the global μ file, and "do not run `optuna_tuner.py` directly".
-25. **Start-up adoption under smoothing (detail to confirm when reviewing P04).** Proposed default: from start-up, the smoothed periodic run adopts its first class after 3 identical predictions (windows ending at 1.0, 1.1 and 1.2 s, so the earliest swap is at 1.215 s); the unsmoothed run can swap at 1.015 s; one-shot uses the 1.0 s prediction from 1.015 s.
+24. **[Resolved, v11; pointer to V11 still needed]** ~~`CLAUDE.md` needs an update:~~ current phase, the settled decisions, the global μ file, and "do not run `optuna_tuner.py` directly".
+25. **[Resolved, v11: user decision, 15.12]** ~~Start-up adoption under smoothing (detail to confirm when reviewing P04).~~ Proposed default: from start-up, the smoothed periodic run adopts its first class after 3 identical predictions (windows ending at 1.0, 1.1 and 1.2 s, so the earliest swap is at 1.215 s); the unsmoothed run can swap at 1.015 s; one-shot uses the 1.0 s prediction from 1.015 s.
+
+**v11 status of the items above:** 4 — not done, out of scope for the FYDP (N = 128 throughout). 12 — resolved: `pipeline.py` (P04), `nfxlms.py` (P08), `run_main.py` (P11) and `evaluate.py` (P12) exist and are committed. 13 — resolved. 19 — resolved by the engine revision: plain FxLMS diverged on 42/70 calibration runs, normalized FxLMS on none (calibration or test). 20 — the smoothed schedule made 2–12 μ changes per stream (mean 5.95) against 54 true boundaries. 21 — engine_idling has the lowest per-class true-μ share on the test streams (0.502); cause still not investigated. 24 — resolved (`CLAUDE.md` updated through b8f71ad); it still points to V10 and its "Since V10" block should be replaced by a pointer to V11. 25 — resolved (user decision, 15.12).
+
+**New items (v11):**
+
+26. **Write the FYDP report** (evaluation framing, Section 13.0; numbers only from `results/report_assets/numbers.json`). Find out whether DIU gives an official FYDP report template or chapter list; if not, use the standard DIU CSE FYDP layout.
+27. **Literature:** read and summarize at least Luo et al. 2022 (hybrid SFANC-FxNLMS; it already pairs filter selection with a *normalized* FxLMS) and the most recent selective/ML-ANC papers in the Project before writing related work; build the comparison table from verified entries only.
+28. **Premium-device cadence figures** (Sony ~50 ms, Apple ~110–130 ms, Section 6): verify against an official source before citing, or drop them.
+29. **Caption fixes by hand** (15.22): "causal-limited" → "causality-limited" in F7; add the main CI lower bound and the hop-200 timing tail to T2/T6 captions.
+30. **P12a commit** output not yet seen when V11 was written.
+31. **Optional confirmation:** have the executor compare the scratchpad copies of F1–F6 with the committed ones after P12a's refactor of `evaluate.py` (risk very low; not needed for the report).
+32. **"Interpretable"** (item 17) is still open; under the evaluation framing the word can simply be dropped from the contribution statement.
+33. **Future work list for the report:** realistic or measured acoustic paths (where noise awareness could matter, 15.20); filter or mode selection vs step-size selection on such paths; a shorter context window or change detection to cut the ≈ 1 s switching lag; embedded timing; reset-based divergence recovery for plain FxLMS; unseen classes (Gap #4).
+34. **Housekeeping:** move or rename `FYDP_Thesis_Reference_Document_V10.md` in the repository when V11 is committed (the user deletes files, not the executor); update `CLAUDE.md`'s "Read first" to V11.
 
 ---
 
@@ -1082,6 +1178,206 @@ Reset-based recovery is future work. A μ cap or normalized FxLMS would change t
 
 **P04 must include (Opus 5.5 / High):** its own array-based loop that reproduces `run_fxlms` exactly on 2.0 s input at constant μ; an assertion that the weights are unchanged by a μ swap; the swap-timing and fake-classifier tests; the start-up identity test; the timing log; divergence handling as above; μ_global read from `results/optuna_global/global_mu.json`; classifier and μ table only through `FrozenClassifier` inside `threadpool_limits(1)`.
 
+### 15.12 Pipeline Code (P04) and Audit (November 28, 2026)
+
+Executed by Claude Code (Opus 5.5 / High) from prompt P04; audited in the planner chat; committed and pushed as **41aee60**.
+
+**Files:** `pipeline.py`, `test_pipeline.py`, `results/pipeline/p04_tests/` (`test_report.txt`, `timing.json`, `hashes_before.json`). **8/8 tests PASS.**
+
+- **T1 (exact reproduction):** `simulate()` equals `run_fxlms` exactly (`np.array_equal` on e, W and d_all) in 20/20 cases: 10 tuning clips × (table μ, 0.0059). **T1b:** the divergence of `36263-9-0-13.wav` at μ_global is reproduced at sample 184, |e| = 10.35 (P03 anchor).
+- **Swap timing:** the error first changes 6 samples after a μ change (1 sample + the secondary path's 5-sample delay), e.g. at 16246 and 19446. This is correct behaviour, not an off-by-one.
+- **Audit:** the loop body was compared line by line with `run_fxlms` (same buffers, order of operations, update expression and guards; μ converted to a Python float); the schedules match 15.11; only `FxLMSDiverged` is caught. The runs themselves rest on the executor's output.
+- **Classifier timing in P04** (desktop CPU, one thread, 301 calls): median 11.60 ms, p95 21.52, p99 34.24, max 52.98 ms; 32 of 301 calls (10.6%) over 15 ms. The simulation always uses exactly 15 ms. (P11 later measured a much smaller over-budget share with warm-up calls; see 15.21.) `simulate` runs at ≈ 43,422 samples/s (≈ 7 s per 19.8 s stream run).
+- **Public API:** `FxLMSDiverged(.sample, .abs_e, .reason, .e_partial)`; `simulate(x, mu_arr, d_all=None, state=None)`; `load_mu_global()`; `load_mu_table(clf)`; `compute_predictions(x, clf, hop=HOP) -> (preds, timings)`; `schedule_fixed / one_shot / periodic / true_class`; `default_runs()`; `run_all(x, runs, preds, mu_table, mu_global, boundaries=None, seg_classes=None, delay=DELAY)`. A diverged run returns e up to and including the failing sample.
+- **Executor notes (accepted, not fixed):** `true_class` always starts at 16240 whatever `delay` is passed; `run_fxlms`'s message prints the signed e; `21187-5-0-0.wav` is 1.22 s long.
+- **Start-up under smoothing (user decision, closes 15.8 item 25):** the smoothed periodic run also needs 3 identical predictions for its first switch (windows ending at 1.0, 1.1, 1.2 s; earliest swap 1.215 s); the unsmoothed run can swap at 1.015 s; one-shot uses the 1.0 s prediction from 1.015 s.
+- **Finding from the P04 mechanics tests (tuning clips, not a result):** on two concatenated air_conditioner tuning clips (`184805-0-0-104`, `47160-0-0-3`), brief jackhammer predictions put μ = 0.0625 into a filter that had adapted for ≈ 2.5 s, and plain FxLMS diverged quickly: periodic k = 3 swap at 43440 → diverged at 44194 (47 ms); unsmoothed swap at 40240 → 41495 (78 ms); scripted k = 3 swap at 29040 → 33862 (0.30 s). This extended 15.10 Finding 1 (large μ on the wrong sound) to an already-adapted filter and led to the stability check in the calibration step.
+
+### 15.13 Stream Metrics Code (P05) (November 28, 2026)
+
+Executed by Claude Code (Opus 5.5 / High) from prompt P05; audited; committed as **b3f83f8**.
+
+- **Files:** `stream_metrics.py`, `test_stream_metrics.py`, `results/pipeline/p05_tests/test_report.txt`. Pure functions on numpy arrays; synthetic tests only (no streams, no FxLMS, no classifier).
+- **Tests: 212/212 cases pass** (M1 nr_db 9; M2 segment spans/NR 13; M3 transition/settled 11; M4 worse-than-off 16; M5 time-to-threshold 29; M6 early NR 5; M7 comparisons 16; M8 class verdicts 10; M9 choose_threshold 7; M10 segment differences 11; M11 evaluate_run 85). Expected answers were computed by hand (e.g. M5: d = 0.1 constant, a 12 dB gain from boundary + 4800 → 10 dB reached at exactly 6400 samples = 400 ms).
+- **Constants (fixed, never changed):** START 16240 (WINDOW + DELAY); TRANSITION 16000; DIFF_MARGIN_DB 0.5; BLOCK 1600; RMS_MIN 0.001; NR_WIN 1600; NR_STEP 160; NEED 10; TIE_SAMPLES 800; EARLY 8000; EARLY_MARGIN_DB 0.5; CANDIDATES_DB (3, 5, 8, 10, 12, 15); REACH_RATE 0.80.
+- **Functions:** `nr_db`, `segment_spans` / `startup_span`, `segment_nr`, `transition_settled`, `worse_than_off`, `time_to_threshold` → (time_samples, n_checks, stopped_by_divergence), `early_nr`, `compare_times`, `compare_early`, `class_verdicts`, `choose_threshold` → ("threshold", thr) or ("early_nr", None), `segment_differences`, `evaluate_run`.
+- **Conventions:** in every comparison "a" is the run being judged (periodic). A diverged run's e ends at the failing sample (inclusive); a span is usable only if it ends at or before that point. Whole-stream NR from 1.015 s = `nr_db(d, e, START, n)`, completed runs only. Partial metrics from a diverged run are logged, never put in result tables.
+- **Consequence that became visible later:** `time_to_threshold` cannot return less than NR_WIN = 1600 samples (100 ms), because the first check window must lie wholly after the boundary. On the final engine almost every boundary sits at this floor (15.19, 15.21).
+
+### 15.14 Calibration Streams (P06) (November 28, 2026)
+
+Executed by Claude Code from prompt P06; committed as **49ae9a9** (with a `CLAUDE.md` update).
+
+- **Files:** `build_calibration_streams.py`, `check_calibration_streams.py`, `streams_calib/` (10 `.npz`, `manifest.json`, build log; the `.npz` files are in `.gitignore`).
+- **Source clips (folds 1–8 only):** excluded, in order: the 50 tuning files, every clip sharing a recording (fsID) with them (45 recordings), any fsID that also occurs in folds 9–10, clips shorter than 4.0 s, and clips failing the silence filter (same eligibility rule as the test streams). Eligible clips per class: air_conditioner 621 (40 fsIDs), engine_idling 668 (68), jackhammer 457 (25), siren 512 (45), street_music 747 (125).
+- **Design:** 10 all5-style streams CAL_00–CAL_09, each 5 segments × 4.0 s (316,800 samples, 19.8 s), boundaries at [63600, 126800, 190000, 253200]. Class orders come from two fixed Latin squares, so each class is the new class at exactly **8 of the 40 boundaries**. 50 distinct clips from 50 distinct recordings (10 per class).
+- **Checks:** 6/6 PASS (as for the test streams); protected-file hash check 75/75.
+- **Rule:** calibration streams are never run with the classifier (folds 1–8 audio was used to train it). Only fixed-μ runs, the tuned global μ (threshold calibration) and the true-class run are allowed on them.
+
+### 15.15 Calibration Run Stopped (P07) and Stability Diagnostic (P07a) (November 28, 2026)
+
+**P07 stopped** on CAL_01 at the start-up identity check. On CAL_01 the tuned global μ diverged at sample 1501 (94 ms), in both the tuned-fixed and the true-class run, with identical error signals; the check required both runs to reach 16240 samples, so it reported a failure. **This was a false STOP** (both runs agree on their common prefix). The bigger problem it exposed: the main baseline (plain FxLMS, μ_global) had diverged on 2 of the 2 streams run (CAL_00 at 6.04 s, CAL_01 at 0.09 s), and the fixed air_conditioner, jackhammer and siren μ runs diverged within 26 ms on CAL_00. Nothing was chosen or frozen. Output kept in `results/pipeline/p07_calibration_stopped/`.
+
+**P07a (`stability_diagnostic.py`, `results/pipeline/p07a_stability/`)** measured stability before any decision (no classifier, no test audio; identity check fixed to compare on the common prefix):
+
+- **Calibration streams, 7 runs × 10 streams: 42 of 70 runs diverged**, all by |e| > 10. Streams diverged of 10: tuned_fixed (μ_global) 6, true_class 6, fixed air_conditioner μ 9, fixed engine_idling μ 5, fixed jackhammer μ 9, fixed siren μ 7, fixed street_music μ 0. Only CAL_02 completed all 7 runs. Whole-stream NR from 1.015 s on completed runs: tuned_fixed 24.31 dB (4 streams), true_class 26.66 dB (4), street_music μ 20.86 dB (10).
+- **Single clips, constant μ, 4 s (calibration clips / tuning files, diverged of 50):** air_conditioner μ 16 / 9; engine_idling μ 5 / 1; jackhammer μ 20 / 12; siren μ 12 / 5; street_music μ 0 / 1; μ_global 6 / 2. μ_global was tuned on these 50 tuning files (2 s), yet diverges on 2/50 of them over 4 s (1/50 within 2 s, matching P03).
+- **Level:** no clip with 4 s RMS below 0.03 diverged at any μ, in either set; at RMS ≥ 0.2, 6/6 calibration clips diverged at the air_conditioner, jackhammer and siren μ. Level alone does not separate stable from diverged clips (the ranges overlap for every μ). **Interpretation (planner, consistent with textbook LMS theory, not a separate test):** plain FxLMS stability depends on the product of μ and the filtered-reference power (the classical bound is roughly μ < 2 / (N · P_x′)), so a μ tuned on 2 s clips from an empty filter is not safe on louder audio. Levels: tuning files median 4 s RMS 0.0596 (max 0.433), calibration clips 0.0546 (max 0.380), test segments 0.0616 (max 0.450); clips at RMS ≥ 0.1: 12/50, 17/50 and 15/73.
+- **Other checks:** start-up identity 10/10; P03 anchor reproduced (`36263-9-0-13.wav`, sample 184); protected hashes 90/90. Several runs fail on the same stretch of audio (CAL_06 samples 253361–254082; CAL_03 68764–69374); what these stretches share was not established.
+
+Committed together with P08 as **767840a**.
+
+### 15.16 Engine Revision: Power-Normalized FxLMS (Decision, November 28; P08 Engine)
+
+**Decision (user, November 28, 2026; before any test-stream run):** adopt **power-normalized FxLMS (NFxLMS)** as the safeguard and the main engine. Re-tune the class table and the global step size on the same 50 files with the same method; keep the plain-FxLMS design as a supporting reference; a return to plain FxLMS stays allowed only if decided before the main test-stream run (it was not). Alternatives discussed: keep plain FxLMS and report divergences, or cap μ. This is a disclosed revision of 15.11 (decision 6 already named a μ cap or normalized FxLMS as a possible revision, to be developed on data other than the test streams; it was developed on tuning and calibration data only).
+
+**The engine (`nfxlms.py`).** The sample loop mirrors `pipeline.simulate` exactly (paths, buffers, order of operations, divergence guards). Only the weight update changes:
+
+- plain: W ← W + μ · e(n) · x′(n)
+- normalized: E = ‖x′(n)‖² (np.dot over the 128-sample filtered-reference history), g = μ̃ / (δ + E), W ← W + g · e(n) · x′(n)
+- **δ = DELTA = 128 × (10⁻³)² = 1.28 × 10⁻⁴** (regularizer: 128 taps at RMS 10⁻³), fixed before any tuning. Search range for μ̃: 10⁻⁴ to 1.0 (log-uniform).
+- **Zero-power rule:** if δ + E = 0 the update is skipped (reachable only with δ = 0; x′(n) = 0 for n = 0..4 because S_hat[0..4] = 0). With δ = DELTA the formula always runs unchanged. Treated as a definition, not a change of the formula.
+- API: `simulate_n(x, mu_arr, d_all=None, state=None, normalize=True, delta=DELTA)`; `run_file_n(filepath, mu, normalize=True, delta=DELTA, filter_length=128, mse_window=200, active_threshold_ratio=0.05)`; `run_all_n(x, runs, preds, mu_table, mu_global, boundaries=None, seg_classes=None, delay=240, normalize=True, delta=DELTA)`. `normalize=False` reproduces `pipeline.simulate` bit for bit.
+
+**P08 tests (`test_nfxlms.py`, `results/pipeline/p08_nfxlms_tests/`): 7/7 groups PASS.** N1 plain mode identical to `pipeline.simulate` (22/22, incl. the CAL_00/CAL_01 divergence samples); N2 `run_file_n` identical to `run_fxlms` in plain mode (21/21, incl. the P03 anchor at sample 184); N3 normalized update equal to an independent reference (12/12, max |Δe| ≤ 2.22e-16); N4 level invariance with δ = 0 (6/6: scaling the input by k leaves the normalized behaviour unchanged); N5 swap invariance on CAL_02 (μ̃ 0.01 → 0.1; first difference at s + 6, 3/3); N6a `run_all_n(normalize=False)` equals `pipeline.run_all` on CAL_00 and CAL_01, with both P07a divergence sets matched (16/16); N6b start-up identity 10/10.
+
+- **N7 sweep (descriptive; calibration streams, whole-stream NR from 1.015 s):** μ̃ = 0.001: 0/10 diverged, mean 15.01 dB; μ̃ = 0.01: 0/10, 24.48 dB; μ̃ = 0.1: 0/10, 36.50 dB; μ̃ = 1.0: 10/10 diverged (within 33–155 samples). Plain μ_global: 6/10 diverged, 24.31 dB on the 4 completed.
+- **Cost:** normalized runs take ≈ 1.10× as long as `pipeline.simulate` (33,934 vs 37,233 samples/s, desktop CPU). E is recomputed with a dot product at every sample; a running sum would make it O(1) per sample.
+- **How this sits with 4.3 (rejecting VSS-FxLMS):** NFxLMS divides μ̃ by the input power with a fixed formula and one fixed constant δ; it has no heuristic parameters to tune and is the standard textbook remedy for level-dependent stability. Its per-sample cost is one dot product (or a running-sum update). Be ready to explain this distinction at the defense (Section 13).
+
+### 15.17 Normalized Step-Size Tuning (P09) (November 28–29, 2026)
+
+Executed by Claude Code from prompt P09 (`tune_nfxlms.py`, `results/optuna_nfxlms/`); committed as **4d64d99**.
+
+- **Method:** identical to Phase 3 and P03 (same 50 tuning files, 10 per class; 100 trials per study; TPE seed 42; objectives attenuation ↑ and convergence ↓; selection rule "max attenuation with convergence ≤ 200 ms, else minimum convergence"), with the NFxLMS engine and μ̃ ∈ [10⁻⁴, 1.0]. Six studies (5 classes + global).
+- **Gate:** G1 (plain engine reproduces every stored class result, difference 0) PASS; G2 (μ_global's stored batch results reproduced exactly, 50/50 per-file rows) PASS; G3 (process pool = no pool on 3 trials) PASS. Protected hashes 92/92.
+
+| Study | μ̃ (full precision) | Trial | Branch | Attenuation (dB, post-hoc) | Convergence (ms) | Diverged files |
+|---|---|---|---|---|---|---|
+| air_conditioner | 0.16598161435678999 | 72 | constrained | 25.4688 | 56.32 | 0 |
+| engine_idling | 0.17822060104691761 | 91 | constrained | 25.8090 | 128.86 | 0 |
+| jackhammer | 0.19542367311863307 | 82 | constrained | 24.8810 | 32.49 | 0 |
+| siren | 0.18458564742235703 | 61 | constrained | 27.0397 | 32.67 | 0 |
+| street_music | 0.18029132161525183 | 79 | constrained | 26.4685 | 24.63 | 0 |
+| **global (50 files)** | **0.1788101219120661** | 91 | constrained | 25.8658 | 53.70 | 0 |
+
+- **The key finding:** the five class values lie within a factor of **1.18** of each other (max/min = 1.1774) and close to the global value. Under the plain engine they spanned a factor of ≈ 19 (0.0032–0.0625). Once the step size is normalized by input power, the noise classes no longer need clearly different step sizes. This is a measured spread on tuning files, not a significance test.
+- **In-sample comparison (same 50 files; not a test result):** plain table 12.994 dB / 194.19 ms / 0 diverged; normalized table 25.933 dB / 54.99 ms / 0; plain global 11.900 dB / 258.39 ms / 1; normalized global 25.866 dB / 53.70 ms / 0.
+- Every study now selects through the constrained branch (siren and street_music used the fallback in Phase 3). Each selected μ̃ sits 1.14–1.39× below the smallest μ̃ in its study that diverged on at least one file. Divergences over all trials: 1637 of 10,000 file-runs, all `error_bound`.
+- The secondary reference μ = 0.0059 has no normalized equivalent; it stays a plain-engine reference.
+
+### 15.18 Thesis Reframed as an Evaluation Study (Decision "Option A", November 29, 2026)
+
+**Context.** After P09, the class μ̃ values were nearly identical, so a per-class step-size table was unlikely to beat one tuned μ̃ on the test streams. The user was also concerned that the board could see the project as a cheaper imitation of commercial devices.
+
+**Decision (user): Option A — reframe the thesis as an evaluation study, with no new experiments.** The title already fits ("…: A Simulation-Based Evaluation").
+
+- **Research question:** *Is it worth making the learning rate (step size) of an adaptive FxLMS controller noise-aware, using a lightweight classifier suitable for budget hardware?*
+- **Why this is not a copy of commercial devices or SFANC:** commercial devices and SFANC use noise awareness to choose filters or modes; VSS-FxLMS changes the step size every sample with a fixed formula. Neither tests whether the *learning rate itself* is worth making noise-aware. The thesis answers that question with measurements, including when the answer is "very little".
+- **What a null or small result means here:** a pre-registered, measured answer. Expected conclusion if the gain is small: noise awareness pays off more when it controls the filter itself or the operating mode than when it controls the learning rate, which agrees with what commercial devices do.
+- Everything already built stays: the two-timescale pipeline, the frozen classifier, the streams, the metrics, the pre-registered run set.
+
+### 15.19 Calibration Run with NFxLMS (P10) and the Frozen Threshold (November 29, 2026)
+
+Executed by Claude Code from prompt P10 (`calibrate_n.py`, `results/pipeline/p10_calibration_n/`); committed as **142c493**.
+
+- **Runs:** 7 per calibration stream × 10 (tuned_fixed_n with μ̃_global, true_class_n, and each class μ̃ fixed over the whole stream); no classifier. **0 of 70 runs diverged.** Start-up identity 10/10. Protected hashes 116/116.
+- **Frozen threshold:** reach rates of tuned_fixed_n over the 40 calibration boundaries were 40/40 (1.000) at every candidate (3, 5, 8, 10, 12, 15 dB), so `choose_threshold` returned **("threshold", 15)**, the highest candidate. Frozen in `frozen_threshold.json` before any test-stream run, never changed afterwards.
+- **Warning visible already here:** the median time to 15 dB was 100.0 ms for every class, i.e. at the metric's floor (15.13). The rule was applied as written; the floor was not used as a reason to change the metric after the fact.
+- **Descriptive tables (calibration data, not results):** whole-stream NR from 1.015 s: tuned_fixed_n 39.64 ± 4.68 dB; the five fixed class μ̃ runs 39.24–40.02 dB. Segment NR by μ̃ used × true class varies by at most ≈ 1.2 dB across the five μ̃ values for any class (e.g. jackhammer segments 36.83–37.93 dB, siren 49.67–50.83 dB). true_class_n − tuned_fixed_n: mean +0.172 dB, median +0.161 dB over 50 segments (6 better by > 0.5 dB, 44 within, 0 worse). Plain tuned_fixed on the same streams: 4/10 completed, 24.31 dB.
+- **Run set fixed for P11 (CLAUDE.md, committed b8f71ad before P11):** normalized main runs tuned_fixed (μ̃_global), one_shot, periodic (k = 3, hop 100 ms, delay 240), true_class, periodic_unsmoothed; normalized supporting runs periodic with delay 0 / 100 ms and hop 50 / 200 ms; plain-engine references reported separately: fixed_0.0059, plain_tuned_fixed (μ_global), plain_periodic (plain table). The main result is periodic − tuned_fixed on the normalized engine; the Phase 6 target (time to 15 dB, ≥ 3 of 5 classes) is judged against tuned_fixed. This replaces 15.11 decision 4 (plain μ_global as main baseline) and the five-run table of decision 6.6 (which included 0.0059): a disclosed revision made before the test runs.
+
+### 15.20 Paths Feasibility Check (P10a) (December 1, 2026)
+
+**Why it was run.** The test-stream result was expected to be small, so the user asked whether the simulated acoustic paths themselves leave room for noise awareness. A descriptive least-squares check (no FxLMS runs, no test streams) was run before P11. Executed by Claude Code (`paths_check.py`, `results/pipeline/p10a_paths_check/`); committed as **e15b5a6**.
+
+- **Method:** for each path setup, fit the optimal (least-squares, Wiener) 128-tap control filter on 10 FIT clips per class (folds 1–8 calibration clips) and on all 50 pooled, then measure NR on 10 EVAL clips per class (the 50 tuning files; no FIT/EVAL overlap in files or recordings). Loss of the pooled filter = own-class NR − pooled NR (positive = pooled worse).
+- **Setups:** *current* (the project's paths: P taps 12:1.0, 13:0.5, 14:0.2; S taps 5:1.0, 6:0.3); *band-pass* (P = 12 zeros + firwin(51, [100, 2500] Hz); S = 5 zeros + firwin(27, [200, 4000] Hz)); *causality-limited* (P taps moved to 3, 4, 5 so the primary path is shorter than the secondary path plus control; S unchanged).
+- **Main testbed finding:** with the current paths the optimal filter cancels to **279–293 dB**, i.e. to float64 rounding. P and S are exactly invertible by one 128-tap filter, so the Wiener-optimal filter is the same for every noise type. On this testbed the best filter does not depend on the noise at all, so noise awareness can only change *how the filter adapts*, never *what it adapts to*.
+- **Realistic-type setups (dB):**
+
+| Class | Band-pass: own / pooled / loss | Causality-limited: own / pooled / loss |
+|---|---|---|
+| air_conditioner | 44.20 / 43.94 / +0.26 | 8.53 / 8.17 / +0.37 |
+| engine_idling | 43.94 / 43.86 / +0.08 | 7.10 / 6.87 / +0.23 |
+| jackhammer | 42.43 / 42.45 / −0.03 | 3.66 / 4.20 / −0.54 |
+| siren | 35.34 / 40.65 / −5.32 | −5.17 / 3.72 / −8.89 |
+| street_music | 44.78 / 44.28 / +0.50 | 11.73 / 9.88 / +1.85 |
+| **mean** | **−0.90** | **−1.40** |
+
+- **Reading:** a single pooled filter nearly matches the own-class filters (mean loss −0.90 / −1.40 dB; without siren +0.21 / +0.48 dB; largest loss +1.85 dB, street_music, causality-limited). The siren own-class filter generalizes worse than the pooled one in both setups (cause not measured; possibly FIT/EVAL siren clips differ more). Applying the **worst wrong-class filter costs 4–10 dB** for the four non-siren classes. So on these setups even filter selection (SFANC-style) would gain little over one pooled filter, but a wrong choice would be expensive.
+- **Numerical note:** the pooled fit used a QR-reduced least-squares problem (memory). Against the direct fit: band-pass max |ΔNR| 4.2e-8 dB, causality-limited 1.9e-11 dB, current 9.9 dB (meaningless at ≈ 290 dB). The report's single "max |NR diff| 5.684 dB" line is the maximum over all setups and comes from the current setup.
+- **Decision (user, December 1, 2026):** run the main test (P11) on the current setup as pre-registered; do not switch to realistic paths before the defense. Realistic paths are future work (the supervisor suggested refining the thesis after the defense if publishing).
+
+### 15.21 Main Runs on the 19 Test Streams (P11) and Audit (December 2, 2026)
+
+Executed once by Claude Code from prompt P11 (`run_main.py`, `results/pipeline/p11_main/`); audited against the raw files; committed as **5de341b**. Whole script 405.5 s. A dry run on synthetic streams (no test or calibration audio) found one fix before the real run: 5 untimed warm-up classifier calls (the first call had taken 14.4 s). No setting changed after any test-stream output.
+
+**Checks:** 18/18 exact value checks (6 μ̃, 5 plain μ via `FrozenClassifier` and via the json, plain μ_global, frozen threshold); constants as in 15.13 plus DELTA; stream hashes vs manifest 19/19; d identical across the 6 engine calls 19/19; start-up identity of the 7 normalized runs 19/19 (plain pair 19/19 on the shorter overlap where a plain run diverged early); protected hashes 126/126.
+
+**1. Divergence counts (streams of 19):** all 9 normalized runs **0/19**. Plain engine: fixed_0.0059 **3/19** (A_07, B_00, B_02); plain_tuned_fixed **6/19** (A_00, A_07, B_00, B_02, B_03, B_04); plain_periodic **12/19** (A_00, A_01, A_02, A_03, A_05, A_07, A_08, A_09, B_00, B_02, B_03, B_04).
+
+**2. Main result (normalized engine, 19/19 streams, 73 segments): periodic − tuned_fixed = +0.142 dB mean per-segment NR** (median +0.162 dB; 11 segments better by > 0.5 dB, 59 within ±0.5 dB, 3 worse). Cluster-bootstrap 95% interval over streams (P12, descriptive): **[+0.006, +0.246] dB**.
+
+**3. Main table (19/19 streams):**
+
+| Run | Segment NR (73) | Transition (54) | Settled (54) | Whole-stream NR from 1.015 s, mean ± SD |
+|---|---|---|---|---|
+| tuned_fixed | 48.66 | 51.03 | 57.04 | 39.87 ± 8.47 |
+| one_shot | 48.75 | 51.10 | 57.15 | 40.00 ± 8.40 |
+| periodic | 48.80 | 51.13 | 57.31 | 39.97 ± 8.40 |
+| true_class | 48.92 | 51.34 | 57.43 | 40.01 ± 8.41 |
+
+Worse than ANC off: 0 of 2686 blocks for every run (worst 100 ms block ≈ 12.1–12.3 dB). Segment NR by true class (tuned_fixed / periodic / true_class): air_conditioner 49.97 / 50.06 / 50.17 (13 segments); engine_idling 49.82 / 49.97 / 50.11 (15); jackhammer 36.67 / 36.75 / 36.91 (17); siren 51.61 / 51.82 / 51.84 (16); street_music 58.84 / 59.04 / 59.17 (12).
+
+**4. Phase 6 target (time to 15 dB, periodic vs tuned_fixed, 54 boundaries): NOT MET.** All 54 boundaries tied (0 wins, 0 losses); periodic won **0 of 5** classes. Both runs reached 15 dB at 54/54 boundaries; at **51** of them both times sat at the 100 ms floor (median 100.0 ms each). At every candidate threshold (3–15 dB) periodic wins 0 classes; at 3–12 dB all 54 boundaries are at the floor. On this engine and testbed the speed metric cannot separate the runs.
+
+**5. Supporting comparisons (mean per-segment difference; 95% CI from P12; better/within/worse):**
+
+| Comparison | Streams | Mean (dB) | 95% CI (dB) | B / W / W |
+|---|---|---|---|---|
+| true_class − tuned_fixed (oracle diagnostic) | 19 | +0.257 | [+0.136, +0.361] | 19 / 54 / 0 |
+| periodic − one_shot | 19 | +0.046 | [−0.079, +0.179] | 5 / 66 / 2 |
+| periodic_unsmoothed − tuned_fixed | 19 | +0.182 | [+0.059, +0.282] | 13 / 57 / 3 |
+| periodic_delay0 − tuned_fixed | 19 | +0.144 | [+0.011, +0.249] | 12 / 58 / 3 |
+| periodic_delay100 − tuned_fixed | 19 | +0.131 | [−0.004, +0.236] | 10 / 60 / 3 |
+| periodic_hop50 − tuned_fixed | 19 | +0.168 | [+0.047, +0.270] | 13 / 57 / 3 |
+| periodic_hop200 − tuned_fixed | 19 | +0.106 | [−0.039, +0.219] | 9 / 61 / 3 |
+| periodic − fixed_0.0059 (engine effect) | 16 | +30.388 | [+25.258, +35.296] | 62 / 0 / 0 |
+| plain_periodic − plain_tuned_fixed | 7 | +4.328 | [+0.563, +8.394] | 14 / 3 / 4 |
+
+- **Oracle share:** periodic reaches ≈ 55% of the oracle's +0.257 dB.
+- **Hop rule (13 / 14):** hop 50 ms had the highest mean (+0.168 dB, 0.026 dB above 100 ms); μ changes per stream 7.21 / 5.95 / 4.74 at hop 50 / 100 / 200 ms. Found on the test streams, not chosen in advance; the three intervals overlap; no test was made.
+- **periodic − fixed_0.0059** (+30.39 dB, 5/5 classes won on speed) is the effect of the normalized engine against a plain fixed μ, not of the classifier.
+- **Plain pair:** covers only 7 streams; plain_periodic diverged on 12/19 vs 6/19, so under 15.11 decision 6.7 it is **not claimed better**.
+- **Early NR (first 500 ms; supporting only):** periodic 10, tuned_fixed 3, ties 41; periodic wins 4/5 classes; means 49.97 vs 49.85 dB.
+
+**6. Plain_periodic's 12 divergences (P12 breakdown):** 6 occurred with a wrong-class μ in use (4 with the jackhammer μ in non-jackhammer segments: A_00, A_01, A_05, A_08; plus A_07 with the air_conditioner μ in an engine_idling segment and A_09 with the siren μ in a jackhammer segment); 4 with the correct class's μ (A_02, A_03, B_00, B_03); 2 at start-up before any μ change (B_02 sample 203, B_04 sample 474, the same samples as plain_tuned_fixed). So misclassification contributes, but the plain engine also diverges with the right μ.
+
+**7. Classifier on the test streams (descriptive):** μ changes per stream 2–12 (mean 5.95). After start-up, periodic uses the true class's μ̃ for **68.9%** of samples (pooled 2,974,480 / 4,320,240; per stream 0.409–0.922). Timing (desktop CPU, one thread, after 5 warm-up calls, 9510 calls): median **10.29 ms**, p95 12.74, p99 14.72, max **71.58 ms**; **0.9%** of calls over the 15 ms budget (hop 200 run: p99 20.07 ms, 2.0% over, 1365 calls).
+
+**Audit (planner):** recomputed from `runs.csv` and `divergences.csv`: whole-stream means, divergence counts, the pooled true-μ share and the plain_periodic breakdown; checked the run specs in `run_main.py` against the committed run set; checked `comparisons.json` against the report. Resting on the executor: the FxLMS runs and predictions themselves, the hashes, the d-identity and start-up checks, the timing.
+
+### 15.22 Report Tables and Figures (P12, P12a) (December 2, 2026)
+
+Executed by Claude Code (Sonnet 5.5 / High) from prompt P12 (`evaluate.py`, `results/report_assets/`); committed as **8449ff4**. Read-only on results: no simulation, no classifier, no engine import. 13 input files hashed before and after (13/13).
+
+- **Gates: 55/55 PASS.** Every P11 number recomputed from the raw CSVs equals both the expected value and `comparisons.json` (floats to 1e-9, counts exactly).
+- **Tables (CSV + Markdown):** T1 run summary; T2 comparisons with cluster-bootstrap 95% CIs (resampling streams; 10,000 resamples; `numpy.random.default_rng(12345)`; descriptive only); T3 per class (with the periodic true-μ share per class, rebuilt from `predictions.csv` and reproducing the pooled 0.6885 exactly); T4 threshold sweep; T5 divergences (+ the plain_periodic breakdown); T6 classifier timing by hop.
+- **Per-class true-μ share (periodic):** air_conditioner 0.641, engine_idling 0.502, jackhammer 0.778, siren 0.718, street_music 0.779. Per-class periodic − tuned_fixed: +0.093, +0.145, +0.074, +0.206, +0.201 dB; oracle: +0.199, +0.290, +0.240, +0.230, +0.338 dB.
+- **Figures (PNG 300 dpi + PDF; Okabe–Ito colours, greyscale-safe):** F1 per-segment differences (periodic and oracle, ±0.5 dB band); F2 per-class bars; F3 hop and delay sensitivity with CIs; F4 classifier timeline for stream A_06 (chosen by a fixed rule: the median per-stream true-μ share, 0.773); F5 divergence counts by engine; F6 timing percentiles vs the 15 ms budget (individual call times were not saved, so not a histogram); F7 P10a pooled-vs-own-class loss.
+- **P12a:** F7 redrawn without the current-paths bars (their NR ≈ 280–293 dB is float noise); only F7 and its caption changed (other 29 files' times unchanged). Commit message suggested: "P12a: F7 without current-paths bars" (commit output not yet seen when V11 was written).
+- **`numbers.json` (356 entries)** holds every number the report quotes, with units and source file. **Use it as the single source of numbers when writing the chapters.** `captions.md` holds factual captions; two fixes to apply by hand: "causal-limited" → "causality-limited" in F7; add the main CI lower bound (+0.006 dB) and the hop-200 timing tail to T2/T6 captions.
+- **What F4 shows (planner reading, an estimate):** after each boundary the class in use switches ≈ 1 s late (the 1.0 s window must fill with the new sound, then 3 identical predictions are needed); inside segments, stray predictions are filtered out by smoothing. With 4 s segments, ≈ 1.1 s of lag per segment would give a true-μ share near 0.72, close to the measured 0.69, so most of the wrong-μ time is probably switching lag rather than misclassification. This is an estimate from one stream plus arithmetic, not a measured breakdown.
+
+### 15.23 Answer to the Research Question (summary for the report)
+
+1. **Stability:** with plain FxLMS, per-class step sizes tuned on 2 s clips are not safe on louder or longer audio (42/70 calibration runs diverged; 12/19 test streams for plain_periodic). Divergence follows μ × input power. Power normalization removes it completely (0 divergences in 70 calibration runs and 171 normalized test runs).
+2. **Does the step size need to be noise-aware?** Once normalized, the five tuned class step sizes lie within a factor of 1.18 of each other and of the global value (tuning data). On the 19 test streams, the noise-aware periodic schedule gains **+0.14 dB** mean per-segment NR over one tuned step size (95% CI [+0.006, +0.246] dB), and even a perfect classifier (oracle) gains only **+0.26 dB**. Updating every 100 ms is not distinguishable from choosing once (+0.05 dB, CI includes 0). The Phase 6 speed target was not met (all ties, at the metric's 100 ms floor).
+3. **Why so small:** on this testbed the optimal filter is the same for every noise type (exactly invertible paths, 15.20), so only adaptation dynamics can differ, and the normalized engine already adapts fast (mean segment NR ≈ 37–59 dB by class). On band-pass and causality-limited paths a single pooled filter also nearly matches class filters (≤ 1.85 dB), while a wrong-class filter costs 4–10 dB.
+4. **Cost:** the classifier is cheap (median 10.3 ms per 100 ms hop on a desktop CPU, 1.89 MB), but ≈ 1% of calls exceed the 15 ms budget, and the 1.0 s context makes μ switching lag about 1 s behind each change of noise.
+5. **Conclusion for budget ANC:** making the learning rate noise-aware buys very little once the update is power-normalized; the stability benefit comes from normalization, not from classification. Noise awareness is more likely to pay off when it selects the control filter or the operating mode (as commercial devices do), which needs testing on realistic or measured paths (future work).
+
 ---
 
 ## 16. Working Environment, Tooling and Repository State
@@ -1100,8 +1396,10 @@ This section records how the project is actually run, so a new session (or the w
 
 **Current workflow (from November 27, 2026):**
 - A Claude chat is the **planner/auditor** (design decisions with the user, prompts, audits against raw files, documents). **Claude Code in VS Code** is the **executor**; it reads `CLAUDE.md` (project root) at the start of each session. One bounded task per session. The user commits manually after the audit.
-- Every prompt states the **model and effort** and carries a **prompt ID** in its first line (new tasks P03, P04, …; follow-ups P02a, …). Issued: P01 (stream inspection, done), P02 (stream build, done), P03 (global μ tuning, done and audited). Next: P04 (`pipeline.py`, Opus 5.5 / High).
+- Every prompt states the **model and effort** and carries a **prompt ID** in its first line (new tasks P03, P04, …; follow-ups P02a, …). Issued: P01 (stream inspection, done), P02 (stream build, done), P03 (global μ tuning, done and audited). Next: P04 (`pipeline.py`, Opus 5.5 / High). *(v11: P04–P12a since issued; see the list below.)*
 - No usage credits, so Fable models are not an option. Recommended: Sonnet 5.5 / Medium for streams, plots, tables, tests and small fixes; Opus 5.5 / High for writing or reviewing `pipeline.py`; for a hard bug, Opus 5.5 one effort step above High.
+
+**Prompts issued since V10 (v11):** P04 `pipeline.py` (Opus 5.5 / High), P05 `stream_metrics.py` (Opus 5.5 / High), P06 calibration streams, P07 calibration run (stopped), P07a stability diagnostic, P08 `nfxlms.py`, P09 normalized tuning, P10 calibration with NFxLMS, P10a paths check, P11 main runs, P12 `evaluate.py` (Sonnet 5.5 / High), P12a F7 fix (Sonnet 5.5 / Low). Every report was audited against the raw files before the commit; what rested on the executor is recorded in each Section 15 entry.
 
 **Earlier workflow (Antigravity; history):**
 
@@ -1111,7 +1409,7 @@ This section records how the project is actually run, so a new session (or the w
 - **`pipeline.py` plan:** Opus 5.5 / High writes it together with its tests (constant μ reproduces the baseline output exactly on 2.0 s input; the weight vector is unchanged across a μ swap; hop sweep last); the code is reviewed before its results are used. Design decisions are settled (Section 15.11). Do not move scripts into subfolders: they import each other from the root (`from baseline_fxlms import run_fxlms`, `from extract_features import …`).
 - **Standing preferences of the user for assistants:** prompts delivered one at a time (or each separately), ready to paste; agent prompts do **not** use the "write the code yourself / use AI as a tutor" framing (removed from this document in v7); plain-language explanations when asked; agent reports must be combed through carefully against raw files; thesis decisions (classifier family, context length, hop) are the user's — present options with evidence. The header's spelling of the supervisor's name was left unchanged at the user's instruction.
 
-### 16.3 Repository state (as of November 28, 2026)
+### 16.3 Repository state (as of November 28, 2026; v11 update at the end of this subsection, December 2, 2026)
 
 - **Project root scripts:** `baseline_fxlms.py`, `classifier.py`, `extract_features.py`, `evaluate_confusion_matrix.py`, `isolate_experiments.py`, `optuna_tuner.py`, `generate_architecture_diagram.py`, `generate_phase4_plots.py`, `diagnose_per_file.py`, `diagnose_feature_parity.py`, `extract_window_features.py`, `window_eval_baseline.py` (+ `window_eval_baseline_v1.py` backup of the buggy version), `window_model_comparison.py`, `window_extra_metrics.py`, `window_rf_constrained.py`, `window_seed_variance.py`, `window_rf_small.py`, `run_feature_audit.py`, `check_feature_columns.py`, `classifier_runtime.py`, `test_classifier_runtime.py`; **empty placeholders:** `pipeline.py`, `evaluate.py`. Phase 3 scratch files (`optuna_tuner_old.py`, `verify_targeted.py`, `run_small_config_comparison.py`, test output folders) are in `temp/`.
 - **`features/`:** `mfcc_features.csv` (3.9 MB), `windowed_C0.5_H100.csv` (62.5 MB), `windowed_C1.0_H100.csv` (42.7 MB), `windowed_C2.0_H100.csv` (3.8 MB), `temp/mfcc_features_augmented.csv` (58 MB). All are under GitHub's 100 MB per-file limit; the windowed CSVs are regenerable (extraction took 535 s / 406 s / ~300 s).
@@ -1122,6 +1420,12 @@ This section records how the project is actually run, so a new session (or the w
 - **Added on November 27 (P03):** `tune_global_mu.py` and `results/optuna_global/` (10 files, Section 15.10). The user's listing also shows an empty `results/pipeline/` folder and `temp/SUPERSEDED.pdf`. Backup of `results/optuna/` outside the project: `F:\Code\Python\optuna_backup_P03`.
 - **Git (as reported by the user):** commit fec45cb was pushed; V9 and the updated `CLAUDE.md` were committed; for P03, `git status -uall` showed exactly the 11 expected untracked files and commit commands were given (commit output not yet shown).
 - **Pending:** a working `pipeline.py` / `evaluate.py` (empty placeholders).
+
+**v11 update (December 2, 2026).** Commits since V10 (all pushed to github.com/Jameu-Git/ANC_PROJECT): 5560ce6 (V10 + `CLAUDE.md`), 41aee60 (P04), b3f83f8 (P05), 49ae9a9 (P06 + `CLAUDE.md`), 767840a (P07 stopped, P07a, P08), 4d64d99 (P09), 142c493 (P10), e15b5a6 (P10a), b8f71ad (`CLAUDE.md` with the P11 run set), 5de341b (P11), 8449ff4 (P12); P12a pending confirmation.
+- **New root scripts:** `pipeline.py`, `test_pipeline.py`, `stream_metrics.py`, `test_stream_metrics.py`, `build_calibration_streams.py`, `check_calibration_streams.py`, `calibrate.py` (P07, stopped), `stability_diagnostic.py`, `nfxlms.py`, `test_nfxlms.py`, `tune_nfxlms.py`, `calibrate_n.py`, `paths_check.py`, `run_main.py`, `evaluate.py` (no longer a placeholder).
+- **New result folders:** `results/pipeline/` (`p04_tests/`, `p05_tests/`, `p07_calibration_stopped/`, `p07a_stability/`, `p08_nfxlms_tests/`, `p10_calibration_n/`, `p10a_paths_check/`, `p11_main/`), `results/optuna_nfxlms/` (μ̃ table, global μ̃, trials, 18 plots), `results/report_assets/` (tables, figures, `numbers.json`, `captions.md`, logs), `streams_calib/` (the `.npz` files are ignored by git).
+- **Supervisor summary:** a progress summary for the supervisor (Claude Doc "FYDP Progress Summary", December 1) with the GitHub link; the supervisor gave no concrete decision, only the advice to refine the thesis after the defense if publishing.
+- **Protected-file hashes** grew from 64 (P03) to 126 files (P11); every run since P03 checked them before and after (all PASS).
 
 ### 16.4 Model inventory and git hygiene
 
@@ -1164,10 +1468,16 @@ Plus `RFc_*` (constrained RFs at C=1.0): 27.98 MB (20_5), 20.01 MB (20_10), 15.0
 
 **Tuned global μ (P03, `results/optuna_global/global_mu.json`):** 0.016242004498666092 (trial 92, fallback branch); on the 50 tuning files 11.8996 dB post-hoc (11.6298 dB search-time), 258.39 ms, 1 diverged file (Section 15.10).
 
+**Normalized step sizes (P09, `results/optuna_nfxlms/optimal_params_n.json` and `global_mu_n.json`; NFxLMS, δ = 1.28 × 10⁻⁴, N = 128, μ̃ range 10⁻⁴ to 1.0):** air_conditioner 0.16598161435678999; engine_idling 0.17822060104691761; jackhammer 0.19542367311863307; siren 0.18458564742235703; street_music 0.18029132161525183; **global 0.1788101219120661** (main baseline and start-up step size since v11). All selected under the ≤ 200 ms constraint; max/min of the class values 1.18.
+
+**Frozen speed threshold (P10, `results/pipeline/p10_calibration_n/frozen_threshold.json`):** 15 dB, from ("threshold", 15).
+
+**Main results (P11; full precision in `results/report_assets/numbers.json`):** periodic − tuned_fixed +0.14179529 dB mean per-segment NR (median +0.16175; 11 / 59 / 3; 95% CI +0.00569 to +0.24638); true_class − tuned_fixed +0.25683 dB; periodic − one_shot +0.04648 dB; divergences normalized 0/19 every run, fixed_0.0059 3/19, plain_tuned_fixed 6/19, plain_periodic 12/19; pooled true-μ share 0.68850; classifier median 10.29 ms (0.9% over 15 ms).
+
 **Stream conventions:** 16 kHz float32 on librosa's nominal [−1, 1] scale (not clipped; a few clips exceed 1); 64,000-sample segments, 800-sample equal-power crossfade, segment step 63,200; boundary = crossfade midpoint (samples ≥ boundary belong to the new class); a window is pure only if wholly inside one segment's pure region; mixed windows take the class of their last sample.
 
 **Conventions to state in the thesis:** sizes in MB = bytes/1024² (Windows Explorer), with decimal equivalents when helpful (frozen HGBC 1,979,720 B = 1.89 MB = 1.98 MB decimal; RF_C1.0 48,176,081 B = 45.94 MB = 48.18 MB decimal); all timings are desktop-CPU, single-window, median of ≥ 200 repetitions, dominated by per-call overhead (not embedded figures); accuracy is window-level unless "clip-level" is stated; report mean ± std over seeds (ddof = 1 unless stated); class order and label mapping 0 air_conditioner, 1 engine_idling, 2 jackhammer, 3 siren, 4 street_music; feature order means-first for all windowed models and interleaved for the Phase 4 model (always go through `FrozenClassifier`).
 
 ---
 
-*Document generated: April 2026. Updated: July 2026 — architecture decisions (Sections 4.3–4.4, 14) added following the FxLMS-vs-VSS-FxLMS and filter-length discussions. Updated: August 2026 (v3) — Phase 2 closed out with full debugging history; Phase 3 iteration history (single-file → multi-file batch → multi-objective tuning), the jackhammer generalization/divergence finding, and open diagnostic questions added (Section 15); Phase 4 status, Random Forest rationale, 80%-accuracy-checkpoint rationale, and deferred data-augmentation ordering logged (Sections 13, 14, 15). Updated: August 2026 (v4) — Phase 4 closed out: leak-free-split baseline results, confusion-matrix diagnosis, the bundled augmentation+feature-set attempt, and the controlled 4-configuration ablation study fully logged (Section 15.3); air_conditioner's residual confusion documented as an accepted, investigated limitation feeding into Phase 6 (Section 15.4); new write-up guidance added distinguishing forthright fact-reporting from proportionate emphasis, so negative/limiting findings are always defensible on request without being overrepresented in the narrative (Section 13, Section 14). Updated: August 2026 (v5) — Section 6's real-world motivation generalized from a single named device (QCY HT15) to the broader "budget ANC earbuds" category, with a precisely-scoped claim distinguishing ANC parameter selection (still manual/fixed-mode at this tier) from voice-call ML branding (e.g., "AI-Enhanced ENC"), following a web-search fact-check; an evidentiary-caution note added against citing unverified device-internal specifics at defense (Section 6, Section 14). Updated: November 2026 (v6) — Wording pass only: the repeated "report honestly" / "honest(ly)" phrasing throughout Sections 7, 9, 10, 13, 14, and 15.4 was varied into plainer, less formulaic language (e.g., "state plainly," "be upfront about," "disclose") so the document doesn't read as templated AI phrasing at defense. No facts, decisions, numbers, or structure were changed — this is a pure rewording pass. Updated: November 2026 (v7) — Phase 3 closed out: per-file diagnostic showed the siren/street_music fallback selections are batch-mean artifacts (with a real 2/10 non-convergence on street_music), the redundant recomputation in `optuna_tuner.py` was removed with numbers verified unchanged, and the search-time vs post-hoc attenuation definitions were documented (Sections 9, 10, 13, 14, 15.2, 15.4). New Phase 4b (windowed classifier and model-family comparison) added because the Phase 4 classifier was trained on clip-level features while Phase 5 classifies every 50–100 ms (Sections 4.4, 9, 10, 13, 14); non-stationary test streams added as a Phase 5 prerequisite. Updated: November 26, 2026 (v8) — Phase 4b executed and closed: window extraction at C = 0.5 / 1.0 / 2.0 s with a 100 ms hop (feature parity with Phase 4 verified bit-for-bit), corrected transfer of the Phase 4 model (the first-reported 36–39% was a feature-column-order bug; true 71.9 / 78.0 / 80.1%), five-family model comparison with CV and held-out results, controlled latency and size measurements, constrained and small Random Forests, seed-variance study, and the user's decision to freeze **HGBC at C = 1.0 s / H = 100 ms** (`models/final/`, `FrozenClassifier`, 5 passing tests). New Sections 15.4–15.7 (Phase 4b log, freeze, stream-builder specification, retracted claims table) and Section 16 (environment, agent workflow, repository state, model inventory, reference values); the old open-issues list is now Section 15.8 (previously 15.4; references in older changelog entries above still say 15.4). Sections 2, 4.4, 7, 8, 9, 10, 12, 13, 14 updated. Supervisor header unchanged. Updated: November 27, 2026 (v9) — new workflow (Claude chat as planner/auditor, Claude Code as executor, prompt IDs, model choices); P01 inspection and P02 build of 19 non-stationary test streams logged with the user's decisions, validation results, classifier diagnostic, detection lag and audit scope (new Section 15.9); outdated claims added to 15.7; open issues updated (15.8); Sections 2, 4.4, 8, 9, 10, 13, 14, 15.5, 15.6 and 16 updated. Updated: November 28, 2026 (v10) — P03 tuned a single global μ (0.016242004498666092, fallback branch) as the main fixed-μ baseline, audited against the raw files with protected-file hashes unchanged (new Section 15.10, including the divergence-vs-μ and 1000 ms penalty findings and plot provenance); all Phase 5 pipeline design decisions settled with the user (new Section 15.11: reference-signal input, 15 ms delay, start-up μ, baselines, true-class run, divergence handling, per-segment noise reduction, calibrated speed measure and Phase 6 target, smoothing, hop sweep, order of work); 15.7 rows 26–28; open issues updated (15.8 items 9, 11, 12, 13, 19, 20; new items 22–25); Sections 2, 4.4, 9, 10, 13, 14 and 16 updated. Supervisor header unchanged. Upload this file at the start of any future chat session to restore full project context.*
+*Document generated: April 2026. Updated: July 2026 — architecture decisions (Sections 4.3–4.4, 14) added following the FxLMS-vs-VSS-FxLMS and filter-length discussions. Updated: August 2026 (v3) — Phase 2 closed out with full debugging history; Phase 3 iteration history (single-file → multi-file batch → multi-objective tuning), the jackhammer generalization/divergence finding, and open diagnostic questions added (Section 15); Phase 4 status, Random Forest rationale, 80%-accuracy-checkpoint rationale, and deferred data-augmentation ordering logged (Sections 13, 14, 15). Updated: August 2026 (v4) — Phase 4 closed out: leak-free-split baseline results, confusion-matrix diagnosis, the bundled augmentation+feature-set attempt, and the controlled 4-configuration ablation study fully logged (Section 15.3); air_conditioner's residual confusion documented as an accepted, investigated limitation feeding into Phase 6 (Section 15.4); new write-up guidance added distinguishing forthright fact-reporting from proportionate emphasis, so negative/limiting findings are always defensible on request without being overrepresented in the narrative (Section 13, Section 14). Updated: August 2026 (v5) — Section 6's real-world motivation generalized from a single named device (QCY HT15) to the broader "budget ANC earbuds" category, with a precisely-scoped claim distinguishing ANC parameter selection (still manual/fixed-mode at this tier) from voice-call ML branding (e.g., "AI-Enhanced ENC"), following a web-search fact-check; an evidentiary-caution note added against citing unverified device-internal specifics at defense (Section 6, Section 14). Updated: November 2026 (v6) — Wording pass only: the repeated "report honestly" / "honest(ly)" phrasing throughout Sections 7, 9, 10, 13, 14, and 15.4 was varied into plainer, less formulaic language (e.g., "state plainly," "be upfront about," "disclose") so the document doesn't read as templated AI phrasing at defense. No facts, decisions, numbers, or structure were changed — this is a pure rewording pass. Updated: November 2026 (v7) — Phase 3 closed out: per-file diagnostic showed the siren/street_music fallback selections are batch-mean artifacts (with a real 2/10 non-convergence on street_music), the redundant recomputation in `optuna_tuner.py` was removed with numbers verified unchanged, and the search-time vs post-hoc attenuation definitions were documented (Sections 9, 10, 13, 14, 15.2, 15.4). New Phase 4b (windowed classifier and model-family comparison) added because the Phase 4 classifier was trained on clip-level features while Phase 5 classifies every 50–100 ms (Sections 4.4, 9, 10, 13, 14); non-stationary test streams added as a Phase 5 prerequisite. Updated: November 26, 2026 (v8) — Phase 4b executed and closed: window extraction at C = 0.5 / 1.0 / 2.0 s with a 100 ms hop (feature parity with Phase 4 verified bit-for-bit), corrected transfer of the Phase 4 model (the first-reported 36–39% was a feature-column-order bug; true 71.9 / 78.0 / 80.1%), five-family model comparison with CV and held-out results, controlled latency and size measurements, constrained and small Random Forests, seed-variance study, and the user's decision to freeze **HGBC at C = 1.0 s / H = 100 ms** (`models/final/`, `FrozenClassifier`, 5 passing tests). New Sections 15.4–15.7 (Phase 4b log, freeze, stream-builder specification, retracted claims table) and Section 16 (environment, agent workflow, repository state, model inventory, reference values); the old open-issues list is now Section 15.8 (previously 15.4; references in older changelog entries above still say 15.4). Sections 2, 4.4, 7, 8, 9, 10, 12, 13, 14 updated. Supervisor header unchanged. Updated: November 27, 2026 (v9) — new workflow (Claude chat as planner/auditor, Claude Code as executor, prompt IDs, model choices); P01 inspection and P02 build of 19 non-stationary test streams logged with the user's decisions, validation results, classifier diagnostic, detection lag and audit scope (new Section 15.9); outdated claims added to 15.7; open issues updated (15.8); Sections 2, 4.4, 8, 9, 10, 13, 14, 15.5, 15.6 and 16 updated. Updated: November 28, 2026 (v10) — P03 tuned a single global μ (0.016242004498666092, fallback branch) as the main fixed-μ baseline, audited against the raw files with protected-file hashes unchanged (new Section 15.10, including the divergence-vs-μ and 1000 ms penalty findings and plot provenance); all Phase 5 pipeline design decisions settled with the user (new Section 15.11: reference-signal input, 15 ms delay, start-up μ, baselines, true-class run, divergence handling, per-segment noise reduction, calibrated speed measure and Phase 6 target, smoothing, hop sweep, order of work); 15.7 rows 26–28; open issues updated (15.8 items 9, 11, 12, 13, 19, 20; new items 22–25); Sections 2, 4.4, 9, 10, 13, 14 and 16 updated. Supervisor header unchanged. Updated: December 2, 2026 (v11) — full update after the pipeline and the evaluation: P04 `pipeline.py` (15.12), P05 `stream_metrics.py` (15.13), P06 calibration streams (15.14), P07 false stop and P07a stability diagnostic (15.15), the engine revision to power-normalized FxLMS and P08 (15.16), P09 normalized step-size tuning (15.17), the evaluation-study reframing "Option A" (15.18), P10 calibration and the frozen 15 dB threshold plus the P11 run set (15.19), P10a paths feasibility check (15.20), P11 main runs and audit (15.21), P12/P12a report tables and figures (15.22) and a one-page answer to the research question (15.23). Sections 1, 2, 3 (new contribution statement; V10 statement kept as history), 4 (notes on 4.1, 4.3, 4.4), 5 (new 5.1), 6 (caution on device figures), 7 (gap status), 8, 9 (Phases 5–7), 10 (Phase 5 met, Phase 6 not met), 12, 13 (new 13.0 framing notes), 14 (14 new decisions), 15.7 (rows 29–37), 15.8 (status and items 26–34) and 16 updated. Supervisor header unchanged. Upload this file at the start of any future chat session to restore full project context.*
