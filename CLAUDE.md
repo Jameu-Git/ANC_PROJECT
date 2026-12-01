@@ -9,7 +9,7 @@ Project root: `F:\Code\Python\anc_project` (Windows). Student project (thesis). 
   - 15.10: tuned global μ baseline (P03)
   - **15.11: pipeline design, settled decisions (the spec for `pipeline.py` and the stream metrics)**
   - 16: environment, repo state, μ values
-- Work done after V10 (P04–P06) is summarized under "Since V10" below until V11 replaces it.
+- Work done after V10 (P04–P10) is summarized under "Since V10" below until V11 replaces it. **The main engine is now power-normalized FxLMS (`nfxlms.py`), not plain FxLMS** (see "Since V10").
 - If this file and V10 disagree, stop and ask.
 
 ## What the project does (one paragraph)
@@ -24,10 +24,10 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise. Slow loop: every 100 m
 ## Hard rules
 1. **Do not modify, move or delete existing files** unless the task explicitly says so. Write new files instead. Never touch `models/classifier.pkl`, `models/label_encoder.pkl`, anything in `results/optuna/`, `results/optuna_global/`, `models/final/`, `streams/` or `streams_calib/` unless told to. Validated code (`pipeline.py`, `stream_metrics.py`, `build_streams.py`, `build_calibration_streams.py`, `classifier_runtime.py`, `baseline_fxlms.py`) is used as is: import it, never edit or copy-and-modify it.
 2. **Do not retrain or re-tune** anything (classifier, μ table, global μ) unless explicitly asked. **Never run `optuna_tuner.py` or `run_optimization()`** (they overwrite `optimal_params.json`, `study_stats.json`, `trials_history.csv` and the plots), and do not re-run `tune_global_mu.py`.
-3. **Classifier access only via `FrozenClassifier`** in `classifier_runtime.py` (project root; it loads the model and config from `models/final/`). Never hand-build feature vectors. Reason: the old Phase 4 model expects interleaved columns (mean_0, std_0, mean_1, …), while all windowed models expect means-first order; a wrong order silently drops accuracy (0.80 → 0.24). Call inference inside `threadpoolctl.threadpool_limits(1)`.
+3. **Classifier access only via `FrozenClassifier`** in `classifier_runtime.py` (project root; it loads the model and config from `models/final/`). Never hand-build feature vectors. Reason: the old Phase 4 model expects interleaved columns (mean_0, std_0, mean_1, …), while all windowed models expect means-first order; a wrong order silently drops accuracy (0.80 → 0.24). Call inference inside `threadpoolctl.threadpool_limits(1)`. For the normalized engine, μ̃ values come from `results/optuna_nfxlms/` (never from `FrozenClassifier.mu_for`, which returns the plain table).
 4. Audio is a float array at 16 kHz on librosa's nominal [-1, 1] scale. Do not clip or rescale; a few loud clips exceed 1.
 5. **Folds 1–8 are for training/selection; folds 9–10 are for reporting only.** The 50 μ-tuning files (listed in `results/optuna/study_stats.json`, `train_files`) and every clip from their recordings (fsID) must not appear in test or calibration streams. Calibration streams (`streams_calib/`, folds 1–8) are never run with the classifier: only the tuned global μ (threshold calibration), the true-class run and fixed-μ runs (stability check).
-6. **Settings in V10 Section 15.11 are fixed before results.** Never change a threshold, smoothing k, delay, hop, metric definition or the set of streams/runs after seeing test-stream results. The speed threshold is chosen once from the calibration run (P07) with `stream_metrics.choose_threshold` and then frozen. Never tune anything on the 19 test streams. If something looks wrong, stop and report.
+6. **Settings in V10 Section 15.11 are fixed before results.** Never change a threshold, smoothing k, delay, hop, metric definition or the set of streams/runs after seeing test-stream results. The speed threshold was chosen once from the normalized calibration run (P10) with `stream_metrics.choose_threshold` and is frozen at 15 dB. Never tune anything on the 19 test streams. If something looks wrong, stop and report.
 7. **Never commit** `models/windowed/*.joblib` (about 661 MB; two files exceed GitHub's 100 MB limit), `streams/*.npz`, `streams/*.wav` or `streams_calib/*.npz`. `models/windowed/feature_columns.json` is tracked on purpose. Do not run `git commit` or `git push` unless I ask. Before any commit, show me `git status` and the file list.
 8. Do not delete files. If something should be removed, tell me and I will do it.
 
@@ -43,15 +43,17 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise. Slow loop: every 100 m
 - Final report: under ~35 lines. If a step fails or is ambiguous, stop and report instead of guessing.
 
 ## Key reference values (full detail in V10 Sections 15.10 and 16.5)
-- μ table: `results/optuna/optimal_params.json` (per-class optimal μ). Classes in label order 0..4: air_conditioner, engine_idling, jackhammer, siren, street_music.
-- Tuned global μ (main baseline and start-up μ): **0.016242004498666092**, read from `results/optuna_global/global_mu.json` (never hard-code it). Secondary reference: μ = 0.0059.
+- **Main engine (normalized FxLMS, `nfxlms.py`, DELTA = 1.28e-4):** μ̃ table `results/optuna_nfxlms/optimal_params_n.json`; tuned global μ̃ **0.1788101219120661** (`results/optuna_nfxlms/global_mu_n.json`) = main baseline and start-up μ̃. Read them from the files (never hard-code).
+- **Speed threshold: frozen at 15 dB** (`results/pipeline/p10_calibration_n/frozen_threshold.json`). Never change it.
+- Plain-FxLMS values (supporting results only): μ table `results/optuna/optimal_params.json`; plain global μ 0.016242004498666092 (`results/optuna_global/global_mu.json`); historical reference μ = 0.0059 (plain engine). Classes in label order 0..4: air_conditioner, engine_idling, jackhammer, siren, street_music.
 - Classifier: HGBC, window-level test accuracy ≈ 79.6% (1.89 MB; ≈ 5 ms feature extraction + ≈ 9 ms inference; ≈ 11 ms through the wrapper with one thread). Known weakness: air_conditioner recall ≈ 48% (confused with jackhammer and street_music).
 - Data: UrbanSound8K; 4,929 clips in the 5 classes; ANC simulation and classifier features load clips with `librosa.load(sr=16000, duration=2.0)`; the test streams use the first 4.0 s (no duration cap, same scaling); fold split 1–8 train / 9–10 test.
 - Divergence trigger (from `baseline_fxlms.py`): |e| > 10, or a non-finite error or weight.
 
 ## Current phase and what comes next
 - Done: baseline FxLMS, Optuna μ table, clip-level classifier, windowed classifier + freeze (HGBC, 1.0 s / 100 ms), 19 non-stationary test streams (V10 15.9; do not rebuild or modify `streams/`), tuned global μ (P03, V10 15.10), pipeline design (V10 15.11), P04 `pipeline.py` + tests, P05 `stream_metrics.py` + tests, P06 calibration streams (`streams_calib/`).
-- Next, in order: (1) P07: calibration run on `streams_calib/` (tuned global μ → threshold via `choose_threshold`, then frozen; stability check: true-class run and each of the five table μ fixed over the whole stream); (2) safeguard decision if divergence is common; (3) P08: main runs on the 19 test streams; (4) supporting experiments (delay 0/100 ms, hop 50/200 ms last); (5) `evaluate.py` and plots.
+- Also done: P07/P07a stability diagnostic (plain FxLMS unstable at real loudness), P08 `nfxlms.py` + tests, P09 normalized re-tuning, P10 normalized calibration (threshold frozen at 15 dB).
+- Next, in order: (1) P11: main runs + supporting experiments on the 19 test streams (run set fixed in "Since V10" below); (2) P12: `evaluate.py`, tables and plots; (3) V11 and the thesis write-up.
 - `pipeline.py` essentials (full spec in V10 15.11; the task prompt gives the details):
   - Its own array-based loop; on 2.0 s input at constant μ it must reproduce `run_fxlms` exactly (assert). Weights unchanged by a μ swap (assert).
   - Classifier input is x(n). Fixed decision delay 15 ms = 240 samples: the window ending at sample t uses [t − 16000, t) and its μ applies from sample t + 240.
@@ -66,6 +68,12 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise. Slow loop: every 100 m
 - **P06:** 10 calibration streams CAL_00–CAL_09 in `streams_calib/` (folds 1–8; the 50 tuning files, their fsIDs and any fsID in folds 9–10 excluded; 4.0 s segments, 40 boundaries, 8 per new class from two fixed Latin-square class orders). Load with `stream_utils.load_stream(name, "streams_calib")`.
 - **Stability check (user decision):** P07 runs, on the calibration streams only, the tuned global μ, the true-class run and each table μ fixed over the whole stream, and counts divergences. If divergence is common, a safeguard (e.g. a μ cap) is chosen before any test-stream run, fixed and disclosed.
 - **Finding (P04 mechanics test, tuning clips, not a result):** a jackhammer μ (0.0625) swapped into a filter adapted on air_conditioner audio diverged within 47–300 ms.
+- **P07 stopped / P07a** (commit 767840a): plain FxLMS diverged in 42 of 70 calibration runs; divergence tracks μ × input power. `calibrate.py` is superseded (its start-up identity check was too strict); do not reuse its logic.
+- **Safeguard (user decision, 2026-11-28):** power-normalized FxLMS. **P08** (767840a): `nfxlms.py` (`simulate_n`, `run_file_n`, `run_all_n`; `normalize=False` reproduces the plain engine bit for bit), `test_nfxlms.py` 7/7.
+- **P09** (4d64d99): `tune_nfxlms.py` re-tuned with the Phase 3 / P03 method; class μ̃ 0.166–0.195 (max/min 1.18), global μ̃ 0.17881.
+- **P10** (142c493): `calibrate_n.py`; 0 of 70 normalized calibration runs diverged; threshold frozen at 15 dB. Every boundary reaches it in the first 100 ms window (metric at its floor). Cause (planner analysis): the simulated paths P and S can be inverted exactly by one 128-tap filter, so the best filter is the same for every noise.
+- **Framing (user decision, 2026-11-29):** evaluation study; no new experiments. **Option A (user decision, 2026-12-01):** run P11 on the current testbed as pre-registered; realistic acoustic paths are post-defense future work.
+- **P11 run set (fixed 2026-12-01, before any test-stream run).** Main, normalized engine: tuned_fixed (μ̃_global, main baseline); one_shot; periodic (smoothed, k = 3, hop 100 ms, delay 15 ms; the method); true_class (diagnostic); periodic_unsmoothed (supporting). Plain-engine references, reported separately: fixed_0.0059 (historical); plain_tuned_fixed (plain μ_global) and plain_periodic (plain table) = the original design. Supporting experiments (periodic only): delay 0 and 100 ms; hop 50 and 200 ms. Main result: mean per-segment NR difference periodic − tuned_fixed; Phase 6 target: per-boundary time to 15 dB, periodic vs tuned_fixed, ≥ 3 of 5 classes won.
 
 ## How we work
 - A separate chat (the planner/auditor) writes the task prompts (each has an ID such as P04) and checks your reports against raw files. Follow the prompt you are given step by step; stop at any "STOP" condition.
