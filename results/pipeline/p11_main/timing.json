@@ -1,0 +1,37 @@
+{
+  "note": "FrozenClassifier.predict_proba per call (feature extraction + inference), time.perf_counter, desktop CPU, one thread (threadpool_limits(1)), main process with no FxLMS workers running; 5 untimed warm-up calls on a synthetic window first (as P04 T7); kept apart from the results",
+  "per_hop": {
+    "100": {
+      "n_calls": 2720,
+      "median_ms": 10.29960000232677,
+      "p95_ms": 12.857504998100922,
+      "p99_ms": 14.314066995866595,
+      "max_ms": 46.59640000318177,
+      "share_over_15ms": 0.007720588235294118
+    },
+    "50": {
+      "n_calls": 5425,
+      "median_ms": 10.283900002832524,
+      "p95_ms": 12.615019993972965,
+      "p99_ms": 14.352511996403337,
+      "max_ms": 71.58260000142036,
+      "share_over_15ms": 0.007188940092165899
+    },
+    "200": {
+      "n_calls": 1365,
+      "median_ms": 10.327600000891834,
+      "p95_ms": 13.097840000409633,
+      "p99_ms": 20.070860002597296,
+      "max_ms": 31.04929999972228,
+      "share_over_15ms": 0.01978021978021978
+    }
+  },
+  "all": {
+    "n_calls": 9510,
+    "median_ms": 10.292850001860643,
+    "p95_ms": 12.744684997596778,
+    "p99_ms": 14.724556998844491,
+    "max_ms": 71.58260000142036,
+    "share_over_15ms": 0.00914826498422713
+  }
+}

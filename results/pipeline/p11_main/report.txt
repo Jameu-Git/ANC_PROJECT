@@ -1,0 +1,168 @@
+P11 run_main.py  started 2026-12-02T00:40:40
+==============================================================================
+STEP 0 - inputs and protection
+==============================================================================
+hashes recorded: 126 files {'streams': 27, 'streams_calib': 16, 'models/final': 2, 'results/optuna': 31, 'results/optuna_global': 10, 'results/optuna_nfxlms': 26, 'results/pipeline/p10_calibration_n': 9} (incl. 5 code files)
+git rev-parse HEAD: e15b5a689c52995ad74ab26f85d0456e01bc36bb
+exact float equality checks:
+  mu~ air_conditioner                      0.16598161435678999      expected 0.16598161435678999      OK
+  mu~ engine_idling                        0.17822060104691761      expected 0.17822060104691761      OK
+  mu~ jackhammer                           0.19542367311863307      expected 0.19542367311863307      OK
+  mu~ siren                                0.18458564742235703      expected 0.18458564742235703      OK
+  mu~ street_music                         0.18029132161525183      expected 0.18029132161525183      OK
+  mu~ global                               0.1788101219120661       expected 0.1788101219120661       OK
+  plain mu air_conditioner (FrozenClassifier) 0.03402584646976291      expected 0.03402584646976291      OK
+  plain mu air_conditioner (json)          0.03402584646976291      expected 0.03402584646976291      OK
+  plain mu engine_idling (FrozenClassifier) 0.014035680695928343     expected 0.014035680695928343     OK
+  plain mu engine_idling (json)            0.014035680695928343     expected 0.014035680695928343     OK
+  plain mu jackhammer (FrozenClassifier)   0.06245446210070417      expected 0.06245446210070417      OK
+  plain mu jackhammer (json)               0.06245446210070417      expected 0.06245446210070417      OK
+  plain mu siren (FrozenClassifier)        0.02751804496272084      expected 0.02751804496272084      OK
+  plain mu siren (json)                    0.02751804496272084      expected 0.02751804496272084      OK
+  plain mu street_music (FrozenClassifier) 0.0032197691575725365    expected 0.0032197691575725365    OK
+  plain mu street_music (json)             0.0032197691575725365    expected 0.0032197691575725365    OK
+  plain mu global                          0.016242004498666092     expected 0.016242004498666092     OK
+  frozen threshold choose_threshold_return ['threshold', 15]        expected ['threshold', 15]        OK
+checks passed: 18 of 18
+constants: {'WINDOW': 16000, 'HOP': 1600, 'DELAY': 240, 'K_SMOOTH': 3, 'START': 16240, 'TRANSITION': 16000, 'DIFF_MARGIN_DB': 0.5, 'BLOCK': 1600, 'RMS_MIN': 0.001, 'NR_WIN': 1600, 'NR_STEP': 160, 'NEED': 10, 'TIE_SAMPLES': 800, 'EARLY': 8000, 'EARLY_MARGIN_DB': 0.5, 'DELTA': 0.000128}
+run specs (from pipeline.default_runs; name, kind, params | engine, hop, delay):
+  tuned_fixed          fixed      {'mu': 0.1788101219120661}       | nfxlms hop 100 ms (1600 samples)  delay 240 samples  [main_n]
+  one_shot             one_shot   {}                               | nfxlms hop 100 ms (1600 samples)  delay 240 samples  [main_n]
+  periodic             periodic   {'k': 3}                         | nfxlms hop 100 ms (1600 samples)  delay 240 samples  [main_n]
+  true_class           true_class {}                               | nfxlms hop 100 ms (1600 samples)  delay 240 samples  [main_n]
+  periodic_unsmoothed  periodic   {'k': 1}                         | nfxlms hop 100 ms (1600 samples)  delay 240 samples  [main_n]
+  periodic_delay0      periodic   {'k': 3}                         | nfxlms hop 100 ms (1600 samples)  delay 0 samples  [delay0_n]
+  periodic_delay100    periodic   {'k': 3}                         | nfxlms hop 100 ms (1600 samples)  delay 1600 samples  [delay100_n]
+  periodic_hop50       periodic   {'k': 3}                         | nfxlms hop 50 ms (800 samples)  delay 240 samples  [hop50_n]
+  periodic_hop200      periodic   {'k': 3}                         | nfxlms hop 200 ms (3200 samples)  delay 240 samples  [hop200_n]
+  fixed_0.0059         fixed      {'mu': 0.0059}                   | plain  hop 100 ms (1600 samples)  delay 240 samples  [plain]
+  plain_tuned_fixed    fixed      {'mu': 0.016242004498666092}     | plain  hop 100 ms (1600 samples)  delay 240 samples  [plain]
+  plain_periodic       periodic   {'k': 3}                         | plain  hop 100 ms (1600 samples)  delay 240 samples  [plain]
+  start-up mu: normalized runs mu~_global; plain_periodic plain mu_global; true_class start = WINDOW + DELAY = 16240 (pipeline default)
+npz SHA-256 equal to manifest: 19 of 19
+streams: 19, boundaries: 54, segments: 73
+boundaries per new class: {'air_conditioner': 9, 'engine_idling': 7, 'jackhammer': 15, 'siren': 12, 'street_music': 11}
+stream lengths (samples): {'A_00': 316800, 'A_01': 316800, 'A_02': 316800, 'A_03': 316800, 'A_04': 316800, 'A_05': 316800, 'A_06': 316800, 'A_07': 316800, 'A_08': 316800, 'A_09': 316800, 'B_00': 190400, 'B_01': 190400, 'B_02': 190400, 'B_03': 190400, 'B_04': 190400, 'C_00': 127200, 'C_01': 127200, 'C_02': 127200, 'C_03': 127200}
+==============================================================================
+STEP 1 - predictions (main process, sequential, threadpool_limits(1))
+==============================================================================
+predictions done in 112.4 s; calls per hop: {100: 2720, 50: 5425, 200: 1365}
+windows shared between hop 100 and hop 50/200: 4085; identical pred and probs: 4085
+timing (all calls): n=9510 median 10.29 ms, p95 12.74, p99 14.72, max 71.58, share > 15 ms 0.0091
+==============================================================================
+STEP 2 - runs (12 per stream)
+==============================================================================
+runs done in 289.2 s wall (8 worker processes, 114 tasks)
+d (primary signal) identical across the 6 engine calls: 19 of 19 streams
+start-up identity ['tuned_fixed', 'one_shot', 'periodic', 'true_class', 'periodic_unsmoothed', 'periodic_hop50', 'periodic_hop200'] on [0, min(16240, lengths)): 19 of 19 streams equal; m values: [16240]
+start-up identity ['plain_tuned_fixed', 'plain_periodic']: 19 of 19 streams equal; m values: [204, 475, 16240]
+==============================================================================
+STEP 3 - results
+==============================================================================
+1. Divergence counts (streams diverged of 19, per run)
+  tuned_fixed           0 / 19  
+  one_shot              0 / 19  
+  periodic              0 / 19  
+  true_class            0 / 19  
+  periodic_unsmoothed   0 / 19  
+  periodic_delay0       0 / 19  
+  periodic_delay100     0 / 19  
+  periodic_hop50        0 / 19  
+  periodic_hop200       0 / 19  
+  fixed_0.0059          3 / 19  ['A_07', 'B_00', 'B_02']
+  plain_tuned_fixed     6 / 19  ['A_00', 'A_07', 'B_00', 'B_02', 'B_03', 'B_04']
+  plain_periodic       12 / 19  ['A_00', 'A_01', 'A_02', 'A_03', 'A_05', 'A_07', 'A_08', 'A_09', 'B_00', 'B_02', 'B_03', 'B_04']
+  total diverged runs: 21 of 228
+   A_07 fixed_0.0059 sample 135984 (8.4990 s) seg 2 true engine_idling pred-in-use None latest-pred None mu 0.0059 since-mu-change 8499.0 ms (sample 0 (no mu change)) |e| 10.304 error_bound
+   B_00 fixed_0.0059 sample 109537 (6.8461 s) seg 1 true siren pred-in-use None latest-pred None mu 0.0059 since-mu-change 6846.1 ms (sample 0 (no mu change)) |e| 10.010 error_bound
+   B_02 fixed_0.0059 sample 3841 (0.2401 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.0059 since-mu-change 240.1 ms (sample 0 (no mu change)) |e| 11.419 error_bound
+   A_00 plain_tuned_fixed sample 212668 (13.2918 s) seg 3 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 13291.8 ms (sample 0 (no mu change)) |e| 11.538 error_bound
+   A_07 plain_tuned_fixed sample 127124 (7.9452 s) seg 2 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 7945.2 ms (sample 0 (no mu change)) |e| 10.847 error_bound
+   B_00 plain_tuned_fixed sample 104263 (6.5164 s) seg 1 true siren pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 6516.4 ms (sample 0 (no mu change)) |e| 10.048 error_bound
+   B_02 plain_tuned_fixed sample 203 (0.0127 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 12.7 ms (sample 0 (no mu change)) |e| 10.214 error_bound
+   B_03 plain_tuned_fixed sample 33882 (2.1176 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 2117.6 ms (sample 0 (no mu change)) |e| 12.063 error_bound
+   B_04 plain_tuned_fixed sample 474 (0.0296 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 29.6 ms (sample 0 (no mu change)) |e| 10.234 error_bound
+   A_00 plain_periodic sample 203543 (12.7214 s) seg 3 true engine_idling pred-in-use jackhammer latest-pred jackhammer mu 0.06245446210070417 since-mu-change 6.4 ms (last mu change) |e| 12.832 error_bound
+   A_01 plain_periodic sample 193116 (12.0698 s) seg 3 true air_conditioner pred-in-use jackhammer latest-pred jackhammer mu 0.06245446210070417 since-mu-change 3454.8 ms (last mu change) |e| 10.363 error_bound
+   A_02 plain_periodic sample 93787 (5.8617 s) seg 1 true air_conditioner pred-in-use air_conditioner latest-pred street_music mu 0.03402584646976291 since-mu-change 646.7 ms (last mu change) |e| 10.572 error_bound
+   A_03 plain_periodic sample 133255 (8.3284 s) seg 2 true jackhammer pred-in-use jackhammer latest-pred jackhammer mu 0.06245446210070417 since-mu-change 13.4 ms (last mu change) |e| 12.954 error_bound
+   A_05 plain_periodic sample 197210 (12.3256 s) seg 3 true street_music pred-in-use jackhammer latest-pred street_music mu 0.06245446210070417 since-mu-change 1410.6 ms (last mu change) |e| 10.386 error_bound
+   A_07 plain_periodic sample 126997 (7.9373 s) seg 2 true engine_idling pred-in-use air_conditioner latest-pred street_music mu 0.03402584646976291 since-mu-change 322.3 ms (last mu change) |e| 11.981 error_bound
+   A_08 plain_periodic sample 101839 (6.3649 s) seg 1 true air_conditioner pred-in-use jackhammer latest-pred jackhammer mu 0.06245446210070417 since-mu-change 449.9 ms (last mu change) |e| 10.258 error_bound
+   A_09 plain_periodic sample 66807 (4.1754 s) seg 1 true jackhammer pred-in-use siren latest-pred siren mu 0.02751804496272084 since-mu-change 860.4 ms (last mu change) |e| 10.536 error_bound
+   B_00 plain_periodic sample 104099 (6.5062 s) seg 1 true siren pred-in-use siren latest-pred siren mu 0.02751804496272084 since-mu-change 2191.2 ms (last mu change) |e| 12.242 error_bound
+   B_02 plain_periodic sample 203 (0.0127 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 12.7 ms (sample 0 (no mu change)) |e| 10.214 error_bound
+   B_03 plain_periodic sample 33901 (2.1188 s) seg 0 true engine_idling pred-in-use engine_idling latest-pred engine_idling mu 0.014035680695928343 since-mu-change 903.8 ms (last mu change) |e| 11.859 error_bound
+   B_04 plain_periodic sample 474 (0.0296 s) seg 0 true engine_idling pred-in-use None latest-pred None mu 0.016242004498666092 since-mu-change 29.6 ms (sample 0 (no mu change)) |e| 10.234 error_bound
+2. MAIN RESULT segment_differences(periodic, tuned_fixed), normalized engine: 19/19 streams (all)
+  n=73 segments: mean +0.142 dB, median +0.162 dB; > +0.5 dB: 11, within: 59, < -0.5 dB: 3 (skipped 0)
+3. Main table, normalized engine: 19/19 streams (all)
+  run                  segNR(n)      trans(n)    settled(n)     neg blocks meanShare   worst  wholeNR mean+-std
+  tuned_fixed        48.66 (73)    51.03 (54)    57.04 (54)     0/ 2686    0.0000   12.07    39.87 +- 8.47
+  one_shot           48.75 (73)    51.10 (54)    57.15 (54)     0/ 2686    0.0000   12.05    40.00 +- 8.40
+  periodic           48.80 (73)    51.13 (54)    57.31 (54)     0/ 2686    0.0000   12.19    39.97 +- 8.40
+  true_class         48.92 (73)    51.34 (54)    57.43 (54)     0/ 2686    0.0000   12.29    40.01 +- 8.41
+  mean segment NR (dB) by true class (n segments):
+                      air_conditione       engine_idling          jackhammer               siren        street_music
+  tuned_fixed            49.97 (13)           49.82 (15)           36.67 (17)           51.61 (16)           58.84 (12)  
+  one_shot               50.06 (13)           50.03 (15)           36.77 (17)           51.68 (16)           58.84 (12)  
+  periodic               50.06 (13)           49.97 (15)           36.75 (17)           51.82 (16)           59.04 (12)  
+  true_class             50.17 (13)           50.11 (15)           36.91 (17)           51.84 (16)           59.17 (12)  
+  (neg blocks = pooled 100 ms blocks with NR < 0 over blocks used; meanShare = mean of per-stream shares; worst = lowest block NR; whole NR from 1.015 s, std ddof=1)
+4. Phase 6 target: compare_times(periodic, tuned_fixed) at 15 dB (a = periodic); 19/19 streams (all), 54 boundaries
+  class            wins losses ties neither  n  won  reach periodic  reach tuned_fixed
+  air_conditioner     0      0    9       0  9  False   9/9            9/9
+  engine_idling       0      0    7       0  7  False   7/7            7/7
+  jackhammer          0      0   15       0 15  False  15/15          15/15
+  siren               0      0   12       0 12  False  12/12          12/12
+  street_music        0      0   11       0 11  False  11/11          11/11
+  classes won by periodic: 0 of 5; target_met: False
+  reach rate at 15 dB: periodic 54/54, tuned_fixed 54/54; boundaries with both times = 1600 samples (floor): 51
+  median time over boundaries both reached (n=54): periodic 100.0 ms, tuned_fixed 100.0 ms
+  supporting, every candidate (classes won / reach periodic / reach tuned_fixed / both at floor): 3 dB 0/54/54/54; 5 dB 0/54/54/54; 8 dB 0/54/54/54; 10 dB 0/54/54/54; 12 dB 0/54/54/54; 15 dB 0/54/54/51
+5. Supporting comparisons (segment_differences; compare_times at 15 dB; a = first run)
+  periodic - one_shot: 19/19 streams (all)
+    segments n=73: mean +0.046 dB, median +0.004 dB; >+0.5: 5, within: 66, <-0.5: 2
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  true_class - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.257 dB, median +0.257 dB; >+0.5: 19, within: 54, <-0.5: 0
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 52
+  periodic_unsmoothed - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.182 dB, median +0.175 dB; >+0.5: 13, within: 57, <-0.5: 3
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  periodic_delay0 - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.144 dB, median +0.163 dB; >+0.5: 12, within: 58, <-0.5: 3
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  periodic_delay100 - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.131 dB, median +0.148 dB; >+0.5: 10, within: 60, <-0.5: 3
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  periodic_hop50 - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.168 dB, median +0.172 dB; >+0.5: 13, within: 57, <-0.5: 3
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  periodic_hop200 - tuned_fixed: 19/19 streams (all)
+    segments n=73: mean +0.106 dB, median +0.138 dB; >+0.5: 9, within: 61, <-0.5: 3
+    time@15dB, 54 boundaries: a wins 0, b wins 0, tie 54, neither 0; classes won by a 0/5 []; reach a 54/54, b 54/54; both at 1600-sample floor 51
+  periodic - fixed_0.0059: 16/19 streams (excluded: ['A_07', 'B_00', 'B_02'])
+    segments n=62: mean +30.388 dB, median +28.423 dB; >+0.5: 62, within: 0, <-0.5: 0
+    time@15dB, 46 boundaries: a wins 21, b wins 0, tie 25, neither 0; classes won by a 5/5 ['air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']; reach a 46/46, b 37/46; both at 1600-sample floor 22
+  plain_periodic - plain_tuned_fixed: 7/19 streams (excluded: ['A_00', 'A_01', 'A_02', 'A_03', 'A_05', 'A_07', 'A_08', 'A_09', 'B_00', 'B_02', 'B_03', 'B_04'])
+    segments n=21: mean +4.328 dB, median +1.147 dB; >+0.5: 14, within: 3, <-0.5: 4
+    time@15dB, 14 boundaries: a wins 3, b wins 1, tie 8, neither 2; classes won by a 2/5 ['jackhammer', 'street_music']; reach a 11/14, b 12/14; both at 1600-sample floor 8
+  early NR (first 500 ms) periodic vs tuned_fixed, 54 boundaries: periodic 10, tuned_fixed 3, tie 41, neither 0; classes won by periodic 4/5; mean early NR 49.97 vs 49.85 dB (n=54)
+  hop / delay table vs tuned_fixed (smoothed periodic, normalized):
+  run                streams mean segdiff   n classes won  mean mu changes/stream (all 19)
+  periodic_hop50          19       +0.168  73           0                             7.21
+  periodic                19       +0.142  73           0                             5.95
+  periodic_hop200         19       +0.106  73           0                             4.74
+  periodic_delay0         19       +0.144  73           0                             5.95
+  periodic_delay100       19       +0.131  73           0                             5.95
+6. Classifier on the test streams (descriptive; from the periodic mu schedule, all 19 streams, independent of divergence)
+  mu changes per stream (periodic): {'A_00': 9, 'A_01': 12, 'A_02': 6, 'A_03': 6, 'A_04': 8, 'A_05': 8, 'A_06': 5, 'A_07': 8, 'A_08': 9, 'A_09': 9, 'B_00': 5, 'B_01': 4, 'B_02': 3, 'B_03': 5, 'B_04': 5, 'C_00': 4, 'C_01': 3, 'C_02': 2, 'C_03': 2}; mean 5.95
+  share of samples in [16240, n) with the true class's mu~ (periodic): pooled 2974480/4320240 = 0.6885; per stream: A_00 0.481, A_01 0.683, A_02 0.810, A_03 0.842, A_04 0.657, A_05 0.784, A_06 0.773, A_07 0.634, A_08 0.509, A_09 0.779, B_00 0.606, B_01 0.413, B_02 0.841, B_03 0.795, B_04 0.514, C_00 0.409, C_01 0.807, C_02 0.864, C_03 0.922
+rows written: runs.csv 228, segments.csv 791, boundaries.csv 584, divergences.csv 21, predictions.csv 9510
+==============================================================================
+STEP 4 - protection check
+==============================================================================
+files checked: 126; matching: 126; changed: 0; missing: 0; added: 0
+hash check: PASS
+run time: 405.5 s (wall clock, whole script)

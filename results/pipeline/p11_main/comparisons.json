@@ -1,0 +1,6658 @@
+{
+ "threshold_db": 15,
+ "floor_samples": 1600,
+ "divergence_counts": {
+  "tuned_fixed": {
+   "n": 0,
+   "streams": []
+  },
+  "one_shot": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic": {
+   "n": 0,
+   "streams": []
+  },
+  "true_class": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic_unsmoothed": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic_delay0": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic_delay100": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic_hop50": {
+   "n": 0,
+   "streams": []
+  },
+  "periodic_hop200": {
+   "n": 0,
+   "streams": []
+  },
+  "fixed_0.0059": {
+   "n": 3,
+   "streams": [
+    "A_07",
+    "B_00",
+    "B_02"
+   ]
+  },
+  "plain_tuned_fixed": {
+   "n": 6,
+   "streams": [
+    "A_00",
+    "A_07",
+    "B_00",
+    "B_02",
+    "B_03",
+    "B_04"
+   ]
+  },
+  "plain_periodic": {
+   "n": 12,
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_05",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_02",
+    "B_03",
+    "B_04"
+   ]
+  }
+ },
+ "main_table": {
+  "streams": [
+   "A_00",
+   "A_01",
+   "A_02",
+   "A_03",
+   "A_04",
+   "A_05",
+   "A_06",
+   "A_07",
+   "A_08",
+   "A_09",
+   "B_00",
+   "B_01",
+   "B_02",
+   "B_03",
+   "B_04",
+   "C_00",
+   "C_01",
+   "C_02",
+   "C_03"
+  ],
+  "tuned_fixed": {
+   "mean_segment_nr": 48.65944171646779,
+   "n_segments": 73,
+   "by_class": {
+    "air_conditioner": {
+     "mean": 49.96720322159705,
+     "n": 13
+    },
+    "engine_idling": {
+     "mean": 49.821174598243914,
+     "n": 15
+    },
+    "jackhammer": {
+     "mean": 36.67232653732944,
+     "n": 17
+    },
+    "siren": {
+     "mean": 51.61074172940506,
+     "n": 16
+    },
+    "street_music": {
+     "mean": 58.8372138035539,
+     "n": 12
+    }
+   },
+   "mean_transition_nr": 51.02730775557625,
+   "n_transition": 54,
+   "mean_settled_nr": 57.042094581611586,
+   "n_settled": 54,
+   "blocks_negative": 0,
+   "blocks_used": 2686,
+   "blocks_skipped": 0,
+   "pooled_share_negative": 0.0,
+   "mean_stream_share_negative": 0.0,
+   "worst_block_nr": 12.067987197288165,
+   "whole_stream_nr_mean": 39.867457152789946,
+   "whole_stream_nr_std": 8.470866407911041,
+   "n_streams": 19
+  },
+  "one_shot": {
+   "mean_segment_nr": 48.75475559427796,
+   "n_segments": 73,
+   "by_class": {
+    "air_conditioner": {
+     "mean": 50.062897851438265,
+     "n": 13
+    },
+    "engine_idling": {
+     "mean": 50.02595873821347,
+     "n": 15
+    },
+    "jackhammer": {
+     "mean": 36.767565528032684,
+     "n": 17
+    },
+    "siren": {
+     "mean": 51.676209786783396,
+     "n": 16
+    },
+    "street_music": {
+     "mean": 58.835177889608474,
+     "n": 12
+    }
+   },
+   "mean_transition_nr": 51.101235734091105,
+   "n_transition": 54,
+   "mean_settled_nr": 57.14971052974329,
+   "n_settled": 54,
+   "blocks_negative": 0,
+   "blocks_used": 2686,
+   "blocks_skipped": 0,
+   "pooled_share_negative": 0.0,
+   "mean_stream_share_negative": 0.0,
+   "worst_block_nr": 12.053628206957503,
+   "whole_stream_nr_mean": 40.00226843764933,
+   "whole_stream_nr_std": 8.401374487166084,
+   "n_streams": 19
+  },
+  "periodic": {
+   "mean_segment_nr": 48.8012370083859,
+   "n_segments": 73,
+   "by_class": {
+    "air_conditioner": {
+     "mean": 50.05994279187559,
+     "n": 13
+    },
+    "engine_idling": {
+     "mean": 49.966580891210384,
+     "n": 15
+    },
+    "jackhammer": {
+     "mean": 36.74666526289354,
+     "n": 17
+    },
+    "siren": {
+     "mean": 51.81628018608101,
+     "n": 16
+    },
+    "street_music": {
+     "mean": 59.03821162526217,
+     "n": 12
+    }
+   },
+   "mean_transition_nr": 51.12986221875149,
+   "n_transition": 54,
+   "mean_settled_nr": 57.30864471330938,
+   "n_settled": 54,
+   "blocks_negative": 0,
+   "blocks_used": 2686,
+   "blocks_skipped": 0,
+   "pooled_share_negative": 0.0,
+   "mean_stream_share_negative": 0.0,
+   "worst_block_nr": 12.192671170547849,
+   "whole_stream_nr_mean": 39.96805660606615,
+   "whole_stream_nr_std": 8.397710989326356,
+   "n_streams": 19
+  },
+  "true_class": {
+   "mean_segment_nr": 48.916272020817686,
+   "n_segments": 73,
+   "by_class": {
+    "air_conditioner": {
+     "mean": 50.166171370776475,
+     "n": 13
+    },
+    "engine_idling": {
+     "mean": 50.11133731436028,
+     "n": 15
+    },
+    "jackhammer": {
+     "mean": 36.91266107310128,
+     "n": 17
+    },
+    "siren": {
+     "mean": 51.84025462893493,
+     "n": 16
+    },
+    "street_music": {
+     "mean": 59.17485480654267,
+     "n": 12
+    }
+   },
+   "mean_transition_nr": 51.34195133418248,
+   "n_transition": 54,
+   "mean_settled_nr": 57.43468445569967,
+   "n_settled": 54,
+   "blocks_negative": 0,
+   "blocks_used": 2686,
+   "blocks_skipped": 0,
+   "pooled_share_negative": 0.0,
+   "mean_stream_share_negative": 0.0,
+   "worst_block_nr": 12.289186698459345,
+   "whole_stream_nr_mean": 40.01197421397135,
+   "whole_stream_nr_std": 8.407559788204411,
+   "n_streams": 19
+  }
+ },
+ "main": {
+  "a": "periodic",
+  "b": "tuned_fixed",
+  "streams": [
+   "A_00",
+   "A_01",
+   "A_02",
+   "A_03",
+   "A_04",
+   "A_05",
+   "A_06",
+   "A_07",
+   "A_08",
+   "A_09",
+   "B_00",
+   "B_01",
+   "B_02",
+   "B_03",
+   "B_04",
+   "C_00",
+   "C_01",
+   "C_02",
+   "C_03"
+  ],
+  "n_streams": 19,
+  "segment_differences": {
+   "n_pairs": 73,
+   "n_skipped": 0,
+   "mean_diff": 0.14179529191811358,
+   "median_diff": 0.1617523666333156,
+   "n_better": 11,
+   "n_within": 59,
+   "n_worse": 3
+  },
+  "speed": {
+   "thr_db": 15,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 51,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0,
+   "rows": [
+    {
+     "stream": "A_00",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "jackhammer",
+     "time_a": 1760,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_00",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_00",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_00",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_01",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_01",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_01",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_01",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_02",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_02",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_02",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_02",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_03",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_03",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_03",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_03",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_04",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "jackhammer",
+     "time_a": 1920,
+     "time_b": 2080,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_04",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_04",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_04",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_05",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_05",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_05",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_05",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_06",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_06",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_06",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_06",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_07",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_07",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_07",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_07",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_08",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_08",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_08",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_08",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_09",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_09",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_09",
+     "boundary_index": 2,
+     "boundary": 190000,
+     "new_class": "engine_idling",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "A_09",
+     "boundary_index": 3,
+     "boundary": 253200,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_00",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_00",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_01",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_01",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_02",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_02",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_03",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_03",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1760,
+     "time_b": 1760,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_04",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "siren",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "B_04",
+     "boundary_index": 1,
+     "boundary": 126800,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "C_00",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "jackhammer",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "C_01",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "air_conditioner",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "C_02",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    },
+    {
+     "stream": "C_03",
+     "boundary_index": 0,
+     "boundary": 63600,
+     "new_class": "street_music",
+     "time_a": 1600,
+     "time_b": 1600,
+     "outcome": "tie"
+    }
+   ]
+  },
+  "early": {
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 10,
+    "b": 3,
+    "tie": 41,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 14,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 3,
+      "losses": 1,
+      "ties": 8,
+      "neither": 0,
+      "n": 12,
+      "won": true
+     },
+     "engine_idling": {
+      "wins": 3,
+      "losses": 0,
+      "ties": 4,
+      "neither": 0,
+      "n": 7,
+      "won": true
+     },
+     "street_music": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 11,
+      "won": true
+     },
+     "air_conditioner": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 6,
+      "neither": 0,
+      "n": 9,
+      "won": true
+     }
+    },
+    "n_classes_won": 4,
+    "target_met": true
+   },
+   "n_both": 54,
+   "mean_early_nr_a": 49.971448381396335,
+   "mean_early_nr_b": 49.85207684296733
+  }
+ },
+ "main_all_candidates": {
+  "3": {
+   "thr_db": 3,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 54,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  },
+  "5": {
+   "thr_db": 5,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 54,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  },
+  "8": {
+   "thr_db": 8,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 54,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  },
+  "10": {
+   "thr_db": 10,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 54,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  },
+  "12": {
+   "thr_db": 12,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 54,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  },
+  "15": {
+   "thr_db": 15,
+   "n_boundaries": 54,
+   "outcome_counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 54,
+    "neither": 0
+   },
+   "class_verdicts": {
+    "per_class": {
+     "jackhammer": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 15,
+      "neither": 0,
+      "n": 15,
+      "won": false
+     },
+     "siren": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 12,
+      "neither": 0,
+      "n": 12,
+      "won": false
+     },
+     "engine_idling": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 7,
+      "neither": 0,
+      "n": 7,
+      "won": false
+     },
+     "street_music": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 11,
+      "neither": 0,
+      "n": 11,
+      "won": false
+     },
+     "air_conditioner": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 9,
+      "neither": 0,
+      "n": 9,
+      "won": false
+     }
+    },
+    "n_classes_won": 0,
+    "target_met": false
+   },
+   "reach": {
+    "a": 54,
+    "b": 54,
+    "n": 54
+   },
+   "reach_per_class": {
+    "air_conditioner": {
+     "a": 9,
+     "b": 9,
+     "n": 9
+    },
+    "engine_idling": {
+     "a": 7,
+     "b": 7,
+     "n": 7
+    },
+    "jackhammer": {
+     "a": 15,
+     "b": 15,
+     "n": 15
+    },
+    "siren": {
+     "a": 12,
+     "b": 12,
+     "n": 12
+    },
+    "street_music": {
+     "a": 11,
+     "b": 11,
+     "n": 11
+    }
+   },
+   "n_both_at_floor": 51,
+   "n_both_reached": 54,
+   "median_time_ms_a": 100.0,
+   "median_time_ms_b": 100.0
+  }
+ },
+ "supporting": {
+  "periodic - one_shot": {
+   "a": "periodic",
+   "b": "one_shot",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.04648141410794092,
+    "median_diff": 0.003979325161981961,
+    "n_better": 5,
+    "n_within": 66,
+    "n_worse": 2
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 1920,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "true_class - tuned_fixed": {
+   "a": "true_class",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.25683030434989296,
+    "median_diff": 0.2568495425256714,
+    "n_better": 19,
+    "n_within": 54,
+    "n_worse": 0
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 52,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic_unsmoothed - tuned_fixed": {
+   "a": "periodic_unsmoothed",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.18249232914035599,
+    "median_diff": 0.175457347234115,
+    "n_better": 13,
+    "n_within": 57,
+    "n_worse": 3
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic_delay0 - tuned_fixed": {
+   "a": "periodic_delay0",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.14397661193349864,
+    "median_diff": 0.16273397457282712,
+    "n_better": 12,
+    "n_within": 58,
+    "n_worse": 3
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic_delay100 - tuned_fixed": {
+   "a": "periodic_delay100",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.13074465604301186,
+    "median_diff": 0.1475439938009444,
+    "n_better": 10,
+    "n_within": 60,
+    "n_worse": 3
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic_hop50 - tuned_fixed": {
+   "a": "periodic_hop50",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.1678957714537301,
+    "median_diff": 0.17236361831497504,
+    "n_better": 13,
+    "n_within": 57,
+    "n_worse": 3
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic_hop200 - tuned_fixed": {
+   "a": "periodic_hop200",
+   "b": "tuned_fixed",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_07",
+    "A_08",
+    "A_09",
+    "B_00",
+    "B_01",
+    "B_02",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 19,
+   "segment_differences": {
+    "n_pairs": 73,
+    "n_skipped": 0,
+    "mean_diff": 0.10626104760357055,
+    "median_diff": 0.13793429424316628,
+    "n_better": 9,
+    "n_within": 61,
+    "n_worse": 3
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 54,
+    "outcome_counts": {
+     "a": 0,
+     "b": 0,
+     "tie": 54,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 15,
+       "neither": 0,
+       "n": 15,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 12,
+       "neither": 0,
+       "n": 12,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 7,
+       "neither": 0,
+       "n": 7,
+       "won": false
+      },
+      "street_music": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 11,
+       "neither": 0,
+       "n": 11,
+       "won": false
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 9,
+       "neither": 0,
+       "n": 9,
+       "won": false
+      }
+     },
+     "n_classes_won": 0,
+     "target_met": false
+    },
+    "reach": {
+     "a": 54,
+     "b": 54,
+     "n": 54
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 9,
+      "b": 9,
+      "n": 9
+     },
+     "engine_idling": {
+      "a": 7,
+      "b": 7,
+      "n": 7
+     },
+     "jackhammer": {
+      "a": 15,
+      "b": 15,
+      "n": 15
+     },
+     "siren": {
+      "a": 12,
+      "b": 12,
+      "n": 12
+     },
+     "street_music": {
+      "a": 11,
+      "b": 11,
+      "n": 11
+     }
+    },
+    "n_both_at_floor": 51,
+    "n_both_reached": 54,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_07",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "periodic - fixed_0.0059": {
+   "a": "periodic",
+   "b": "fixed_0.0059",
+   "streams": [
+    "A_00",
+    "A_01",
+    "A_02",
+    "A_03",
+    "A_04",
+    "A_05",
+    "A_06",
+    "A_08",
+    "A_09",
+    "B_01",
+    "B_03",
+    "B_04",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 16,
+   "segment_differences": {
+    "n_pairs": 62,
+    "n_skipped": 0,
+    "mean_diff": 30.387885886411603,
+    "median_diff": 28.42281618037139,
+    "n_better": 62,
+    "n_within": 0,
+    "n_worse": 0
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 46,
+    "outcome_counts": {
+     "a": 21,
+     "b": 0,
+     "tie": 25,
+     "neither": 0
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 10,
+       "losses": 0,
+       "ties": 3,
+       "neither": 0,
+       "n": 13,
+       "won": true
+      },
+      "siren": {
+       "wins": 3,
+       "losses": 0,
+       "ties": 6,
+       "neither": 0,
+       "n": 9,
+       "won": true
+      },
+      "engine_idling": {
+       "wins": 1,
+       "losses": 0,
+       "ties": 5,
+       "neither": 0,
+       "n": 6,
+       "won": true
+      },
+      "street_music": {
+       "wins": 2,
+       "losses": 0,
+       "ties": 8,
+       "neither": 0,
+       "n": 10,
+       "won": true
+      },
+      "air_conditioner": {
+       "wins": 5,
+       "losses": 0,
+       "ties": 3,
+       "neither": 0,
+       "n": 8,
+       "won": true
+      }
+     },
+     "n_classes_won": 5,
+     "target_met": true
+    },
+    "reach": {
+     "a": 46,
+     "b": 37,
+     "n": 46
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 8,
+      "b": 8,
+      "n": 8
+     },
+     "engine_idling": {
+      "a": 6,
+      "b": 5,
+      "n": 6
+     },
+     "jackhammer": {
+      "a": 13,
+      "b": 6,
+      "n": 13
+     },
+     "siren": {
+      "a": 9,
+      "b": 8,
+      "n": 9
+     },
+     "street_music": {
+      "a": 10,
+      "b": 10,
+      "n": 10
+     }
+    },
+    "n_both_at_floor": 22,
+    "n_both_reached": 37,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_00",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 12160,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_01",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 17440,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_02",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 40000,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_03",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1920,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 20480,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 6240,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 12800,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 2080,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1760,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_05",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 48960,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 10720,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 61120,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_08",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_09",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 43200,
+      "outcome": "a"
+     },
+     {
+      "stream": "B_03",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1760,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": 3360,
+      "outcome": "a"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 1600,
+      "time_b": null,
+      "outcome": "a"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 4160,
+      "outcome": "a"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  },
+  "plain_periodic - plain_tuned_fixed": {
+   "a": "plain_periodic",
+   "b": "plain_tuned_fixed",
+   "streams": [
+    "A_04",
+    "A_06",
+    "B_01",
+    "C_00",
+    "C_01",
+    "C_02",
+    "C_03"
+   ],
+   "n_streams": 7,
+   "segment_differences": {
+    "n_pairs": 21,
+    "n_skipped": 0,
+    "mean_diff": 4.328210113797642,
+    "median_diff": 1.1465693040113916,
+    "n_better": 14,
+    "n_within": 3,
+    "n_worse": 4
+   },
+   "speed": {
+    "thr_db": 15,
+    "n_boundaries": 14,
+    "outcome_counts": {
+     "a": 3,
+     "b": 1,
+     "tie": 8,
+     "neither": 2
+    },
+    "class_verdicts": {
+     "per_class": {
+      "jackhammer": {
+       "wins": 2,
+       "losses": 0,
+       "ties": 0,
+       "neither": 2,
+       "n": 4,
+       "won": true
+      },
+      "street_music": {
+       "wins": 1,
+       "losses": 0,
+       "ties": 2,
+       "neither": 0,
+       "n": 3,
+       "won": true
+      },
+      "air_conditioner": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 3,
+       "neither": 0,
+       "n": 3,
+       "won": false
+      },
+      "engine_idling": {
+       "wins": 0,
+       "losses": 0,
+       "ties": 2,
+       "neither": 0,
+       "n": 2,
+       "won": false
+      },
+      "siren": {
+       "wins": 0,
+       "losses": 1,
+       "ties": 1,
+       "neither": 0,
+       "n": 2,
+       "won": false
+      }
+     },
+     "n_classes_won": 2,
+     "target_met": false
+    },
+    "reach": {
+     "a": 11,
+     "b": 12,
+     "n": 14
+    },
+    "reach_per_class": {
+     "air_conditioner": {
+      "a": 3,
+      "b": 3,
+      "n": 3
+     },
+     "engine_idling": {
+      "a": 2,
+      "b": 2,
+      "n": 2
+     },
+     "jackhammer": {
+      "a": 2,
+      "b": 2,
+      "n": 4
+     },
+     "siren": {
+      "a": 1,
+      "b": 2,
+      "n": 2
+     },
+     "street_music": {
+      "a": 3,
+      "b": 3,
+      "n": 3
+     }
+    },
+    "n_both_at_floor": 8,
+    "n_both_reached": 11,
+    "median_time_ms_a": 100.0,
+    "median_time_ms_b": 100.0,
+    "rows": [
+     {
+      "stream": "A_04",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": null,
+      "time_b": null,
+      "outcome": "neither"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 12160,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_04",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": 26240,
+      "time_b": 44320,
+      "outcome": "a"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 2,
+      "boundary": 190000,
+      "new_class": "siren",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "A_06",
+      "boundary_index": 3,
+      "boundary": 253200,
+      "new_class": "engine_idling",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "siren",
+      "time_a": null,
+      "time_b": 2240,
+      "outcome": "b"
+     },
+     {
+      "stream": "B_01",
+      "boundary_index": 1,
+      "boundary": 126800,
+      "new_class": "jackhammer",
+      "time_a": 21760,
+      "time_b": 36160,
+      "outcome": "a"
+     },
+     {
+      "stream": "C_00",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "jackhammer",
+      "time_a": null,
+      "time_b": null,
+      "outcome": "neither"
+     },
+     {
+      "stream": "C_01",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "air_conditioner",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_02",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     },
+     {
+      "stream": "C_03",
+      "boundary_index": 0,
+      "boundary": 63600,
+      "new_class": "street_music",
+      "time_a": 1600,
+      "time_b": 1600,
+      "outcome": "tie"
+     }
+    ]
+   }
+  }
+ },
+ "hop_delay_table": {
+  "periodic_hop50": {
+   "n_streams": 19,
+   "mean_diff": 0.1678957714537301,
+   "n_pairs": 73,
+   "classes_won": 0,
+   "mean_mu_changes": 7.2105263157894735
+  },
+  "periodic": {
+   "n_streams": 19,
+   "mean_diff": 0.14179529191811358,
+   "n_pairs": 73,
+   "classes_won": 0,
+   "mean_mu_changes": 5.947368421052632
+  },
+  "periodic_hop200": {
+   "n_streams": 19,
+   "mean_diff": 0.10626104760357055,
+   "n_pairs": 73,
+   "classes_won": 0,
+   "mean_mu_changes": 4.7368421052631575
+  },
+  "periodic_delay0": {
+   "n_streams": 19,
+   "mean_diff": 0.14397661193349864,
+   "n_pairs": 73,
+   "classes_won": 0,
+   "mean_mu_changes": 5.947368421052632
+  },
+  "periodic_delay100": {
+   "n_streams": 19,
+   "mean_diff": 0.13074465604301186,
+   "n_pairs": 73,
+   "classes_won": 0,
+   "mean_mu_changes": 5.947368421052632
+  }
+ },
+ "classifier": {
+  "periodic_mu_changes": {
+   "A_00": 9,
+   "A_01": 12,
+   "A_02": 6,
+   "A_03": 6,
+   "A_04": 8,
+   "A_05": 8,
+   "A_06": 5,
+   "A_07": 8,
+   "A_08": 9,
+   "A_09": 9,
+   "B_00": 5,
+   "B_01": 4,
+   "B_02": 3,
+   "B_03": 5,
+   "B_04": 5,
+   "C_00": 4,
+   "C_01": 3,
+   "C_02": 2,
+   "C_03": 2
+  },
+  "share_true_mu_pooled": 0.6884987871044201,
+  "share_true_mu_per_stream": {
+   "A_00": 0.48070268831514507,
+   "A_01": 0.6827255789193506,
+   "A_02": 0.8104870907639073,
+   "A_03": 0.8424274687250466,
+   "A_04": 0.6569071067340964,
+   "A_05": 0.7838701091296247,
+   "A_06": 0.7732233164759116,
+   "A_07": 0.6342826723449561,
+   "A_08": 0.5086505190311419,
+   "A_09": 0.7785467128027682,
+   "B_00": 0.605879650895728,
+   "B_01": 0.4129536058796509,
+   "B_02": 0.8410656867248507,
+   "B_03": 0.7951309141019752,
+   "B_04": 0.5140101056499771,
+   "C_00": 0.40879596250901223,
+   "C_01": 0.8067772170151406,
+   "C_02": 0.8644556596971882,
+   "C_03": 0.9221341023792358
+  },
+  "n_true": 2974480,
+  "n_after": 4320240
+ }
+}

@@ -1,0 +1,22 @@
+stream,run,engine,sample,time_s,segment_index,true_class,segment_start_sample,samples_since_segment_start,predicted_class_in_use,latest_prediction,latest_prediction_window_end,mu_in_use,last_mu_change_sample,samples_since_last_mu_change,ms_since_last_mu_change,since_reference,abs_e,reason
+A_07,fixed_0.0059,plain,135984,8.499,2,engine_idling,126800,9184,,,,0.0059,,135984,8499.0,sample 0 (no mu change),10.30377889176633,error_bound
+B_00,fixed_0.0059,plain,109537,6.8460625,1,siren,63600,45937,,,,0.0059,,109537,6846.0625,sample 0 (no mu change),10.009762523562001,error_bound
+B_02,fixed_0.0059,plain,3841,0.2400625,0,engine_idling,0,3841,,,,0.0059,,3841,240.0625,sample 0 (no mu change),11.418753245847272,error_bound
+A_00,plain_tuned_fixed,plain,212668,13.29175,3,engine_idling,190000,22668,,,,0.016242004498666092,,212668,13291.75,sample 0 (no mu change),11.538335116860198,error_bound
+A_07,plain_tuned_fixed,plain,127124,7.94525,2,engine_idling,126800,324,,,,0.016242004498666092,,127124,7945.25,sample 0 (no mu change),10.846801951043009,error_bound
+B_00,plain_tuned_fixed,plain,104263,6.5164375,1,siren,63600,40663,,,,0.016242004498666092,,104263,6516.4375,sample 0 (no mu change),10.048440584309754,error_bound
+B_02,plain_tuned_fixed,plain,203,0.0126875,0,engine_idling,0,203,,,,0.016242004498666092,,203,12.6875,sample 0 (no mu change),10.214194763196316,error_bound
+B_03,plain_tuned_fixed,plain,33882,2.117625,0,engine_idling,0,33882,,,,0.016242004498666092,,33882,2117.625,sample 0 (no mu change),12.06318344751036,error_bound
+B_04,plain_tuned_fixed,plain,474,0.029625,0,engine_idling,0,474,,,,0.016242004498666092,,474,29.625,sample 0 (no mu change),10.234309837755458,error_bound
+A_00,plain_periodic,plain,203543,12.7214375,3,engine_idling,190000,13543,jackhammer,jackhammer,203200,0.06245446210070417,203440,103,6.4375,last mu change,12.832381001990026,error_bound
+A_01,plain_periodic,plain,193116,12.06975,3,air_conditioner,190000,3116,jackhammer,jackhammer,192000,0.06245446210070417,137840,55276,3454.75,last mu change,10.3627562790614,error_bound
+A_02,plain_periodic,plain,93787,5.8616875,1,air_conditioner,63600,30187,air_conditioner,street_music,92800,0.03402584646976291,83440,10347,646.6875,last mu change,10.57236395460852,error_bound
+A_03,plain_periodic,plain,133255,8.3284375,2,jackhammer,126800,6455,jackhammer,jackhammer,132800,0.06245446210070417,133040,215,13.4375,last mu change,12.953527823568708,error_bound
+A_05,plain_periodic,plain,197210,12.325625,3,street_music,190000,7210,jackhammer,street_music,196800,0.06245446210070417,174640,22570,1410.625,last mu change,10.385809174700501,error_bound
+A_07,plain_periodic,plain,126997,7.9373125,2,engine_idling,126800,197,air_conditioner,street_music,126400,0.03402584646976291,121840,5157,322.3125,last mu change,11.981333103944444,error_bound
+A_08,plain_periodic,plain,101839,6.3649375,1,air_conditioner,63600,38239,jackhammer,jackhammer,100800,0.06245446210070417,94640,7199,449.9375,last mu change,10.257714956434596,error_bound
+A_09,plain_periodic,plain,66807,4.1754375,1,jackhammer,63600,3207,siren,siren,65600,0.02751804496272084,53040,13767,860.4375,last mu change,10.535773450676748,error_bound
+B_00,plain_periodic,plain,104099,6.5061875,1,siren,63600,40499,siren,siren,102400,0.02751804496272084,69040,35059,2191.1875,last mu change,12.242138556989474,error_bound
+B_02,plain_periodic,plain,203,0.0126875,0,engine_idling,0,203,,,,0.016242004498666092,,203,12.6875,sample 0 (no mu change),10.214194763196316,error_bound
+B_03,plain_periodic,plain,33901,2.1188125,0,engine_idling,0,33901,engine_idling,engine_idling,33600,0.014035680695928343,19440,14461,903.8125,last mu change,11.858971065361244,error_bound
+B_04,plain_periodic,plain,474,0.029625,0,engine_idling,0,474,,,,0.016242004498666092,,474,29.625,sample 0 (no mu change),10.234309837755458,error_bound
