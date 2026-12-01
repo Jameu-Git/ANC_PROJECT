@@ -1,0 +1,1801 @@
+{
+ "run_tuned_fixed_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_tuned_fixed_whole_nr_mean": {
+  "value": 39.867457152789946,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_tuned_fixed_whole_nr_sd": {
+  "value": 8.470866407911041,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_tuned_fixed_mean_segment_nr": {
+  "value": 48.65944171646779,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_tuned_fixed_mean_mu_changes": {
+  "value": 0.0,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_one_shot_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_one_shot_whole_nr_mean": {
+  "value": 40.00226843764933,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_one_shot_whole_nr_sd": {
+  "value": 8.401374487166084,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_one_shot_mean_segment_nr": {
+  "value": 48.75475559427796,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_one_shot_mean_mu_changes": {
+  "value": 1.0,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_whole_nr_mean": {
+  "value": 39.96805660606615,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_whole_nr_sd": {
+  "value": 8.397710989326354,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_mean_segment_nr": {
+  "value": 48.8012370083859,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_mean_mu_changes": {
+  "value": 5.947368421052632,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_true_class_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_true_class_whole_nr_mean": {
+  "value": 40.01197421397135,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_true_class_whole_nr_sd": {
+  "value": 8.407559788204411,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_true_class_mean_segment_nr": {
+  "value": 48.916272020817686,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_true_class_mean_mu_changes": {
+  "value": 3.8421052631578947,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_unsmoothed_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_unsmoothed_whole_nr_mean": {
+  "value": 39.997744193301926,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_unsmoothed_whole_nr_sd": {
+  "value": 8.401854077704346,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_unsmoothed_mean_segment_nr": {
+  "value": 48.84193404560814,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_unsmoothed_mean_mu_changes": {
+  "value": 11.210526315789474,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay0_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay0_whole_nr_mean": {
+  "value": 39.97023743551892,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay0_whole_nr_sd": {
+  "value": 8.397179404314874,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay0_mean_segment_nr": {
+  "value": 48.80341832840129,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_delay0_mean_mu_changes": {
+  "value": 5.947368421052632,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay100_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay100_whole_nr_mean": {
+  "value": 39.96136960508278,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay100_whole_nr_sd": {
+  "value": 8.399326175783967,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_delay100_mean_segment_nr": {
+  "value": 48.7901863725108,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_delay100_mean_mu_changes": {
+  "value": 5.947368421052632,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop50_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop50_whole_nr_mean": {
+  "value": 39.98876978691986,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop50_whole_nr_sd": {
+  "value": 8.399790090716948,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop50_mean_segment_nr": {
+  "value": 48.82733748792152,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_hop50_mean_mu_changes": {
+  "value": 7.2105263157894735,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop200_n_diverged": {
+  "value": 0,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop200_whole_nr_mean": {
+  "value": 39.95367500456382,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop200_whole_nr_sd": {
+  "value": 8.40529570862515,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_periodic_hop200_mean_segment_nr": {
+  "value": 48.765702764071364,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_periodic_hop200_mean_mu_changes": {
+  "value": 4.7368421052631575,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_fixed_0.0059_n_diverged": {
+  "value": 3,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_fixed_0.0059_whole_nr_mean": {
+  "value": 16.003895266656052,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_fixed_0.0059_whole_nr_sd": {
+  "value": 5.697185184409967,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_fixed_0.0059_mean_segment_nr": {
+  "value": 18.720614366304726,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_fixed_0.0059_mean_mu_changes": {
+  "value": 0.0,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_plain_tuned_fixed_n_diverged": {
+  "value": 6,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_plain_tuned_fixed_whole_nr_mean": {
+  "value": 19.383688039498914,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_plain_tuned_fixed_whole_nr_sd": {
+  "value": 5.484982919941684,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_plain_tuned_fixed_mean_segment_nr": {
+  "value": 22.98118697460878,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_plain_tuned_fixed_mean_mu_changes": {
+  "value": 0.0,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "run_plain_periodic_n_diverged": {
+  "value": 12,
+  "unit": "streams of 19",
+  "source": "runs.csv"
+ },
+ "run_plain_periodic_whole_nr_mean": {
+  "value": 17.54027617476624,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_plain_periodic_whole_nr_sd": {
+  "value": 6.303859721842331,
+  "unit": "dB",
+  "source": "runs.csv"
+ },
+ "run_plain_periodic_mean_segment_nr": {
+  "value": 21.639094858695753,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "run_plain_periodic_mean_mu_changes": {
+  "value": 5.947368421052632,
+  "unit": "changes per stream",
+  "source": "runs.csv"
+ },
+ "cmp_periodic-tuned_fixed_mean_diff": {
+  "value": 0.14179529191811352,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_median_diff": {
+  "value": 0.1617523666333156,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_ci95_lo": {
+  "value": 0.005690284729305801,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-tuned_fixed_ci95_hi": {
+  "value": 0.24637574470427204,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_better": {
+  "value": 11,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_within": {
+  "value": 59,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-tuned_fixed_early_wins_a": {
+  "value": 10,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-tuned_fixed_early_wins_b": {
+  "value": 3,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-tuned_fixed_early_ties": {
+  "value": 41,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_true_class-tuned_fixed_mean_diff": {
+  "value": 0.2568303043498926,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_median_diff": {
+  "value": 0.2568495425256714,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_ci95_lo": {
+  "value": 0.13589685597623696,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_true_class-tuned_fixed_ci95_hi": {
+  "value": 0.3609601163005601,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_true_class-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_true_class-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_better": {
+  "value": 19,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_within": {
+  "value": 54,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_worse": {
+  "value": 0,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_true_class-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_true_class-tuned_fixed_early_wins_a": {
+  "value": 20,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_true_class-tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_true_class-tuned_fixed_early_ties": {
+  "value": 32,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-one_shot_mean_diff": {
+  "value": 0.04648141410794121,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_median_diff": {
+  "value": 0.003979325161985514,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_ci95_lo": {
+  "value": -0.07927183633691885,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-one_shot_ci95_hi": {
+  "value": 0.179140018351603,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-one_shot_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic-one_shot_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_better": {
+  "value": 5,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_within": {
+  "value": 66,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_worse": {
+  "value": 2,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-one_shot_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-one_shot_early_wins_a": {
+  "value": 5,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-one_shot_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-one_shot_early_ties": {
+  "value": 47,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_mean_diff": {
+  "value": 0.18249232914035562,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_median_diff": {
+  "value": 0.17545734723410789,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_ci95_lo": {
+  "value": 0.05923405089247453,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_ci95_hi": {
+  "value": 0.2821284479149468,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_better": {
+  "value": 13,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_within": {
+  "value": 57,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_early_wins_a": {
+  "value": 12,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_unsmoothed-tuned_fixed_early_ties": {
+  "value": 40,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_mean_diff": {
+  "value": 0.14397661193349853,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_median_diff": {
+  "value": 0.16273397457282357,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_ci95_lo": {
+  "value": 0.010640076190795562,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_delay0-tuned_fixed_ci95_hi": {
+  "value": 0.24897724710552624,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_delay0-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_better": {
+  "value": 12,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_within": {
+  "value": 58,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_early_wins_a": {
+  "value": 10,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_early_wins_b": {
+  "value": 3,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay0-tuned_fixed_early_ties": {
+  "value": 41,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_mean_diff": {
+  "value": 0.13074465604301147,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_median_diff": {
+  "value": 0.1475439938009444,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_ci95_lo": {
+  "value": -0.0035906463692586153,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_delay100-tuned_fixed_ci95_hi": {
+  "value": 0.23609128215500477,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_delay100-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_better": {
+  "value": 10,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_within": {
+  "value": 60,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_early_wins_a": {
+  "value": 9,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_delay100-tuned_fixed_early_ties": {
+  "value": 43,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_mean_diff": {
+  "value": 0.16789577145372994,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_median_diff": {
+  "value": 0.17236361831497504,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_ci95_lo": {
+  "value": 0.04693738308365343,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_hop50-tuned_fixed_ci95_hi": {
+  "value": 0.2703909099385819,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_hop50-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_better": {
+  "value": 13,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_within": {
+  "value": 57,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_early_wins_a": {
+  "value": 12,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop50-tuned_fixed_early_ties": {
+  "value": 40,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_mean_diff": {
+  "value": 0.10626104760357032,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_median_diff": {
+  "value": 0.13793429424316628,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_ci95_lo": {
+  "value": -0.03910815920470354,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_hop200-tuned_fixed_ci95_hi": {
+  "value": 0.21858730351187652,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic_hop200-tuned_fixed_n_streams": {
+  "value": 19,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_better": {
+  "value": 9,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_within": {
+  "value": 61,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_early_wins_a": {
+  "value": 7,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic_hop200-tuned_fixed_early_ties": {
+  "value": 45,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-fixed_0.0059_mean_diff": {
+  "value": 30.387885886411606,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_median_diff": {
+  "value": 28.42281618037139,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_ci95_lo": {
+  "value": 25.25787939386836,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-fixed_0.0059_ci95_hi": {
+  "value": 35.29610831847455,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_periodic-fixed_0.0059_n_streams": {
+  "value": 16,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_periodic-fixed_0.0059_n_pairs": {
+  "value": 62,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_better": {
+  "value": 62,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_within": {
+  "value": 0,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_worse": {
+  "value": 0,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_periodic-fixed_0.0059_classes_won_15db": {
+  "value": 5,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-fixed_0.0059_early_wins_a": {
+  "value": 46,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-fixed_0.0059_early_wins_b": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_periodic-fixed_0.0059_early_ties": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_mean_diff": {
+  "value": 4.328210113797641,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_median_diff": {
+  "value": 1.1465693040113916,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_ci95_lo": {
+  "value": 0.5633589903663655,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_ci95_hi": {
+  "value": 8.393608334616186,
+  "unit": "dB",
+  "source": "segments.csv (cluster bootstrap over streams)"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_n_streams": {
+  "value": 7,
+  "unit": "streams",
+  "source": "runs.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_n_pairs": {
+  "value": 21,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_better": {
+  "value": 14,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_within": {
+  "value": 3,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_worse": {
+  "value": 4,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_classes_won_15db": {
+  "value": 2,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_early_wins_a": {
+  "value": 8,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_early_wins_b": {
+  "value": 2,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "cmp_plain_periodic-plain_tuned_fixed_early_ties": {
+  "value": 4,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "true_mu_share_reconstruction_reproduces_G9": {
+  "value": true,
+  "unit": "bool",
+  "source": "predictions.csv"
+ },
+ "class_air_conditioner_n_segments": {
+  "value": 13,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_air_conditioner_diff_periodic_minus_tuned": {
+  "value": 0.09273957027853705,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_air_conditioner_diff_true_class_minus_tuned": {
+  "value": 0.19896814917941277,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_air_conditioner_periodic_true_mu_share": {
+  "value": 0.6410202360876898,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "class_engine_idling_n_segments": {
+  "value": 15,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_engine_idling_diff_periodic_minus_tuned": {
+  "value": 0.1454062929664791,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_engine_idling_diff_true_class_minus_tuned": {
+  "value": 0.2901627161163804,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_engine_idling_periodic_true_mu_share": {
+  "value": 0.5017021690497033,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "class_jackhammer_n_segments": {
+  "value": 17,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_jackhammer_diff_periodic_minus_tuned": {
+  "value": 0.07433872556410581,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_jackhammer_diff_true_class_minus_tuned": {
+  "value": 0.24033453577183714,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_jackhammer_periodic_true_mu_share": {
+  "value": 0.7780159216166564,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "class_siren_n_segments": {
+  "value": 16,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_siren_diff_periodic_minus_tuned": {
+  "value": 0.20553845667593884,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_siren_diff_true_class_minus_tuned": {
+  "value": 0.22951289952985898,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_siren_periodic_true_mu_share": {
+  "value": 0.7183835315953767,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "class_street_music_n_segments": {
+  "value": 12,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_street_music_diff_periodic_minus_tuned": {
+  "value": 0.20099782170827485,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_street_music_diff_true_class_minus_tuned": {
+  "value": 0.3376410029887597,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_street_music_periodic_true_mu_share": {
+  "value": 0.7794354405924654,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "class_all_n_segments": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "class_all_diff_periodic_minus_tuned": {
+  "value": 0.14179529191811352,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_all_diff_true_class_minus_tuned": {
+  "value": 0.2568303043498926,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "class_all_periodic_true_mu_share": {
+  "value": 0.6884987871044201,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "predictions.csv + segments.csv"
+ },
+ "speed_3db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_3db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_3db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_3db_both_at_floor": {
+  "value": 54,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_3db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_5db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_5db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_5db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_5db_both_at_floor": {
+  "value": 54,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_5db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_8db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_8db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_8db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_8db_both_at_floor": {
+  "value": 54,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_8db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_10db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_10db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_10db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_10db_both_at_floor": {
+  "value": 54,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_10db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_12db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_12db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_12db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_12db_both_at_floor": {
+  "value": 54,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_12db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_15db_ties": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_15db_a_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_15db_b_wins": {
+  "value": 0,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "speed_15db_both_at_floor": {
+  "value": 51,
+  "unit": "boundaries (both times = 100 ms)",
+  "source": "boundaries.csv"
+ },
+ "speed_15db_n_boundaries": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "plain_periodic_div_total": {
+  "value": 12,
+  "unit": "runs",
+  "source": "divergences.csv"
+ },
+ "plain_periodic_div_jackhammer_mu": {
+  "value": 5,
+  "unit": "runs",
+  "source": "divergences.csv"
+ },
+ "plain_periodic_div_jackhammer_mu_nonjack_segment": {
+  "value": 4,
+  "unit": "runs",
+  "source": "divergences.csv"
+ },
+ "plain_periodic_div_before_any_mu_change": {
+  "value": 2,
+  "unit": "runs",
+  "source": "divergences.csv"
+ },
+ "plain_periodic_div_inuse_equals_true": {
+  "value": 4,
+  "unit": "runs",
+  "source": "divergences.csv"
+ },
+ "timing_n_calls": {
+  "value": 9510,
+  "unit": "calls",
+  "source": "timing.json"
+ },
+ "timing_median_ms": {
+  "value": 10.292850001860643,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_p95_ms": {
+  "value": 12.744684997596778,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_p99_ms": {
+  "value": 14.724556998844491,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_max_ms": {
+  "value": 71.58260000142036,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_share_over_15ms": {
+  "value": 0.00914826498422713,
+  "unit": "fraction of calls",
+  "source": "timing.json"
+ },
+ "f4_stream": {
+  "value": "A_06",
+  "unit": "stream id",
+  "source": "runs.csv (median true-mu share rule)"
+ },
+ "f4_stream_true_mu_share": {
+  "value": 0.7732233164759116,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "runs.csv"
+ },
+ "true_mu_share_median_of_19": {
+  "value": 0.7732233164759116,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "runs.csv"
+ },
+ "f7_mean_loss_bandpass": {
+  "value": -0.8990808000000001,
+  "unit": "dB (own-class NR − pooled NR)",
+  "source": "p10a summary.csv"
+ },
+ "f7_mean_loss_causal_limited": {
+  "value": -1.3953280000000003,
+  "unit": "dB (own-class NR − pooled NR)",
+  "source": "p10a summary.csv"
+ },
+ "f7_max_loss_bandpass_causal": {
+  "value": 1.8544,
+  "unit": "dB (own-class NR − pooled NR)",
+  "source": "p10a summary.csv"
+ },
+ "f7_max_loss_class": {
+  "value": "street_music",
+  "unit": "class",
+  "source": "p10a summary.csv"
+ },
+ "f7_max_loss_setup": {
+  "value": "causal_limited",
+  "unit": "setup",
+  "source": "p10a summary.csv"
+ },
+ "f7_current_max_loss": {
+  "value": 3.990431000000001,
+  "unit": "dB (own-class NR − pooled NR; NR values ~280-293 dB)",
+  "source": "p10a summary.csv"
+ },
+ "f7_produced": {
+  "value": true,
+  "unit": "bool",
+  "source": "p10a summary.csv"
+ },
+ "gate_G1_periodic_tuned_fixed_n_pairs": {
+  "value": 73,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G1_periodic_tuned_fixed_mean_diff__dB_": {
+  "value": 0.14179529191811352,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G1_periodic_tuned_fixed_median_diff__dB_": {
+  "value": 0.1617523666333156,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G1_periodic_tuned_fixed_better": {
+  "value": 11,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G1_periodic_tuned_fixed_within___d___0_5_": {
+  "value": 59,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G1_periodic_tuned_fixed_worse": {
+  "value": 3,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G2_true_class_tuned_fixed_mean_diff__dB_": {
+  "value": 0.2568303043498926,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G2_true_class_tuned_fixed_better_within_worse": {
+  "value": [
+   19,
+   54,
+   0
+  ],
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G3_periodic_one_shot_mean_diff__dB_": {
+  "value": 0.04648141410794121,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G3_periodic_one_shot_better_within_worse": {
+  "value": [
+   5,
+   66,
+   2
+  ],
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G4_periodic_unsmoothed_tuned_fixed_mean_diff__dB_": {
+  "value": 0.18249232914035562,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G4_periodic_delay0_tuned_fixed_mean_diff__dB_": {
+  "value": 0.14397661193349853,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G4_periodic_delay100_tuned_fixed_mean_diff__dB_": {
+  "value": 0.13074465604301147,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G4_periodic_hop50_tuned_fixed_mean_diff__dB_": {
+  "value": 0.16789577145372994,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G4_periodic_hop200_tuned_fixed_mean_diff__dB_": {
+  "value": 0.10626104760357032,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G5_periodic_fixed_0_0059_streams": {
+  "value": 16,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G5_periodic_fixed_0_0059_pairs": {
+  "value": 62,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G5_periodic_fixed_0_0059_mean_diff__dB_": {
+  "value": 30.387885886411606,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G6_plain_periodic_plain_tuned_fixed_streams": {
+  "value": 7,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G6_plain_periodic_plain_tuned_fixed_pairs": {
+  "value": 21,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G6_plain_periodic_plain_tuned_fixed_mean_diff__dB_": {
+  "value": 4.328210113797641,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G6_plain_pair_better_within_worse": {
+  "value": [
+   14,
+   3,
+   4
+  ],
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_tuned_fixed__runs_csv_status___divergences_csv_rows___comp": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_one_shot__runs_csv_status___divergences_csv_rows___compari": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic__runs_csv_status___divergences_csv_rows___compari": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_true_class__runs_csv_status___divergences_csv_rows___compa": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic_unsmoothed__runs_csv_status___divergences_csv_row": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic_delay0__runs_csv_status___divergences_csv_rows___": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic_delay100__runs_csv_status___divergences_csv_rows_": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic_hop50__runs_csv_status___divergences_csv_rows___c": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_periodic_hop200__runs_csv_status___divergences_csv_rows___": {
+  "value": 0,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_fixed_0_0059__runs_csv_status___divergences_csv_rows___com": {
+  "value": 3,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_plain_tuned_fixed__runs_csv_status___divergences_csv_rows_": {
+  "value": 6,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G7_divergences_plain_periodic__runs_csv_status___divergences_csv_rows___c": {
+  "value": 12,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G8_whole_stream_NR_mean_tuned_fixed__dB__2_dp_": {
+  "value": 39.867457152789946,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G8_whole_stream_NR_mean_one_shot__dB__2_dp_": {
+  "value": 40.00226843764933,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G8_whole_stream_NR_mean_periodic__dB__2_dp_": {
+  "value": 39.96805660606615,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G8_whole_stream_NR_mean_true_class__dB__2_dp_": {
+  "value": 40.01197421397135,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G9_pooled_true_mu_share_periodic": {
+  "value": 0.6884987871044201,
+  "unit": "fraction",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_threshold__frozen_threshold_json_choose_threshold_return_": {
+  "value": [
+   "threshold",
+   15
+  ],
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_threshold_in_comparisons_json": {
+  "value": 15,
+  "unit": "dB",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_speed_15_boundaries": {
+  "value": 54,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_speed_15_ties": {
+  "value": 54,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_speed_15_both_at_100_ms_floor": {
+  "value": 51,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_G10_early_NR_wins_a_b_tie": {
+  "value": [
+   10,
+   3,
+   41
+  ],
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T5_plain_periodic_divergences": {
+  "value": 12,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T5_plain_periodic__jackhammer_mu_in_use": {
+  "value": 5,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T5_plain_periodic__of_those__in_a_non_jackhammer_segment": {
+  "value": 4,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T5_plain_periodic__before_any_mu_change": {
+  "value": 2,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_timing_calls__all_hops_": {
+  "value": 9510,
+  "unit": "count",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_timing_median__ms__2_dp_": {
+  "value": 10.292850001860643,
+  "unit": "ms",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_timing_p95__ms__2_dp_": {
+  "value": 12.744684997596778,
+  "unit": "ms",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_timing_p99__ms__2_dp_": {
+  "value": 14.724556998844491,
+  "unit": "ms",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_timing_max__ms__2_dp_": {
+  "value": 71.58260000142036,
+  "unit": "ms",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "gate_T6_share_of_calls___15_ms_____1_dp_": {
+  "value": 0.914826498422713,
+  "unit": "%",
+  "source": "recomputed from CSVs (gate table in evaluate_log.txt)"
+ },
+ "main_mean_diff": {
+  "value": 0.14179529191811352,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "main_median_diff": {
+  "value": 0.1617523666333156,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "main_ci95_lo": {
+  "value": 0.005690284729305801,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "main_ci95_hi": {
+  "value": 0.24637574470427204,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "main_n_segments": {
+  "value": 73,
+  "unit": "segments",
+  "source": "segments.csv"
+ },
+ "main_better": {
+  "value": 11,
+  "unit": "segments (> +0.5 dB)",
+  "source": "segments.csv"
+ },
+ "main_within": {
+  "value": 59,
+  "unit": "segments (|diff| <= 0.5 dB)",
+  "source": "segments.csv"
+ },
+ "main_worse": {
+  "value": 3,
+  "unit": "segments (< -0.5 dB)",
+  "source": "segments.csv"
+ },
+ "oracle_mean_diff": {
+  "value": 0.2568303043498926,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "hop50_minus_hop100_mean_diff": {
+  "value": 0.026100479535616422,
+  "unit": "dB",
+  "source": "segments.csv"
+ },
+ "timing_hop50_n_calls": {
+  "value": 5425,
+  "unit": "calls",
+  "source": "timing.json"
+ },
+ "timing_hop50_median_ms": {
+  "value": 10.283900002832524,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop50_p95_ms": {
+  "value": 12.615019993972965,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop50_p99_ms": {
+  "value": 14.352511996403337,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop50_max_ms": {
+  "value": 71.58260000142036,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop50_share_over_15ms": {
+  "value": 0.007188940092165899,
+  "unit": "fraction of calls",
+  "source": "timing.json"
+ },
+ "timing_hop100_n_calls": {
+  "value": 2720,
+  "unit": "calls",
+  "source": "timing.json"
+ },
+ "timing_hop100_median_ms": {
+  "value": 10.29960000232677,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop100_p95_ms": {
+  "value": 12.857504998100922,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop100_p99_ms": {
+  "value": 14.314066995866595,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop100_max_ms": {
+  "value": 46.59640000318177,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop100_share_over_15ms": {
+  "value": 0.007720588235294118,
+  "unit": "fraction of calls",
+  "source": "timing.json"
+ },
+ "timing_hop200_n_calls": {
+  "value": 1365,
+  "unit": "calls",
+  "source": "timing.json"
+ },
+ "timing_hop200_median_ms": {
+  "value": 10.327600000891834,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop200_p95_ms": {
+  "value": 13.097840000409633,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop200_p99_ms": {
+  "value": 20.070860002597296,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop200_max_ms": {
+  "value": 31.04929999972228,
+  "unit": "ms",
+  "source": "timing.json"
+ },
+ "timing_hop200_share_over_15ms": {
+  "value": 0.01978021978021978,
+  "unit": "fraction of calls",
+  "source": "timing.json"
+ },
+ "bootstrap_resamples": {
+  "value": 10000,
+  "unit": "resamples",
+  "source": "settings"
+ },
+ "bootstrap_seed": {
+  "value": 12345,
+  "unit": "numpy default_rng seed",
+  "source": "settings"
+ },
+ "main_boundaries_total": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "main_boundaries_tied_15db": {
+  "value": 54,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "main_boundaries_both_at_floor_15db": {
+  "value": 51,
+  "unit": "boundaries",
+  "source": "boundaries.csv"
+ },
+ "main_classes_won_15db": {
+  "value": 0,
+  "unit": "classes of 5",
+  "source": "boundaries.csv"
+ },
+ "pooled_true_mu_share_periodic": {
+  "value": 0.6884987871044201,
+  "unit": "fraction of samples from 1.015 s",
+  "source": "runs.csv"
+ }
+}

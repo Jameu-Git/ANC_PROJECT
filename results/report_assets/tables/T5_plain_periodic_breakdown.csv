@@ -1,0 +1,13 @@
+stream,time_s,true_segment_class,mu_class_in_use,match,mu_change_before,mu_in_use,ms_since_last_mu_change
+A_00,12.7214375,engine_idling,jackhammer,False,True,0.0624544621007041,6.4375
+A_01,12.06975,air_conditioner,jackhammer,False,True,0.0624544621007041,3454.75
+A_02,5.8616875,air_conditioner,air_conditioner,True,True,0.0340258464697629,646.6875
+A_03,8.3284375,jackhammer,jackhammer,True,True,0.0624544621007041,13.4375
+A_05,12.325625,street_music,jackhammer,False,True,0.0624544621007041,1410.625
+A_07,7.9373125,engine_idling,air_conditioner,False,True,0.0340258464697629,322.3125
+A_08,6.3649375,air_conditioner,jackhammer,False,True,0.0624544621007041,449.9375
+A_09,4.1754375,jackhammer,siren,False,True,0.0275180449627208,860.4375
+B_00,6.5061875,siren,siren,True,True,0.0275180449627208,2191.1875
+B_02,0.0126875,engine_idling,global (start-up),False,False,0.016242004498666,
+B_03,2.1188125,engine_idling,engine_idling,True,True,0.0140356806959283,903.8125
+B_04,0.029625,engine_idling,global (start-up),False,False,0.016242004498666,

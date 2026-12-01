@@ -1,0 +1,11 @@
+comparison,a,b,n_streams,n_pairs,mean_diff_db,median_diff_db,ci95_lo_db,ci95_hi_db,better,within,worse,classes_won_at_15db_of_5,early_nr_a_wins,early_nr_b_wins,early_nr_ties,early_nr_neither,speed15_ties,note
+periodic − tuned_fixed,periodic,tuned_fixed,19,73,0.14179529191811352,0.1617523666333156,0.005690284729305801,0.24637574470427204,11,59,3,0,10,3,41,0,54,MAIN: the method vs the main baseline (normalized engine)
+true_class − tuned_fixed,true_class,tuned_fixed,19,73,0.2568303043498926,0.2568495425256714,0.13589685597623696,0.3609601163005601,19,54,0,0,20,2,32,0,54,"oracle ceiling (diagnostic, not guaranteed best possible)"
+periodic − one_shot,periodic,one_shot,19,73,0.04648141410794121,0.003979325161985514,-0.07927183633691885,0.179140018351603,5,66,2,0,5,2,47,0,54,original design vs the method
+periodic_unsmoothed − tuned_fixed,periodic_unsmoothed,tuned_fixed,19,73,0.18249232914035562,0.17545734723410789,0.05923405089247453,0.2821284479149468,13,57,3,0,12,2,40,0,54,supporting: no smoothing (k=1)
+periodic_delay0 − tuned_fixed,periodic_delay0,tuned_fixed,19,73,0.14397661193349853,0.16273397457282357,0.010640076190795562,0.24897724710552624,12,58,3,0,10,3,41,0,54,supporting: decision delay 0 ms
+periodic_delay100 − tuned_fixed,periodic_delay100,tuned_fixed,19,73,0.13074465604301147,0.1475439938009444,-0.0035906463692586153,0.23609128215500477,10,60,3,0,9,2,43,0,54,supporting: decision delay 100 ms
+periodic_hop50 − tuned_fixed,periodic_hop50,tuned_fixed,19,73,0.16789577145372994,0.17236361831497504,0.04693738308365343,0.2703909099385819,13,57,3,0,12,2,40,0,54,supporting: hop 50 ms
+periodic_hop200 − tuned_fixed,periodic_hop200,tuned_fixed,19,73,0.10626104760357032,0.13793429424316628,-0.03910815920470354,0.21858730351187652,9,61,3,0,7,2,45,0,54,supporting: hop 200 ms
+periodic − fixed_0.0059,periodic,fixed_0.0059,16,62,30.387885886411606,28.42281618037139,25.25787939386836,35.29610831847455,62,0,0,5,46,0,0,0,25,"engine effect (normalization), not ML"
+plain_periodic − plain_tuned_fixed,plain_periodic,plain_tuned_fixed,7,21,4.328210113797641,1.1465693040113916,0.5633589903663655,8.393608334616186,14,3,4,2,8,2,4,0,8,7 streams only; plain_periodic diverged 12/19 vs 6/19; not claimed better

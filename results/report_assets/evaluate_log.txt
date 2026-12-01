@@ -1,0 +1,144 @@
+P12 evaluate.py started 2026-12-02T01:19:43
+python 3.10.20  numpy 2.2.6  pandas 2.3.3  matplotlib 3.10.9
+output folder: results\report_assets
+==============================================================================
+STEP 0 - inputs (read only)
+==============================================================================
+results\pipeline\p11_main\runs.csv: 228 rows, columns: ['stream', 'run', 'engine', 'kind', 'hop_ms', 'delay_samples', 'status', 'n', 'n_done', 'mu_start', 'n_mu_changes', 'n_swaps_in_signal', 'divergence_sample', 'whole_stream_nr_db', 'startup_nr_db', 'share_negative', 'worst_block_nr_db', 'share_true_mu_after_start']
+    stream=A_00; run=tuned_fixed; engine=nfxlms; kind=fixed; hop_ms=100; delay_samples=240; status=completed; n=316800; n_done=316800; mu_start=0.1788101219120661; n_mu_changes=0; n_swaps_in_signal=0; divergence_sample=nan; whole_stream_nr_db=42.26132140910697; startup_nr_db=22.63417782942112; share_negative=0.0; worst_block_nr_db=1
+    stream=A_00; run=one_shot; engine=nfxlms; kind=one_shot; hop_ms=100; delay_samples=240; status=completed; n=316800; n_done=316800; mu_start=0.1788101219120661; n_mu_changes=1; n_swaps_in_signal=1; divergence_sample=nan; whole_stream_nr_db=41.97453085103614; startup_nr_db=22.63417782942112; share_negative=0.0; worst_block_nr_db=1
+results\pipeline\p11_main\segments.csv: 791 rows, columns: ['stream', 'segment_index', 'start', 'end', 'class', 'run', 'nr_db', 'transition_nr_db', 'settled_nr_db']
+    stream=A_00; segment_index=0; start=16240; end=63600; class=air_conditioner; run=tuned_fixed; nr_db=33.18052157535981; transition_nr_db=nan; settled_nr_db=nan
+    stream=A_00; segment_index=1; start=63600; end=126800; class=jackhammer; run=tuned_fixed; nr_db=30.1814448978528; transition_nr_db=23.388105662128112; settled_nr_db=45.04373462512771
+results\pipeline\p11_main\boundaries.csv: 584 rows, columns: ['stream', 'boundary_index', 'sample', 'previous_class', 'new_class', 'run', 'early_nr_db', 'time_ms_3dB', 'time_ms_5dB', 'time_ms_8dB', 'time_ms_10dB', 'time_ms_12dB', 'time_ms_15dB']
+    stream=A_00; boundary_index=0; sample=63600; previous_class=air_conditioner; new_class=jackhammer; run=tuned_fixed; early_nr_db=20.599023058118263; time_ms_3dB=100.0; time_ms_5dB=100.0; time_ms_8dB=100.0; time_ms_10dB=100.0; time_ms_12dB=100.0; time_ms_15dB=100.0
+    stream=A_00; boundary_index=1; sample=126800; previous_class=jackhammer; new_class=siren; run=tuned_fixed; early_nr_db=50.49087744402176; time_ms_3dB=100.0; time_ms_5dB=100.0; time_ms_8dB=100.0; time_ms_10dB=100.0; time_ms_12dB=100.0; time_ms_15dB=100.0
+results\pipeline\p11_main\divergences.csv: 21 rows, columns: ['stream', 'run', 'engine', 'sample', 'time_s', 'segment_index', 'true_class', 'segment_start_sample', 'samples_since_segment_start', 'predicted_class_in_use', 'latest_prediction', 'latest_prediction_window_end', 'mu_in_use', 'last_mu_change_sample', 'samples_since_last_mu_change', 'ms_since_last_mu_change', 'since_reference', 'abs_e', 'reason']
+    stream=A_07; run=fixed_0.0059; engine=plain; sample=135984; time_s=8.499; segment_index=2; true_class=engine_idling; segment_start_sample=126800; samples_since_segment_start=9184; predicted_class_in_use=nan; latest_prediction=nan; latest_prediction_window_end=nan; mu_in_use=0.0059; last_mu_change_sample=nan; samples_since_last_m
+    stream=B_00; run=fixed_0.0059; engine=plain; sample=109537; time_s=6.8460625; segment_index=1; true_class=siren; segment_start_sample=63600; samples_since_segment_start=45937; predicted_class_in_use=nan; latest_prediction=nan; latest_prediction_window_end=nan; mu_in_use=0.0059; last_mu_change_sample=nan; samples_since_last_mu_ch
+results\pipeline\p11_main\predictions.csv: 9510 rows, columns: ['stream', 'hop_ms', 'window_end_sample', 'predicted_class', 'p_air_conditioner', 'p_engine_idling', 'p_jackhammer', 'p_siren', 'p_street_music']
+    stream=A_00; hop_ms=100; window_end_sample=16000; predicted_class=air_conditioner; p_air_conditioner=0.9999183897289824; p_engine_idling=4.64587761913097e-05; p_jackhammer=1.1038641950105924e-05; p_siren=2.3793598099274043e-06; p_street_music=2.1733493066093383e-05
+    stream=A_00; hop_ms=100; window_end_sample=17600; predicted_class=air_conditioner; p_air_conditioner=0.9999362769616266; p_engine_idling=3.4437665085783866e-05; p_jackhammer=8.618633180596213e-06; p_siren=1.8346060842960255e-06; p_street_music=1.883213402275441e-05
+results\pipeline\p10a_paths_check\matrix_current.csv: 5 rows, columns: ['fitted_on\\eval', 'air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']
+    fitted_on\eval=air_conditioner; air_conditioner=286.802662; engine_idling=285.046396; jackhammer=281.297889; siren=285.776758; street_music=289.935802
+    fitted_on\eval=engine_idling; air_conditioner=292.2237; engine_idling=292.30377; jackhammer=289.947558; siren=291.943155; street_music=292.666619
+results\pipeline\p10a_paths_check\matrix_bandpass.csv: 5 rows, columns: ['fitted_on\\eval', 'air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']
+    fitted_on\eval=air_conditioner; air_conditioner=44.204042; engine_idling=42.646587; jackhammer=40.645365; siren=40.785273; street_music=45.847185
+    fitted_on\eval=engine_idling; air_conditioner=43.960781; engine_idling=43.944036; jackhammer=42.34665; siren=39.64513; street_music=44.541685
+results\pipeline\p10a_paths_check\matrix_causal_limited.csv: 5 rows, columns: ['fitted_on\\eval', 'air_conditioner', 'engine_idling', 'jackhammer', 'siren', 'street_music']
+    fitted_on\eval=air_conditioner; air_conditioner=8.533728; engine_idling=5.584421; jackhammer=3.157144; siren=5.271983; street_music=12.294548
+    fitted_on\eval=engine_idling; air_conditioner=7.89927; engine_idling=7.102606; jackhammer=4.093375; siren=2.570848; street_music=9.494998
+results\pipeline\p10a_paths_check\summary.csv: 18 rows, columns: ['setup', 'class', 'own', 'pooled', 'best_other', 'worst_other', 'loss_global', 'loss_worst']
+    setup=current; class=air_conditioner; own=286.802662; pooled=291.599994; best_other=292.2237; worst_other=286.062111; loss_global=-4.797332; loss_worst=0.740551
+    setup=current; class=engine_idling; own=292.30377; pooled=291.083313; best_other=290.041809; worst_other=284.535184; loss_global=1.220457; loss_worst=7.768586
+results\pipeline\p11_main\comparisons.json: top-level keys ['threshold_db', 'floor_samples', 'divergence_counts', 'main_table', 'main', 'main_all_candidates', 'supporting', 'hop_delay_table', 'classifier']
+results\pipeline\p11_main\metrics.json: top-level keys ['task', 'git_head', 'threshold_db', 'constants', 'mu_tilde_table', 'mu_tilde_global', 'plain_mu_table', 'plain_mu_global', 'run_specs', 'startup_identity', 'streams']
+results\pipeline\p11_main\timing.json: top-level keys ['note', 'per_hop', 'all']
+results\pipeline\p10_calibration_n\frozen_threshold.json: top-level keys ['choose_threshold_return', 'reach_counts', 'reach_rates', 'n_boundaries', 'run', 'streams', 'rule', 'REACH_RATE', 'CANDIDATES_DB', 'engine', 'normalize', 'delta', 'mu_tilde_global', 'git_head', 'date', 'note']
+input hashes (SHA-256) recorded: 13 files
+streams: 19; runs: 12; runs.csv rows 228 (expected 228)
+==============================================================================
+STEP 1 - value gates (recomputed from raw CSVs; compared with the expected values and comparisons.json)
+==============================================================================
+id   check                                                                                        expected             recomputed       comparisons.json  result
+G1   periodic-tuned_fixed n_pairs                                                                       73                     73                     73  PASS
+G1   periodic-tuned_fixed mean diff (dB)                                                    0.141795291918         0.141795291918         0.141795291918  PASS
+G1   periodic-tuned_fixed median diff (dB)                                                  0.161752366633         0.161752366633         0.161752366633  PASS
+G1   periodic-tuned_fixed better                                                                        11                     11                     11  PASS
+G1   periodic-tuned_fixed within (|d|<=0.5)                                                             59                     59                     59  PASS
+G1   periodic-tuned_fixed worse                                                                          3                      3                      3  PASS
+G2   true_class-tuned_fixed mean diff (dB)                                                   0.25683030435          0.25683030435          0.25683030435  PASS
+G2   true_class-tuned_fixed better/within/worse                                                [19, 54, 0]            [19, 54, 0]            [19, 54, 0]  PASS
+G3   periodic-one_shot mean diff (dB)                                                      0.0464814141079        0.0464814141079        0.0464814141079  PASS
+G3   periodic-one_shot better/within/worse                                                      [5, 66, 2]             [5, 66, 2]             [5, 66, 2]  PASS
+G4   periodic_unsmoothed-tuned_fixed mean diff (dB)                                          0.18249232914          0.18249232914          0.18249232914  PASS
+G4   periodic_delay0-tuned_fixed mean diff (dB)                                             0.143976611933         0.143976611933         0.143976611933  PASS
+G4   periodic_delay100-tuned_fixed mean diff (dB)                                           0.130744656043         0.130744656043         0.130744656043  PASS
+G4   periodic_hop50-tuned_fixed mean diff (dB)                                              0.167895771454         0.167895771454         0.167895771454  PASS
+G4   periodic_hop200-tuned_fixed mean diff (dB)                                             0.106261047604         0.106261047604         0.106261047604  PASS
+G5   periodic-fixed_0.0059 streams                                                                      16                     16                     16  PASS
+G5   periodic-fixed_0.0059 pairs                                                                        62                     62                     62  PASS
+G5   periodic-fixed_0.0059 mean diff (dB)                                                    30.3878858864          30.3878858864          30.3878858864  PASS
+G6   plain_periodic-plain_tuned_fixed streams                                                            7                      7                      7  PASS
+G6   plain_periodic-plain_tuned_fixed pairs                                                             21                     21                     21  PASS
+G6   plain_periodic-plain_tuned_fixed mean diff (dB)                                          4.3282101138           4.3282101138           4.3282101138  PASS
+G6   plain pair better/within/worse                                                             [14, 3, 4]             [14, 3, 4]             [14, 3, 4]  PASS
+G7   divergences tuned_fixed (runs.csv status | divergences.csv rows | comparisons.                      0                      0                      0  PASS
+G7   divergences one_shot (runs.csv status | divergences.csv rows | comparisons.jso                      0                      0                      0  PASS
+G7   divergences periodic (runs.csv status | divergences.csv rows | comparisons.jso                      0                      0                      0  PASS
+G7   divergences true_class (runs.csv status | divergences.csv rows | comparisons.j                      0                      0                      0  PASS
+G7   divergences periodic_unsmoothed (runs.csv status | divergences.csv rows | comp                      0                      0                      0  PASS
+G7   divergences periodic_delay0 (runs.csv status | divergences.csv rows | comparis                      0                      0                      0  PASS
+G7   divergences periodic_delay100 (runs.csv status | divergences.csv rows | compar                      0                      0                      0  PASS
+G7   divergences periodic_hop50 (runs.csv status | divergences.csv rows | compariso                      0                      0                      0  PASS
+G7   divergences periodic_hop200 (runs.csv status | divergences.csv rows | comparis                      0                      0                      0  PASS
+G7   divergences fixed_0.0059 (runs.csv status | divergences.csv rows | comparisons                      3                      3                      3  PASS
+G7   divergences plain_tuned_fixed (runs.csv status | divergences.csv rows | compar                      6                      6                      6  PASS
+G7   divergences plain_periodic (runs.csv status | divergences.csv rows | compariso                     12                     12                     12  PASS
+G8   whole-stream NR mean tuned_fixed (dB, 2 dp)                                                     39.87          39.8674571528          39.8674571528  PASS
+G8   whole-stream NR mean one_shot (dB, 2 dp)                                                           40          40.0022684376          40.0022684376  PASS
+G8   whole-stream NR mean periodic (dB, 2 dp)                                                        39.97          39.9680566061          39.9680566061  PASS
+G8   whole-stream NR mean true_class (dB, 2 dp)                                                      40.01           40.011974214           40.011974214  PASS
+G9   pooled true-mu share periodic                                                          0.688498787104         0.688498787104         0.688498787104  PASS
+G10  threshold (frozen_threshold.json choose_threshold_return)                           ['threshold', 15]      ['threshold', 15]                      -  PASS
+G10  threshold in comparisons.json                                                                      15                     15                      -  PASS
+G10  speed@15 boundaries                                                                                54                     54                     54  PASS
+G10  speed@15 ties                                                                                      54                     54                     54  PASS
+G10  speed@15 both at 100 ms floor                                                                      51                     51                     51  PASS
+G10  early NR wins a/b/tie                                                                     [10, 3, 41]            [10, 3, 41]            [10, 3, 41]  PASS
+T5   plain_periodic divergences                                                                         12                     12                     12  PASS
+T5   plain_periodic: jackhammer mu in use                                                                5                      5                      -  PASS
+T5   plain_periodic: of those, in a non-jackhammer segment                                               4                      4                      -  PASS
+T5   plain_periodic: before any mu change                                                                2                      2                      -  PASS
+T6   timing calls (all hops)                                                                          9510                   9510                      -  PASS
+T6   timing median (ms, 2 dp)                                                                        10.29          10.2928500019                      -  PASS
+T6   timing p95 (ms, 2 dp)                                                                           12.74          12.7446849976                      -  PASS
+T6   timing p99 (ms, 2 dp)                                                                           14.72          14.7245569988                      -  PASS
+T6   timing max (ms, 2 dp)                                                                           71.58          71.5826000014                      -  PASS
+T6   share of calls > 15 ms (%, 1 dp)                                                                  0.9         0.914826498423                      -  PASS
+gates passed: 55 of 55
+==============================================================================
+STEP 2 - tables
+==============================================================================
+T1 run_summary written
+bootstrap: cluster bootstrap over streams, 10,000 resamples, numpy.random.default_rng(12345), percentile 2.5/97.5, drawn in the T2 row order; descriptive only (no significance claim)
+  periodic - tuned_fixed: streams 19, pairs 73, mean +0.1418 dB, 95% CI [+0.0057, +0.2464], classes won@15dB 0, early a/b/tie 10/3/41
+  true_class - tuned_fixed: streams 19, pairs 73, mean +0.2568 dB, 95% CI [+0.1359, +0.3610], classes won@15dB 0, early a/b/tie 20/2/32
+  periodic - one_shot: streams 19, pairs 73, mean +0.0465 dB, 95% CI [-0.0793, +0.1791], classes won@15dB 0, early a/b/tie 5/2/47
+  periodic_unsmoothed - tuned_fixed: streams 19, pairs 73, mean +0.1825 dB, 95% CI [+0.0592, +0.2821], classes won@15dB 0, early a/b/tie 12/2/40
+  periodic_delay0 - tuned_fixed: streams 19, pairs 73, mean +0.1440 dB, 95% CI [+0.0106, +0.2490], classes won@15dB 0, early a/b/tie 10/3/41
+  periodic_delay100 - tuned_fixed: streams 19, pairs 73, mean +0.1307 dB, 95% CI [-0.0036, +0.2361], classes won@15dB 0, early a/b/tie 9/2/43
+  periodic_hop50 - tuned_fixed: streams 19, pairs 73, mean +0.1679 dB, 95% CI [+0.0469, +0.2704], classes won@15dB 0, early a/b/tie 12/2/40
+  periodic_hop200 - tuned_fixed: streams 19, pairs 73, mean +0.1063 dB, 95% CI [-0.0391, +0.2186], classes won@15dB 0, early a/b/tie 7/2/45
+  periodic - fixed_0.0059: streams 16, pairs 62, mean +30.3879 dB, 95% CI [+25.2579, +35.2961], classes won@15dB 5, early a/b/tie 46/0/0
+  plain_periodic - plain_tuned_fixed: streams 7, pairs 21, mean +4.3282 dB, 95% CI [+0.5634, +8.3936], classes won@15dB 2, early a/b/tie 8/2/4
+T2 comparisons written
+T3: reconstructing the periodic true-μ share from predictions.csv (hop 100 ms, k=3, delay 240)
+  reconstructed pooled share 0.6884987871044201; max per-stream deviation from runs.csv 5.551e-17; swap counts and sample totals consistent: True; reproduces G9: True
+T3 per_class written
+T4 threshold_sweep written
+T5 written: plain_periodic 12 divergences: jackhammer μ in use 5 (4 in a non-jackhammer segment), before any μ change 2, μ class = true class 4
+T6 classifier_timing written
+==============================================================================
+STEP 3 - figures
+==============================================================================
+  F1_segment_diffs (png 300 dpi + pdf) written
+  F2_per_class (png 300 dpi + pdf) written
+  F3_sensitivity (png 300 dpi + pdf) written
+F4 stream choice: median of the 19 periodic true-μ shares = 0.7732233164759116; streams equal to it: ['A_06']; chosen (alphabetically first): A_06; its share 0.7732
+  F4_classifier_timeline (png 300 dpi + pdf) written
+  F5_engine_stability (png 300 dpi + pdf) written
+  F6_timing_hist (png 300 dpi + pdf) written
+F7 reproduction: diag(matrix) vs summary own max dev 0.00e+00; own−pooled vs stored loss_global max dev 1.00e-06; mean band-pass -0.8991; mean causality-limited -1.3953; max over band-pass + causality-limited +1.8544 (causal_limited, street_music); reproduces P10a values: True
+  F7_paths_check (png 300 dpi + pdf) written
+==============================================================================
+STEP 4 - numbers.json and captions.md
+==============================================================================
+numbers.json written: 356 entries
+captions.md written
+==============================================================================
+protection check - inputs re-hashed
+==============================================================================
+input files hashed before: 13; after: 13; matching: 13
+hash check: PASS
+run time: 5.7 s

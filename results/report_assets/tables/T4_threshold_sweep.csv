@@ -1,0 +1,7 @@
+threshold_db,n_boundaries,ties,periodic_wins,tuned_fixed_wins,neither_reached,both_at_floor,reach_periodic,reach_tuned_fixed,classes_won_by_periodic
+3,54,54,0,0,0,54,54,54,0
+5,54,54,0,0,0,54,54,54,0
+8,54,54,0,0,0,54,54,54,0
+10,54,54,0,0,0,54,54,54,0
+12,54,54,0,0,0,54,54,54,0
+15,54,54,0,0,0,51,54,54,0
