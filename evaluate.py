@@ -457,6 +457,110 @@ def run_gates(D):
 
 
 # =============================================================================
+# F7 (paths check): shared by the full run and by `--only F7`
+# =============================================================================
+def set_style():
+    plt.rcParams.update({
+        "font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 9, "ytick.labelsize": 9,
+        "legend.fontsize": 9, "axes.titlesize": 9, "font.family": "DejaVu Sans",
+        "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "ps.fonttype": 42,
+        "axes.linewidth": 0.8, "lines.linewidth": 1.2,
+    })
+
+
+def f7_compute():
+    """Own-class NR − pooled NR per setup and class from the P10a files, plus the reproduction check
+    of the P10a summary values (mean −0.90 band-pass, −1.40 causality-limited, max +1.85 street_music)."""
+    summ = pd.read_csv(IN_P10A["summary"])
+    mats = {k: pd.read_csv(IN_P10A[k]).set_index("fitted_on\\eval") for k in ["current", "bandpass", "causal_limited"]}
+    ok7, diag_dev = True, 0.0
+    for k, M in mats.items():
+        if list(M.index) != CLASSES or list(M.columns) != CLASSES:
+            ok7 = False
+        for c in CLASSES:
+            own_s = float(summ[(summ["setup"] == k) & (summ["class"] == c)]["own"].iloc[0])
+            diag_dev = max(diag_dev, abs(own_s - float(M.loc[c, c])))
+    loss = {k: {c: float(summ[(summ["setup"] == k) & (summ["class"] == c)]["own"].iloc[0]
+                         - summ[(summ["setup"] == k) & (summ["class"] == c)]["pooled"].iloc[0]) for c in CLASSES}
+            for k in mats}
+    stored = {k: {c: float(summ[(summ["setup"] == k) & (summ["class"] == c)]["loss_global"].iloc[0]) for c in CLASSES}
+              for k in mats}
+    dev_loss = max(abs(loss[k][c] - stored[k][c]) for k in mats for c in CLASSES)
+    mean_bp = float(np.mean(list(loss["bandpass"].values())))
+    mean_cl = float(np.mean(list(loss["causal_limited"].values())))
+    mx = max((loss[k][c], k, c) for k in ("bandpass", "causal_limited") for c in CLASSES)
+    repro = bool(ok7 and diag_dev <= 2e-6 and dev_loss <= 2e-6 and round(mean_bp, 2) == -0.90
+                 and round(mean_cl, 2) == -1.40 and round(mx[0], 2) == 1.85 and mx[2] == "street_music")
+    return {"loss": loss, "diag_dev": diag_dev, "dev_loss": dev_loss, "mean_bp": mean_bp, "mean_cl": mean_cl,
+            "mx": mx, "repro": repro}
+
+
+def f7_plot(r, figdir):
+    """Band-pass and causality-limited setups only (the 'current' setup, NR ~ 280-293 dB, is not plotted)."""
+    loss = r["loss"]
+    fig, ax = plt.subplots(figsize=(FULL, 6.6 * CM), constrained_layout=True)
+    setups = [("bandpass", "band-pass paths", SKY, ""), ("causal_limited", "causality-limited paths", VERM, "///")]
+    w = 0.34
+    x = np.arange(5)
+    ax.axhline(0, color=BLACK, lw=0.9)
+    for j, (k, lbl, col, hat) in enumerate(setups):
+        ax.bar(x + (j - 0.5) * w, [loss[k][c] for c in CLASSES], w, color=col, edgecolor=BLACK, lw=0.6, hatch=hat,
+               label=lbl)
+    ax.set_xticks(x)
+    ax.set_xticklabels(CLASSES)
+    ax.set_ylabel("Own-class NR − pooled NR (dB)")
+    ax.legend(frameon=False, loc="lower left", ncol=1)
+    ylo, yhi = ax.get_ylim()
+    ax.set_ylim(ylo, yhi * 1.15)
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(figdir, f"F7_paths_check.{ext}"), dpi=300)
+    plt.close(fig)
+
+
+def f7_caption(r):
+    loss, mx = r["loss"], r["mx"]
+    cl = loss["causal_limited"]
+    return (f"**Figure F7 (paths_check).** Own-class NR minus pooled-filter NR (dB; positive = pooled filter worse) "
+            f"for each class, from the P10a least-squares filters, for the band-pass and causality-limited path "
+            f"setups. Mean over classes: {r['mean_bp']:+.2f} dB band-pass, {r['mean_cl']:+.2f} dB causality-limited; "
+            f"largest positive {mx[0]:+.2f} dB ({mx[2]}, {mx[1].replace('_', '-')}); negative values mean the pooled "
+            f"filter had the higher NR (lowest {min(cl.values()):+.2f} dB, {min(cl, key=cl.get)}, "
+            f"causality-limited). The current-paths setup is not plotted: its NR values are about 280–293 dB, so its "
+            f"differences are not meaningful as noise reduction.\n")
+
+
+def only_f7(out):
+    """Regenerate F7 (png + pdf) and its caption in an existing output folder. Nothing else is written:
+    no gates, no log, no other figure, table or number."""
+    set_style()
+    figdir = os.path.join(out, "figures")
+    cap_path = os.path.join(out, "captions.md")
+    if not (os.path.isdir(figdir) and os.path.isfile(cap_path)):
+        print(f"STOP: {out} is not an existing report_assets folder")
+        sys.exit(1)
+    r = f7_compute()
+    print(f"F7 reproduction: diag dev {r['diag_dev']:.2e}; loss dev {r['dev_loss']:.2e}; mean band-pass "
+          f"{r['mean_bp']:.4f}; mean causality-limited {r['mean_cl']:.4f}; max {r['mx'][0]:+.4f} "
+          f"({r['mx'][1]}, {r['mx'][2]}); reproduces P10a values: {r['repro']}")
+    if not r["repro"]:
+        print("STOP: F7 values did not reproduce; nothing written")
+        sys.exit(1)
+    text = open(cap_path, encoding="utf-8").read()
+    marker = "**Figure F7 (paths_check).**"
+    if text.count(marker) != 1:
+        print("STOP: F7 caption not found exactly once; nothing written")
+        sys.exit(1)
+    i = text.index(marker)
+    j = text.find("\n**", i + 1)          # end of the paragraph (next caption), or end of file
+    j = len(text) if j == -1 else j + 1
+    new = text[:i] + f7_caption(r) + text[j:]
+    f7_plot(r, figdir)
+    with open(cap_path, "w", encoding="utf-8") as f:
+        f.write(new)
+    print("F7_paths_check.png / .pdf and the F7 caption in captions.md rewritten; nothing else touched")
+
+
+# =============================================================================
 # MAIN
 # =============================================================================
 def main():
@@ -806,12 +910,7 @@ def _main(out, t_start):
     log("=" * 78)
     log("STEP 3 - figures")
     log("=" * 78)
-    plt.rcParams.update({
-        "font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 9, "ytick.labelsize": 9,
-        "legend.fontsize": 9, "axes.titlesize": 9, "font.family": "DejaVu Sans",
-        "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "ps.fonttype": 42,
-        "axes.linewidth": 0.8, "lines.linewidth": 1.2,
-    })
+    set_style()
 
     def save_fig(fig, stem):
         for ext in ("png", "pdf"):
@@ -975,28 +1074,9 @@ def _main(out, t_start):
 
     # F7 paths check
     f7_done, f7_note = False, ""
-    summ = pd.read_csv(IN_P10A["summary"])
-    mats = {k: pd.read_csv(IN_P10A[k]).set_index("fitted_on\\eval") for k in ["current", "bandpass", "causal_limited"]}
-    ok7 = True
-    diag_dev = 0.0
-    for k, M in mats.items():
-        if list(M.index) != CLASSES or list(M.columns) != CLASSES:
-            ok7 = False
-        for c in CLASSES:
-            own_s = float(summ[(summ["setup"] == k) & (summ["class"] == c)]["own"].iloc[0])
-            diag_dev = max(diag_dev, abs(own_s - float(M.loc[c, c])))
-    loss = {k: {c: float(summ[(summ["setup"] == k) & (summ["class"] == c)]["own"].iloc[0]
-                         - summ[(summ["setup"] == k) & (summ["class"] == c)]["pooled"].iloc[0]) for c in CLASSES}
-            for k in mats}
-    stored = {k: {c: float(summ[(summ["setup"] == k) & (summ["class"] == c)]["loss_global"].iloc[0]) for c in CLASSES}
-              for k in mats}
-    dev_loss = max(abs(loss[k][c] - stored[k][c]) for k in mats for c in CLASSES)
-    mean_bp = float(np.mean(list(loss["bandpass"].values())))
-    mean_cl = float(np.mean(list(loss["causal_limited"].values())))
-    real = [(loss[k][c], k, c) for k in ("bandpass", "causal_limited") for c in CLASSES]
-    mx = max(real)
-    repro = (ok7 and diag_dev <= 2e-6 and dev_loss <= 2e-6 and round(mean_bp, 2) == -0.90
-             and round(mean_cl, 2) == -1.40 and round(mx[0], 2) == 1.85 and mx[2] == "street_music")
+    f7r = f7_compute()
+    loss, diag_dev, dev_loss = f7r["loss"], f7r["diag_dev"], f7r["dev_loss"]
+    mean_bp, mean_cl, mx, repro = f7r["mean_bp"], f7r["mean_cl"], f7r["mx"], f7r["repro"]
     log(f"F7 reproduction: diag(matrix) vs summary own max dev {diag_dev:.2e}; own−pooled vs stored loss_global max "
         f"dev {dev_loss:.2e}; mean band-pass {mean_bp:.4f}; mean causality-limited {mean_cl:.4f}; max over "
         f"band-pass + causality-limited {mx[0]:+.4f} ({mx[1]}, {mx[2]}); reproduces P10a values: {repro}")
@@ -1008,22 +1088,8 @@ def _main(out, t_start):
     add_num("f7_current_max_loss", max(loss["current"].values()), "dB (own-class NR − pooled NR; NR values ~280-293 dB)",
             "p10a summary.csv")
     if repro:
-        fig, ax = plt.subplots(figsize=(FULL, 6.6 * CM), constrained_layout=True)
-        setups = [("current", "current paths (NR ≈ 280–293 dB)", "#BBBBBB", "xxx"),
-                  ("bandpass", "band-pass paths", SKY, ""), ("causal_limited", "causality-limited paths", VERM, "///")]
-        w = 0.26
-        x = np.arange(5)
-        ax.axhline(0, color=BLACK, lw=0.9)
-        for j, (k, lbl, col, hat) in enumerate(setups):
-            ax.bar(x + (j - 1) * w, [loss[k][c] for c in CLASSES], w, color=col, edgecolor=BLACK, lw=0.6, hatch=hat,
-                   label=lbl)
-        ax.set_xticks(x)
-        ax.set_xticklabels(CLASSES)
-        ax.set_ylabel("Own-class NR − pooled NR (dB)")
-        ax.legend(frameon=False, loc="lower left", ncol=1)
-        ylo, yhi = ax.get_ylim()
-        ax.set_ylim(ylo, yhi * 1.15)
-        save_fig(fig, "F7_paths_check")
+        f7_plot(f7r, os.path.join(out, "figures"))
+        log("  F7_paths_check (png 300 dpi + pdf) written")
         f7_done = True
     else:
         f7_note = "values did not reproduce"
@@ -1156,13 +1222,7 @@ def _main(out, t_start):
                f"median, 95th and 99th percentile and maximum against the 15 ms budget. Individual call times were not "
                f"saved, so percentiles are shown instead of a histogram; nothing was re-timed.\n")
     if f7_done:
-        cap.append(f"**Figure F7 (paths_check).** Own-class NR minus pooled-filter NR (dB; positive = pooled filter worse) "
-                   f"for each class, from the P10a least-squares filters. Mean over classes: {mean_bp:+.2f} dB band-pass, "
-                   f"{mean_cl:+.2f} dB causality-limited; largest positive {mx[0]:+.2f} dB ({mx[2]}, "
-                   f"{mx[1].replace('_', '-')}); negative values mean the pooled filter had the higher NR (lowest "
-                   f"{min(loss['causal_limited'].values()):+.2f} dB, "
-                   f"{min(loss['causal_limited'], key=loss['causal_limited'].get)}, causality-limited). The current-paths NR "
-                   f"values are about 280–293 dB, so their differences are not meaningful as noise reduction.\n")
+        cap.append(f7_caption(f7r))
     else:
         cap.append("**Figure F7 (paths_check).** Not produced: the P10a values did not reproduce.\n")
     with open(os.path.join(out, "captions.md"), "w", encoding="utf-8") as f:
@@ -1187,6 +1247,10 @@ def _main(out, t_start):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        OUT[0] = sys.argv[1]
-    main()
+    args = sys.argv[1:]
+    if args[:2] == ["--only", "F7"]:
+        only_f7(args[2] if len(args) > 2 else OUT_DEFAULT)
+    else:
+        if args:
+            OUT[0] = args[0]
+        main()
