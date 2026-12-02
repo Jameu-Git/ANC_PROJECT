@@ -1,0 +1,346 @@
+{
+  "N_TAPS": {
+    "value": 128,
+    "unit": "taps",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/global_mu_n.json",
+      "path": [
+        "filter_length"
+      ]
+    },
+    "note": "FxLMS filter length N (also in optimal_params_n.json)"
+  },
+  "SAMPLE_RATE_HZ": {
+    "value": 16000,
+    "unit": "Hz",
+    "source_kind": "json",
+    "source": {
+      "file": "models/final/classifier_config.json",
+      "path": [
+        "sample_rate"
+      ]
+    },
+    "note": ""
+  },
+  "CLASSIFIER_CONTEXT_S": {
+    "value": 1.0,
+    "unit": "s",
+    "source_kind": "json",
+    "source": {
+      "file": "models/final/classifier_config.json",
+      "path": [
+        "context_s"
+      ]
+    },
+    "note": "classifier context window"
+  },
+  "HOP_MS": {
+    "value": 100,
+    "unit": "ms",
+    "source_kind": "json",
+    "source": {
+      "file": "models/final/classifier_config.json",
+      "path": [
+        "hop_ms"
+      ]
+    },
+    "note": "classifier hop = decision cadence"
+  },
+  "DECISION_DELAY_SAMPLES": {
+    "value": 240,
+    "unit": "samples",
+    "source_kind": "text",
+    "source": {
+      "file": "pipeline.py",
+      "line": 39,
+      "contains": "DELAY = 240"
+    },
+    "note": ""
+  },
+  "DECISION_DELAY_MS": {
+    "value": 15,
+    "unit": "ms",
+    "source_kind": "text",
+    "source": {
+      "file": "pipeline.py",
+      "line": 39,
+      "contains": "15 ms decision delay"
+    },
+    "note": "= 240 samples at 16 kHz (value taken from the code comment)"
+  },
+  "SMOOTHING_K": {
+    "value": 3,
+    "unit": "identical consecutive predictions",
+    "source_kind": "text",
+    "source": {
+      "file": "pipeline.py",
+      "line": 40,
+      "contains": "K_SMOOTH = 3"
+    },
+    "note": ""
+  },
+  "SPEED_THRESHOLD_DB": {
+    "value": 15,
+    "unit": "dB",
+    "source_kind": "json",
+    "source": {
+      "file": "results/pipeline/p10_calibration_n/frozen_threshold.json",
+      "path": [
+        "choose_threshold_return",
+        1
+      ]
+    },
+    "note": "frozen before any test-stream run"
+  },
+  "NFXLMS_DELTA": {
+    "value": 0.000128,
+    "unit": "dimensionless (power regularizer)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/global_mu_n.json",
+      "path": [
+        "delta"
+      ]
+    },
+    "note": "DELTA = 128*(1e-3)^2 = 1.28e-4 (nfxlms.py:45)"
+  },
+  "MU_TILDE_GLOBAL": {
+    "value": 0.1788101219120661,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/global_mu_n.json",
+      "path": [
+        "optimal_mu"
+      ]
+    },
+    "note": "tuned global mu-tilde: main baseline and start-up step"
+  },
+  "MU_TILDE_AIR_CONDITIONER": {
+    "value": 0.16598161435678999,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/optimal_params_n.json",
+      "path": [
+        "air_conditioner",
+        "optimal_mu"
+      ]
+    },
+    "note": "class table, air_conditioner"
+  },
+  "MU_TILDE_ENGINE_IDLING": {
+    "value": 0.17822060104691761,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/optimal_params_n.json",
+      "path": [
+        "engine_idling",
+        "optimal_mu"
+      ]
+    },
+    "note": "class table, engine_idling"
+  },
+  "MU_TILDE_JACKHAMMER": {
+    "value": 0.19542367311863307,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/optimal_params_n.json",
+      "path": [
+        "jackhammer",
+        "optimal_mu"
+      ]
+    },
+    "note": "class table, jackhammer"
+  },
+  "MU_TILDE_SIREN": {
+    "value": 0.18458564742235703,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/optimal_params_n.json",
+      "path": [
+        "siren",
+        "optimal_mu"
+      ]
+    },
+    "note": "class table, siren"
+  },
+  "MU_TILDE_STREET_MUSIC": {
+    "value": 0.18029132161525183,
+    "unit": "dimensionless (normalized step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_nfxlms/optimal_params_n.json",
+      "path": [
+        "street_music",
+        "optimal_mu"
+      ]
+    },
+    "note": "class table, street_music"
+  },
+  "MU_PLAIN_GLOBAL": {
+    "value": 0.016242004498666092,
+    "unit": "dimensionless (plain-FxLMS step size)",
+    "source_kind": "json",
+    "source": {
+      "file": "results/optuna_global/global_mu.json",
+      "path": [
+        "optimal_mu"
+      ]
+    },
+    "note": "plain engine, reference only"
+  },
+  "MFCC_FEATURE_DIM": {
+    "value": 80,
+    "unit": "features",
+    "source_kind": "json",
+    "source": {
+      "file": "models/final/classifier_config.json",
+      "path": [
+        "feature_columns"
+      ],
+      "len": true
+    },
+    "note": "40 MFCC means + 40 MFCC stds"
+  },
+  "URBANSOUND_CLIPS_5_CLASSES": {
+    "value": 4929,
+    "unit": "clips",
+    "source_kind": "text",
+    "source": {
+      "file": "FYDP_Thesis_Reference_Document_V11.md",
+      "line": 626,
+      "contains": "4,929 clips in the 5 classes"
+    },
+    "note": "source is V11 text; independently counted from data/UrbanSound8K/metadata/UrbanSound8K.csv in P13 (1000+1000+1000+929+1000)"
+  },
+  "CALIBRATION_STREAMS": {
+    "value": 10,
+    "unit": "streams",
+    "source_kind": "json",
+    "source": {
+      "file": "results/pipeline/p10_calibration_n/frozen_threshold.json",
+      "path": [
+        "streams"
+      ],
+      "len": true
+    },
+    "note": "CAL_00..CAL_09"
+  },
+  "SEGMENT_LENGTH_S": {
+    "value": 4.0,
+    "unit": "s",
+    "source_kind": "text",
+    "source": {
+      "file": "build_streams.py",
+      "line": 31,
+      "contains": "T_SEG = 4.0 s"
+    },
+    "note": "SEG = 64000 samples"
+  },
+  "DIVERGENCE_ERROR_LIMIT": {
+    "value": 10,
+    "unit": "error amplitude (audio scale [-1, 1])",
+    "source_kind": "text",
+    "source": {
+      "file": "baseline_fxlms.py",
+      "line": 21,
+      "contains": "DIVERGENCE_ERROR_LIMIT = 10.0"
+    },
+    "note": "trigger is |e| > limit, or a non-finite error or weight"
+  },
+  "CLASSIFIER_SIZE_MB": {
+    "value": 1.89,
+    "unit": "MB",
+    "source_kind": "json",
+    "source": {
+      "file": "models/final/classifier_config.json",
+      "path": [
+        "model_size_bytes"
+      ],
+      "div": 1048576,
+      "round": 2
+    },
+    "note": "MB = bytes/1024^2; source is model_size_bytes"
+  },
+  "CPU_MODEL": {
+    "value": "AMD Ryzen 5 2400G",
+    "unit": "",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 2,
+      "contains": "AMD Ryzen 5 2400G"
+    },
+    "note": "env_probe.txt Name: 'AMD Ryzen 5 2400G with Radeon Vega Graphics'"
+  },
+  "CPU_BASE_CLOCK_GHZ": {
+    "value": 3.6,
+    "unit": "GHz",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 5,
+      "contains": "MaxClockSpeed             : 3600"
+    },
+    "note": "MaxClockSpeed reports the base clock in MHz"
+  },
+  "CPU_CORES": {
+    "value": 4,
+    "unit": "cores",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 3,
+      "contains": "NumberOfCores             : 4"
+    },
+    "note": "env_probe.txt NumberOfCores 4"
+  },
+  "CPU_THREADS": {
+    "value": 8,
+    "unit": "threads",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 4,
+      "contains": "NumberOfLogicalProcessors : 8"
+    },
+    "note": "env_probe.txt NumberOfLogicalProcessors 8"
+  },
+  "RAM_TYPE": {
+    "value": "DDR4",
+    "unit": "",
+    "source_kind": "manual",
+    "source": {
+      "who": "user",
+      "date": "2026-12-02"
+    },
+    "note": ""
+  },
+  "RAM_TOTAL_GB": {
+    "value": 16,
+    "unit": "GB (GiB = bytes/1024^3)",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 8,
+      "contains": "Capacity             : 8589934592"
+    },
+    "note": "2 modules x 8589934592 bytes"
+  },
+  "RAM_SPEED_MTS": {
+    "value": 2933,
+    "unit": "MT/s",
+    "source_kind": "text",
+    "source": {
+      "file": "report/evidence/env_probe.txt",
+      "line": 9,
+      "contains": "Speed                : 2933"
+    },
+    "note": "ConfiguredClockSpeed 1467 MHz x 2 (double data rate); kit part F4-3200C16-8GVKB is rated DDR4-3200"
+  }
+}

@@ -1,0 +1,27 @@
+﻿### Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed
+Name                      : AMD Ryzen 5 2400G with Radeon Vega Graphics    
+NumberOfCores             : 4
+NumberOfLogicalProcessors : 8
+MaxClockSpeed             : 3600
+
+### Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity,Speed,ConfiguredClockSpeed,Manufacturer,PartNumber
+Capacity             : 8589934592
+Speed                : 2933
+ConfiguredClockSpeed : 1467
+Manufacturer         : Unknown
+PartNumber           : F4-3200C16-8GVKB
+
+Capacity             : 8589934592
+Speed                : 2933
+ConfiguredClockSpeed : 1467
+Manufacturer         : Unknown
+PartNumber           : F4-3200C16-8GVKB
+
+### Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber
+Caption     : Microsoft Windows 10 Pro
+Version     : 10.0.19045
+BuildNumber : 19045
+
+### D:\Anaconda3\envs\anc_env\python.exe -c "import sys,platform; print(sys.version); print(platform.platform())"
+3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]
+Windows-10-10.0.19045-SP0

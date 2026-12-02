@@ -1,0 +1,21 @@
+{
+  "_comment": "Tokens that may contain digits in prose without being a placeholder. Every entry needs a reason. 'list': true means every occurrence is listed in check_report.txt. Patterns are applied in order, with re.MULTILINE; matched text is blanked before the digit scan.",
+  "patterns": [
+    {"id": "date_long", "regex": "\\b\\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}\\b", "reason": "calendar date, e.g. 2 December 2026", "list": true},
+    {"id": "date_iso", "regex": "\\b\\d{4}-\\d{2}-\\d{2}\\b", "reason": "ISO calendar date", "list": true},
+    {"id": "year", "regex": "(?<![\\d.,])(?:19[5-9]\\d|20[0-2]\\d|203[0-5])(?!\\d|[.,]\\d)", "reason": "standalone year 1950-2035", "list": true},
+    {"id": "xref", "regex": "(Table|Figure|Fig\\.|Section|Chapter|Eq\\.|Equation|Appendix) \\d+(\\.\\d+)*", "reason": "cross-reference to a numbered table/figure/section of the report", "list": false},
+    {"id": "list_marker", "regex": "^[ \\t]*\\d+\\.[ \\t]", "reason": "ordered-list marker at the start of a line", "list": false},
+    {"id": "week", "regex": "Week \\d+", "reason": "project-plan week label", "list": false}
+  ],
+  "literals": [
+    {"text": "UrbanSound8K", "reason": "dataset name"},
+    {"text": "CSE499", "reason": "course code"},
+    {"text": "CSE 499", "reason": "course code"},
+    {"text": "IEEE 754", "reason": "standard name"},
+    {"text": "PEP 8", "reason": "style guide name"},
+    {"text": "DDR4", "reason": "memory standard name"},
+    {"text": "F1-score", "reason": "metric name"},
+    {"text": "log10", "reason": "function name in a formula description"}
+  ]
+}

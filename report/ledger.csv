@@ -1,0 +1,9 @@
+id,chapter,claim,type,source_kind,source_ref,status,checked_by,notes
+OPEN-001,-,RAM speed: 2900 or 2933 MHz (user typed 2900),environment,evidence_file,report/evidence/env_probe.txt,VERIFIED,planner audit P13,2933 MT/s (Speed 2933; ConfiguredClockSpeed 1467 MHz); not 2900
+OPEN-002,-,Luo et al. 2022: bibliographic details and the claim we attribute to it,literature,paper_page,-,TODO-VERIFY,,
+OPEN-003,-,Shi et al. 2021: bibliographic details and the claim we attribute to it,literature,paper_page,-,TODO-VERIFY,,
+OPEN-004,-,Sony / Apple device behaviour claims (V11 Section 6): verify or drop,external,v11_section,V11 6,TODO-VERIFY,,
+OPEN-005,-,UrbanSound8K licence terms,external,-,-,TODO-VERIFY,,
+OPEN-006,-,All classifier timing numbers were measured on the PC in env_probe.txt,environment,user_statement,"user, 2026-12-02",TODO-VERIFY,,
+OPEN-007,-,Commit hashes listed in V11 16.3,environment,evidence_file,report/evidence/git_log.txt,VERIFIED,planner audit P13,all 11 V11 16.3 hashes present in git_log.txt; P12a = 2ffc807
+OPEN-008,-,Pooled true-mu share is 68.8% (0.688498…); V11 and CLAUDE.md say 68.9% (double rounding via 0.6885),result,numbers_json,pooled_true_mu_share_periodic,VERIFIED,planner audit P13,use {{n:pooled_true_mu_share_periodic|pct1}}

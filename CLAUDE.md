@@ -11,6 +11,7 @@ Project root: `F:\Code\Python\anc_project` (Windows). Student project (thesis). 
   - 15.12–15.22: P04–P12a (pipeline, metrics, calibration streams, stability check, NFxLMS engine, normalized tuning, framing, frozen threshold, paths check, main runs, report assets)
   - 15.23: one-page answer to the research question
   - 16: environment, repo state, reference values
+- Known V11 corrections are listed in `report/v11_errata.md` (V11 itself is not edited); the errata win over V11 text.
 - If this file and V11 disagree, stop and ask.
 
 ## What the project does (one paragraph)
@@ -47,7 +48,7 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise; the main engine is **p
 - **Main engine (normalized FxLMS, `nfxlms.py`, DELTA = 1.28e-4):** μ̃ table `results/optuna_nfxlms/optimal_params_n.json` (0.166–0.195, max/min 1.18); tuned global μ̃ **0.1788101219120661** (`results/optuna_nfxlms/global_mu_n.json`) = main baseline and start-up μ̃. Read values from the files (never hard-code).
 - **Speed threshold: frozen at 15 dB** (`results/pipeline/p10_calibration_n/frozen_threshold.json`).
 - Plain-FxLMS values (reference only): μ table `results/optuna/optimal_params.json`; plain global μ 0.016242004498666092 (`results/optuna_global/global_mu.json`); historical μ = 0.0059. Classes in label order 0..4: air_conditioner, engine_idling, jackhammer, siren, street_music.
-- Classifier: HGBC, window-level test accuracy ≈ 79.6% (1.89 MB). On the test streams (P11): median 10.29 ms per call, 0.9% of calls over the 15 ms budget, max 71.58 ms; periodic used the true class's μ̃ for 68.9% of samples. Known weakness: air_conditioner recall ≈ 48%.
+- Classifier: HGBC, window-level test accuracy ≈ 79.6% (1.89 MB). On the test streams (P11): median 10.29 ms per call, 0.9% of calls over the 15 ms budget, max 71.58 ms; periodic used the true class's μ̃ for 68.8% of samples. Known weakness: air_conditioner recall ≈ 48%.
 - Data: UrbanSound8K; 5 classes; 19 test streams (folds 9–10; 54 boundaries, 73 segments); 10 calibration streams (folds 1–8; 40 boundaries).
 - Divergence trigger (from `baseline_fxlms.py`): |e| > 10, or a non-finite error or weight.
 
@@ -68,10 +69,20 @@ Fast loop: per-sample FxLMS (N = 128 taps) cancels noise; the main engine is **p
 
 ## Current phase and what comes next
 - Done: everything through P12a (pipeline, metrics, calibration streams, stability check, NFxLMS engine, normalized tuning, frozen threshold, paths check, main and supporting runs, report tables and figures). V11 replaces V10 as the reference document.
-- Next: writing the FYDP report. Executor tasks from here on are expected to be small and read-only on results (e.g. a table in another format, a figure tweak, a consistency check against `numbers.json`). Nothing new is run on the test streams unless I ask.
+- Also done: P13/P13a report tooling (`report/`: number filler, number checker, claim ledger, constants, V11 errata).
+- Next: writing the FYDP report. Literature first (P14 inventory, then deep-reading notes), then chapters in the order Ch4, Ch3, Ch2, Ch5, Ch1 + Ch6, abstract last. Executor tasks are small and read-only on results. Nothing new is run on the test streams unless I ask.
+
+## Report writing (from P13)
+- Report prose lives in `report/front_matter.md`, `abstract.md`, `ch1.md` … `ch6.md`. `report/build/` is generated: never edit it.
+- Never type a number by hand. Use `{{n:KEY|FMT}}` (`results/report_assets/numbers.json`), `{{c:KEY|FMT}}` (`report/constants.json`) or `{{lit:TEXT|REFKEY|PAGE}}` (a paper). Never use `gate_*` keys. Insert report tables with `{{include:results/report_assets/...md}}`.
+- Cite only with `[@key]` for rows in `report/references.csv`. A reference becomes `verified=yes` only after its note exists in `report/literature/notes/`. Bibliographic data comes from the paper itself, never from memory or V11.
+- Mark claims with `<!--C:ID-->` pointing to `report/ledger.csv`.
+- Before finishing any writing task, run `report\tools\fill.py` and `report\tools\check.py --draft` and quote the RESULT line.
+- Do not edit `report/tools/` unless the task says so. Never commit paper PDFs (`report/literature/*.pdf` and `report/inputs/*.pdf` are ignored).
+- No AI-tool disclosure in the report. Supervisor/co-supervisor names, designations and the submission month stay as `[[USER: …]]` fields.
 
 ## How we work
 - A separate chat (the planner/auditor) writes the task prompts (each has an ID such as P13) and checks your reports against raw files. Follow the prompt you are given step by step; stop at any "STOP" condition.
 - Prefer small bounded tasks. One task per session. Don't start the next phase on your own.
 - If a task would require changing validated code, stop and ask first.
-- Plan before editing code: for any task that edits existing files, show the plan and wait.
+- Plan before editing code: for any task that edits existing files, show the plan and wait. Exception: the report sources (`report/*.md`, `references.csv`, `ledger.csv`, `constants.json`, `literature/notes/`) may be edited when the task prompt names them; that prompt is the approved plan.

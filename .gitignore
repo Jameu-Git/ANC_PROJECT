@@ -23,3 +23,7 @@ streams/*.npz
 streams/*.wav
 
 streams_calib/*.npz
+
+report/literature/*.pdf
+report/build/
+report/inputs/*.pdf

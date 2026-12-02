@@ -1,0 +1,20 @@
+ea66d5a CLAUDE.md pointing to V11
+c1fa6ea V11 reference document and CLAUDE.md pointing to V11
+2ffc807 P12a: F7 without current-paths bars; evaluate.py --only F7
+8449ff4 P12: evaluate.py - report tables T1-T6, figures F1-F7, numbers.json, captions (55/55 gates pass)
+5de341b P11: main runs on 19 test streams (periodic - tuned_fixed +0.142 dB; Phase 6 target not met; oracle +0.257 dB)
+e15b5a6 P10a: paths feasibility check (descriptive): pooled filter within ~0.5 dB of class filters
+b8f71ad Option A; P11 run set fixed before any test-stream run
+142c493 P10: normalized calibration, 0/70 diverged, threshold frozen at 15 dB (speed metric at floor)
+4d64d99 P09: normalized-FxLMS mu~ table and global (gate exact; class mu~ within 1.18x)
+767840a P07 stopped; P07a stability diagnostic; P08 power-normalized FxLMS engine + tests (7/7)
+49ae9a9 P06: calibration streams (folds 1-8); CLAUDE.md updated for P04-P06
+b3f83f8 P05: stream_metrics.py and tests (212/212 pass)
+41aee60 P04: pipeline.py (two-timescale FxLMS + mu schedules) and tests, 8/8 pass
+5560ce6 Reference V10 and updated CLAUDE.md
+48aceee P03: tune single global mu baseline (results in results/optuna_global)
+16fef54 Reference V9 and updated CLAUDE.md
+fec45cb Nov 27, 2026, 7:45 PM: P02: non-stationary test streams, validation and classifier diagnostic
+c4a4546 Nov 27, 2026, 7:13 PM: Ref V8, CLAUDE.md and inspect_stream_inputs.py
+6fb76ee Nov 26, 2026, 4:58 AM: Phase 4 finalized + final classifier selected
+98cb245 Nov 24, 2026, 6:00 PM: Windowed classifier generalization + exclude models folder
